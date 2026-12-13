@@ -8,7 +8,7 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000` from this f
 
 ## Update content
 
-Edit the matching panel templates in `index.html`. The orbit map and its panel behavior are in `script.js`; layout and colors are in `styles.css`. The current profile image is from Trisha's Vizzy profile. The Zifo, Imperial, and Heritage logo assets are included locally in `assets/`.
+Edit the matching panel templates in `index.html`. The orbit map and its panel behavior are in `script.js`; layout and colors are in `styles.css`. The current profile image, downloadable CV, and Zifo, Imperial, and Heritage logo assets are included locally in `assets/`.
 
 To add more personal photos later, place them in `assets/` and link them from a panel or a small visual detail. The current design intentionally keeps the first view short and visual.
 

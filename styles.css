@@ -245,6 +245,45 @@ h1 {
   font-weight: 500;
 }
 
+.download-cv {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 8px 11px;
+  border: 1px solid var(--maroon);
+  border-radius: 20px;
+  color: var(--white);
+  background: var(--maroon);
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.download-cv:hover {
+  background: var(--coral);
+  transform: translateY(-2px);
+}
+
+.download-cv:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.download-meta {
+  padding-left: 8px;
+  border-left: 1px solid rgb(255 255 255 / 45%);
+  font-size: 7px;
+}
+
+.download-arrow {
+  font-size: 12px;
+}
+
 .chip-divider {
   width: 1px;
   height: 12px;
@@ -1103,22 +1142,36 @@ h1 {
   }
 
   .experience-card {
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: start;
     gap: 8px;
     padding: 7px;
   }
 
   .brand-box {
-    width: 48px;
-    min-height: 45px;
+    width: 64px;
+    height: 56px;
+    min-height: 56px;
+    border: 1px solid #eee8e2;
   }
 
   .zifo-brand img {
-    width: 44px;
+    width: 58px;
+    height: 36px;
   }
 
   .imperial-brand img {
-    width: 46px;
+    width: 60px;
+    height: 30px;
+  }
+
+  .stanford-brand {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .stanford-brand small {
+    font-size: 6px;
   }
 
   .experience-heading h3 {
