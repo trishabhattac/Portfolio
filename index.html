@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=9">
-    <script src="script.js?v=5" defer></script>
+    <link rel="stylesheet" href="styles.css?v=13">
+    <script src="script.js?v=8" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -28,7 +28,9 @@
     <main class="dashboard" id="top">
       <section class="profile-card" aria-labelledby="name">
         <div class="portrait-frame">
-          <img src="assets/trisha-profile.jpg" alt="Professional portrait of Trisha Bhattacharyya">
+          <div class="portrait-image-wrap">
+            <img src="assets/trisha-profile-circle.jpeg" alt="Portrait of Trisha Bhattacharyya">
+          </div>
           <span class="portrait-sticker">PIPETTE<br>＋ PYTHON</span>
         </div>
         <div class="profile-copy">
@@ -50,31 +52,46 @@
       </section>
 
       <nav class="orbit-map" aria-label="Explore Trisha's portfolio">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
         <div class="orbit-center" aria-hidden="true">
           <span class="orbit-center-mark"><span class="mark-glyph" aria-hidden="true">tb<span class="mark-dot">.</span></span></span>
           <span>TECH<br>DATA<br>PEOPLE</span>
         </div>
-        <button class="orbit-node node-work is-active" type="button" data-panel="experience" aria-controls="panel-content" aria-pressed="true">
-          <span class="node-icon">01</span><span>WORK</span>
-        </button>
-        <button class="orbit-node node-education" type="button" data-panel="education" aria-controls="panel-content" aria-pressed="false">
-          <span class="node-icon">02</span><span>EDU</span>
-        </button>
-        <button class="orbit-node node-skills" type="button" data-panel="skills" aria-controls="panel-content" aria-pressed="false">
-          <span class="node-icon">03</span><span>TOOLS</span>
-        </button>
-        <button class="orbit-node node-certifications" type="button" data-panel="certifications" aria-controls="panel-content" aria-pressed="false">
-          <span class="node-icon">04</span><span>BADGES</span>
-        </button>
-        <button class="orbit-node node-strengths" type="button" data-panel="strengths" aria-controls="panel-content" aria-pressed="false">
-          <span class="node-icon">05</span><span>STRENGTHS</span>
-        </button>
-        <button class="orbit-node node-beyond" type="button" data-panel="beyond" aria-controls="panel-content" aria-pressed="false">
-          <span class="node-icon">06</span><span>BEYOND</span>
-        </button>
-        <p class="map-caption">PICK AN ORBIT<br><span>hover · tap · keyboard</span></p>
+        <div class="planet-orbit planet-work">
+          <div class="orbit-path" aria-hidden="true"></div>
+          <button class="orbit-node node-work is-active" type="button" data-panel="experience" aria-controls="panel-content" aria-pressed="true">
+            <span class="planet-face"><span class="node-icon">01</span><span>WORK</span></span>
+          </button>
+        </div>
+        <div class="planet-orbit planet-education">
+          <div class="orbit-path" aria-hidden="true"></div>
+          <button class="orbit-node node-education" type="button" data-panel="education" aria-controls="panel-content" aria-pressed="false">
+            <span class="planet-face"><span class="node-icon">02</span><span>EDU</span></span>
+          </button>
+        </div>
+        <div class="planet-orbit planet-skills">
+          <div class="orbit-path" aria-hidden="true"></div>
+          <button class="orbit-node node-skills" type="button" data-panel="skills" aria-controls="panel-content" aria-pressed="false">
+            <span class="planet-face"><span class="node-icon">03</span><span>TOOLS</span></span>
+          </button>
+        </div>
+        <div class="planet-orbit planet-certifications">
+          <div class="orbit-path" aria-hidden="true"></div>
+          <button class="orbit-node node-certifications" type="button" data-panel="certifications" aria-controls="panel-content" aria-pressed="false">
+            <span class="planet-face"><span class="node-icon">04</span><span>BADGES</span></span>
+          </button>
+        </div>
+        <div class="planet-orbit planet-strengths">
+          <div class="orbit-path" aria-hidden="true"></div>
+          <button class="orbit-node node-strengths" type="button" data-panel="strengths" aria-controls="panel-content" aria-pressed="false">
+            <span class="planet-face"><span class="node-icon">05</span><span>STRENGTHS</span></span>
+          </button>
+        </div>
+        <div class="planet-orbit planet-beyond">
+          <div class="orbit-path" aria-hidden="true"></div>
+          <button class="orbit-node node-beyond" type="button" data-panel="beyond" aria-controls="panel-content" aria-pressed="false">
+            <span class="planet-face"><span class="node-icon">06</span><span>BEYOND</span></span>
+          </button>
+        </div>
       </nav>
 
       <aside class="detail-panel" aria-live="polite" aria-label="Portfolio details">

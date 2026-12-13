@@ -25,7 +25,6 @@ function showPanel(button) {
 }
 
 for (const button of orbitButtons) {
-  button.addEventListener("pointerenter", () => showPanel(button));
   button.addEventListener("focus", () => showPanel(button));
   button.addEventListener("click", () => showPanel(button));
 }
