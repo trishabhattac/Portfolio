@@ -1,6 +1,6 @@
 # Trisha Bhattacharyya — Portfolio
 
-A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, and a Vizzy-inspired personality snapshot by hovering, tapping, or using the keyboard. On small screens the orbits become touch-friendly tabs. No build step or external packages are required.
+A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, and professional strengths by hovering, tapping, or using the keyboard. The strengths panel uses Trisha's official 16Personalities type and career-relevant examples. On small screens the orbits become touch-friendly tabs. No build step or external packages are required.
 
 ## Preview locally
 

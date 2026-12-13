@@ -398,7 +398,7 @@ h1 {
   left: 12%;
 }
 
-.node-personality {
+.node-strengths {
   top: 26%;
   left: 1%;
 }
@@ -781,81 +781,54 @@ h1 {
   font-size: 9px;
 }
 
-.personality-intro {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 15px;
-}
-
-.type-mark {
-  display: grid;
-  width: 62px;
-  height: 62px;
-  flex: 0 0 62px;
-  place-items: center;
-  border: 1px solid var(--maroon);
-  border-radius: 50%;
+.assessment-tag {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 9px;
+  border-radius: 12px;
   color: var(--maroon);
-  background: var(--mint);
-  font-family: var(--display);
-  font-size: 15px;
-  font-weight: 700;
+  background: #e7f0e9;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .04em;
 }
 
-.personality-intro p {
+.strength-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.strength-card {
+  min-height: 83px;
+  padding: 9px;
+  border: 1px solid #e8dfd8;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.strength-card > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--coral);
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: .06em;
+}
+
+.strength-card h3 {
+  margin: 0 0 4px;
+  color: var(--maroon);
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: -.03em;
+}
+
+.strength-card p {
   margin: 0;
   color: #51454d;
-  font-size: 11px;
-  line-height: 1.45;
-}
-
-.trait-list {
-  display: grid;
-  gap: 9px;
-}
-
-.trait {
-  display: grid;
-  grid-template-columns: minmax(100px, 1.25fr) minmax(80px, 1fr) 24px;
-  align-items: center;
-  gap: 7px;
-  color: #51454d;
   font-size: 9px;
-}
-
-.trait b {
-  color: var(--maroon);
-  font-family: var(--mono);
-  font-size: 9px;
-  text-align: right;
-}
-
-.trait-track {
-  height: 6px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: #eee6e0;
-}
-
-.trait-track i {
-  display: block;
-  width: var(--score);
-  height: 100%;
-  border-radius: inherit;
-  background: var(--coral);
-}
-
-.trait:nth-child(2) .trait-track i {
-  background: var(--maroon);
-}
-
-.trait:nth-child(3) .trait-track i {
-  background: #93b69e;
-}
-
-.trait:nth-child(4) .trait-track i {
-  background: var(--gold);
+  line-height: 1.4;
 }
 
 .rabbit-hole {
@@ -1076,7 +1049,7 @@ h1 {
   .node-education,
   .node-skills,
   .node-certifications,
-  .node-personality {
+  .node-strengths {
     position: static;
     display: flex;
     width: auto;
