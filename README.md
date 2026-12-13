@@ -1,6 +1,6 @@
 # Trisha Bhattacharyya — Portfolio
 
-A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, professional strengths, and client-facing project examples by clicking or tapping a planet, or by using the keyboard. Each planet travels on its own orbit; selecting it enlarges the planet before its details animate into view. The portrait, label, and name enter in sequence, and the supplied portrait is displayed in a circular crop. No build step or external packages are required.
+A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, professional strengths, and client-facing project examples by clicking or tapping a planet, or by using the keyboard. Each planet travels on its own orbit; selecting it enlarges the planet before its details animate into view. The portrait lands first, the Pipette + Python sticker pops in, and the profile text follows. No build step or external packages are required.
 
 ## Preview locally
 
