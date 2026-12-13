@@ -78,7 +78,19 @@ a {
   border-radius: 50%;
   font-family: var(--display);
   font-size: 12px;
+  font-weight: 700;
   letter-spacing: -.08em;
+}
+
+.mark-glyph {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+  letter-spacing: -.08em;
+}
+
+.mark-dot {
+  color: var(--coral);
 }
 
 .header-note,
