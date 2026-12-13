@@ -1,6 +1,6 @@
 # Trisha Bhattacharyya — Portfolio
 
-A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, professional strengths, and client-facing project examples by hovering, tapping, or using the keyboard. On small screens the orbits become touch-friendly tabs. No build step or external packages are required.
+A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, professional strengths, and client-facing project examples by hovering, tapping, or using the keyboard. On small screens the orbit stays visible with touch-friendly nodes. No build step or external packages are required.
 
 ## Preview locally
 

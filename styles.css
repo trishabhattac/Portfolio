@@ -1118,36 +1118,26 @@ h1 {
   }
 
   .orbit-map {
-    display: grid;
-    width: 100%;
-    aspect-ratio: auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    display: block;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
     justify-self: stretch;
+    align-self: center;
   }
 
-  .orbit,
-  .orbit-center,
   .map-caption {
     display: none;
   }
 
-  .orbit-node,
-  .node-work,
-  .node-education,
-  .node-skills,
-  .node-certifications,
-  .node-strengths,
-  .node-beyond {
-    position: static;
-    display: flex;
-    width: auto;
-    height: 48px;
-    gap: 2px;
-    border-radius: 12px;
+  .orbit-two {
+    transform: translate(-50%, -50%) scaleY(.82);
+  }
+
+  .orbit-node {
+    width: 58px;
+    height: 58px;
     box-shadow: 2px 2px 0 rgb(101 28 61 / 12%);
-    font-size: 8px;
-    transform: none;
+    font-size: 7px;
   }
 
   .orbit-node:hover,
@@ -1159,11 +1149,14 @@ h1 {
 
   .node-work:hover,
   .node-work:focus-visible,
-  .node-work.is-active,
+  .node-work.is-active {
+    transform: translate(-50%, -2px) rotate(-4deg);
+  }
+
   .node-beyond:hover,
   .node-beyond:focus-visible,
   .node-beyond.is-active {
-    transform: translateY(-2px);
+    transform: translate(-50%, -2px) rotate(4deg);
   }
 
   .node-icon {
