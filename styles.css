@@ -442,6 +442,18 @@ h1 {
   left: 1%;
 }
 
+.node-beyond {
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.node-beyond:hover,
+.node-beyond:focus-visible,
+.node-beyond.is-active {
+  transform: translate(-50%, -3px) rotate(4deg);
+}
+
 .map-caption {
   position: absolute;
   right: 0;
@@ -754,6 +766,43 @@ h1 {
   background: #fff;
   font-size: 10px;
   font-weight: 600;
+}
+
+.project-list {
+  display: grid;
+  gap: 8px;
+}
+
+.project-card {
+  padding: 10px 11px;
+  border: 1px solid #e8dfd8;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.project-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--coral);
+  font-family: var(--mono);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+
+.project-card h3 {
+  margin: 0 0 4px;
+  color: var(--maroon);
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: -.03em;
+}
+
+.project-card p {
+  margin: 0;
+  color: #51454d;
+  font-size: 9px;
+  line-height: 1.4;
 }
 
 .certificate-grid {
@@ -1072,7 +1121,7 @@ h1 {
     display: grid;
     width: 100%;
     aspect-ratio: auto;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     justify-self: stretch;
   }
@@ -1088,7 +1137,8 @@ h1 {
   .node-education,
   .node-skills,
   .node-certifications,
-  .node-strengths {
+  .node-strengths,
+  .node-beyond {
     position: static;
     display: flex;
     width: auto;
@@ -1109,7 +1159,10 @@ h1 {
 
   .node-work:hover,
   .node-work:focus-visible,
-  .node-work.is-active {
+  .node-work.is-active,
+  .node-beyond:hover,
+  .node-beyond:focus-visible,
+  .node-beyond.is-active {
     transform: translateY(-2px);
   }
 

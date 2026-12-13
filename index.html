@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#651c3d">
-    <meta name="description" content="Trisha Bhattacharyya — biotech, R&D informatics, and a curious mind.">
-    <title>Trisha Bhattacharyya — biotech × systems</title>
+    <meta name="description" content="Trisha Bhattacharyya — technology implementation, data analytics, and business strategy.">
+    <title>Trisha Bhattacharyya — technology × data</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=4">
-    <script src="script.js?v=2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="script.js?v=3" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -18,7 +18,7 @@
         <span class="monogram">TB</span>
         <span>TRISHA BHATTACHARYYA</span>
       </a>
-      <p class="header-note">BIOTECH <span>×</span> R&amp;D SYSTEMS <span>×</span> PEOPLE</p>
+      <p class="header-note">TECH IMPLEMENTATION <span>×</span> DATA <span>×</span> BUSINESS</p>
       <div class="header-links">
         <a href="https://www.linkedin.com/in/trisha-bhattacharyya" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
         <a href="mailto:trisha.bhattac@gmail.com">SAY HELLO ↗</a>
@@ -32,13 +32,13 @@
           <span class="portrait-sticker">PIPETTE<br>＋ PYTHON</span>
         </div>
         <div class="profile-copy">
-          <p class="eyebrow">LONDON · BIOTECH × R&amp;D INFORMATICS</p>
+          <p class="eyebrow">LONDON · IMPLEMENTATION × DATA ANALYTICS</p>
           <h1 id="name">Trisha<br>Bhattacharyya<span class="period">.</span></h1>
-          <p class="tagline">Equal parts pipette &amp; Python.</p>
+          <p class="tagline">Turning business needs into working data solutions.</p>
           <div class="identity-chip">
-            <span>WORKFLOW DESIGN</span>
+            <span>TECH CONSULTING</span>
             <span class="chip-divider"></span>
-            <span>SCIENTIFIC DATA</span>
+            <span>DATA ANALYTICS</span>
           </div>
           <a class="download-cv" href="assets/Trisha-Bhattacharyya-CV.pdf" download="Trisha-Bhattacharyya-CV.pdf" aria-label="Download Trisha Bhattacharyya's CV as a PDF">
             <span>DOWNLOAD CV</span>
@@ -54,24 +54,27 @@
         <div class="orbit orbit-two"></div>
         <div class="orbit-center" aria-hidden="true">
           <span class="orbit-center-mark">TB</span>
-          <span>LAB<br>DATA<br>PEOPLE</span>
+          <span>TECH<br>DATA<br>PEOPLE</span>
         </div>
-        <button class="orbit-node node-work is-active" type="button" data-panel="experience" aria-pressed="true">
+        <button class="orbit-node node-work is-active" type="button" data-panel="experience" aria-controls="panel-content" aria-pressed="true">
           <span class="node-icon">01</span><span>WORK</span>
         </button>
-        <button class="orbit-node node-education" type="button" data-panel="education" aria-pressed="false">
+        <button class="orbit-node node-education" type="button" data-panel="education" aria-controls="panel-content" aria-pressed="false">
           <span class="node-icon">02</span><span>EDU</span>
         </button>
-        <button class="orbit-node node-skills" type="button" data-panel="skills" aria-pressed="false">
+        <button class="orbit-node node-skills" type="button" data-panel="skills" aria-controls="panel-content" aria-pressed="false">
           <span class="node-icon">03</span><span>TOOLS</span>
         </button>
-        <button class="orbit-node node-certifications" type="button" data-panel="certifications" aria-pressed="false">
+        <button class="orbit-node node-certifications" type="button" data-panel="certifications" aria-controls="panel-content" aria-pressed="false">
           <span class="node-icon">04</span><span>BADGES</span>
         </button>
-        <button class="orbit-node node-strengths" type="button" data-panel="strengths" aria-pressed="false">
+        <button class="orbit-node node-strengths" type="button" data-panel="strengths" aria-controls="panel-content" aria-pressed="false">
           <span class="node-icon">05</span><span>STRENGTHS</span>
         </button>
-        <p class="map-caption">PICK AN ORBIT<br><span>hover · click · tap</span></p>
+        <button class="orbit-node node-beyond" type="button" data-panel="beyond" aria-controls="panel-content" aria-pressed="false">
+          <span class="node-icon">06</span><span>BEYOND</span>
+        </button>
+        <p class="map-caption">PICK AN ORBIT<br><span>hover · tap · keyboard</span></p>
       </nav>
 
       <aside class="detail-panel" aria-live="polite" aria-label="Portfolio details">
@@ -84,7 +87,7 @@
         </div>
         <div class="panel-footer">
           <span>TRISHA'S PORTFOLIO</span>
-          <span>SCROLL LESS. ASK MORE. ↗</span>
+          <span>TECH × DATA × PEOPLE ↗</span>
         </div>
       </aside>
     </main>
@@ -103,7 +106,7 @@
           <div class="experience-copy">
             <div class="experience-heading"><h3>Zifo</h3><span>2022—25</span></div>
             <p class="role-line">System Analyst → Scientific Application Analyst → Analyst, R&amp;D Informatics and Diagnostics</p>
-            <div class="mini-tags"><span>L7 ESP ELN</span><span>Camunda BPMN</span><span>SQL Server → Oracle</span><span>40% reporting uplift</span></div>
+            <div class="mini-tags"><span>L7 ESP ELN</span><span>Camunda BPMN</span><span>SQL Server → Oracle</span><span>40% less reporting effort</span></div>
           </div>
         </article>
         <article class="experience-card">
@@ -143,23 +146,45 @@
     </template>
 
     <template id="panel-skills">
-      <p class="panel-kicker">TOOLS / THINGS I BUILD WITH</p>
-      <h2>Comfortable in both worlds<span class="period">.</span></h2>
+      <p class="panel-kicker">TOOLS / DATA, PLATFORMS + DELIVERY</p>
+      <h2>From analysis to implementation<span class="period">.</span></h2>
       <div class="skill-groups">
         <section class="skill-group">
-          <span class="skill-label">CODE + DATA</span>
-          <div class="skill-tags"><span>Python</span><span>SQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <span class="skill-label">DATA + ANALYTICS</span>
+          <div class="skill-tags"><span>Python</span><span>SQL</span><span>Power BI</span><span>HPLC data modelling</span></div>
         </section>
         <section class="skill-group">
-          <span class="skill-label">R&amp;D SYSTEMS</span>
-          <div class="skill-tags"><span>ELN / LIMS</span><span>Camunda</span><span>Agentic AI</span><span>APIs</span><span>ETL</span></div>
+          <span class="skill-label">DATABASES + PLATFORMS</span>
+          <div class="skill-tags"><span>Snowflake</span><span>Oracle</span><span>MongoDB</span><span>SQL Server</span><span>ELN / LIMS</span></div>
         </section>
         <section class="skill-group">
-          <span class="skill-label">DATA + DELIVERY</span>
-          <div class="skill-tags"><span>Power BI</span><span>Docker</span><span>YAML</span><span>Workflow design</span></div>
+          <span class="skill-label">IMPLEMENTATION + BUILD</span>
+          <div class="skill-tags"><span>Camunda BPMN</span><span>APIs</span><span>ETL</span><span>Agentic AI</span><span>Python</span><span>HTML / CSS / JS</span><span>Raspberry Pi</span><span>Docker</span><span>YAML</span></div>
         </section>
       </div>
-      <p class="panel-note">Turning the messy middle between a lab question and a usable system into something that works.</p>
+      <p class="panel-note">Tools I've used to connect business questions, scientific workflows, and usable systems.</p>
+    </template>
+
+    <template id="panel-beyond">
+      <p class="panel-kicker">BEYOND THE LAB / CLIENTS + DELIVERY</p>
+      <h2>Make it useful. Make it work<span class="period">.</span></h2>
+      <div class="project-list">
+        <article class="project-card">
+          <span class="project-label">RAPID PROTOTYPING · RASPBERRY PI</span>
+          <h3>German-language client app · 2 weeks</h3>
+          <p>Learned an unfamiliar stack, built and deployed the Raspberry Pi proof of concept in German. The client loved it; it became a full-time project.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-label">POWER BI · HPLC DATA MODELLING</span>
+          <h3>40% less reporting effort</h3>
+          <p>Built a Power BI dashboard on an HPLC data model, reducing reporting effort by 40%.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-label">CLIENT-FACING · TRANSFERABLE SKILLS</span>
+          <h3>Receptionist · La Famiglia</h3>
+          <p>Current client-facing work: clear communication, coordination, and calm problem-solving under pressure.</p>
+        </article>
+      </div>
     </template>
 
     <template id="panel-certifications">

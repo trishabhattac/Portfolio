@@ -1,6 +1,6 @@
 # Trisha Bhattacharyya — Portfolio
 
-A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, and professional strengths by hovering, tapping, or using the keyboard. The strengths panel uses Trisha's official 16Personalities type and career-relevant examples. On small screens the orbits become touch-friendly tabs. No build step or external packages are required.
+A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, professional strengths, and client-facing project examples by hovering, tapping, or using the keyboard. On small screens the orbits become touch-friendly tabs. No build step or external packages are required.
 
 ## Preview locally
 
@@ -14,4 +14,8 @@ To add more personal photos later, place them in `assets/` and link them from a 
 
 ## Publish
 
-This folder can be published as a static site from the project root on GitHub Pages or another static host; there is no build command.
+This project is published with GitHub Pages from the `main` branch and repository root. After changes are pushed, GitHub Pages updates the public site:
+
+https://trishabhattac.github.io/Portfolio/
+
+Add that URL to LinkedIn under **Featured → Add a link** or **Contact info → Website**.
