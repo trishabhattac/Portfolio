@@ -1,49 +1,25 @@
-document.querySelectorAll(".experience-card").forEach((card) => {
-  const summary = card.querySelector("summary");
-  let hovered = false;
-  let focused = false;
-  let automaticallyOpened = false;
-  let manuallyControlled = false;
+const infoPanel = document.querySelector("#info-panel");
+const orbitNodes = [...document.querySelectorAll(".orbit-node")];
 
-  const updateAutomaticState = () => {
-    if (manuallyControlled) return;
+function showPanel(node) {
+  const template = document.querySelector(`#panel-${node.dataset.panel}`);
+  if (!template || node.getAttribute("aria-pressed") === "true") return;
 
-    const shouldOpen = hovered || focused;
-    card.open = shouldOpen;
-    automaticallyOpened = shouldOpen;
-  };
+  infoPanel.replaceChildren(template.content.cloneNode(true));
 
-  card.addEventListener("pointerenter", () => {
-    hovered = true;
-    updateAutomaticState();
-  });
+  for (const orbitNode of orbitNodes) {
+    orbitNode.setAttribute("aria-pressed", String(orbitNode === node));
+  }
+}
 
-  card.addEventListener("pointerleave", () => {
-    hovered = false;
-    updateAutomaticState();
-  });
+for (const node of orbitNodes) {
+  node.addEventListener("pointerenter", () => showPanel(node));
+  node.addEventListener("focus", () => showPanel(node));
+  node.addEventListener("click", () => showPanel(node));
+}
 
-  card.addEventListener("focusin", () => {
-    focused = true;
-    updateAutomaticState();
-  });
-
-  card.addEventListener("focusout", (event) => {
-    if (!card.contains(event.relatedTarget)) {
-      focused = false;
-      updateAutomaticState();
-    }
-  });
-
-  summary.addEventListener("click", (event) => {
-    if (automaticallyOpened) {
-      event.preventDefault();
-      automaticallyOpened = false;
-      manuallyControlled = true;
-      card.open = true;
-      return;
-    }
-
-    manuallyControlled = true;
-  });
-});
+const initialNode = orbitNodes.find((node) => node.getAttribute("aria-pressed") === "true");
+if (initialNode) {
+  const initialTemplate = document.querySelector(`#panel-${initialNode.dataset.panel}`);
+  if (initialTemplate) infoPanel.replaceChildren(initialTemplate.content.cloneNode(true));
+}
