@@ -3,138 +3,188 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3eee7">
-    <meta
-      name="description"
-      content="Trisha Bhattacharyya: biotech, R&D informatics, and equal parts pipette and Python."
-    >
-    <title>Trisha Bhattacharyya — Equal parts pipette &amp; Python</title>
+    <meta name="theme-color" content="#651c3d">
+    <meta name="description" content="Trisha Bhattacharyya — biotech, R&D informatics, and a curious mind.">
+    <title>Trisha Bhattacharyya — biotech × systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#explore">Skip to portfolio</a>
-
-    <header class="topbar">
-      <a class="identity" href="#home" aria-label="Trisha Bhattacharyya, home">
-        <span class="monogram" aria-hidden="true">TB</span>
-        <span class="identity-copy">
-          <strong>Trisha Bhattacharyya</strong>
-          <small>BIOTECH × R&amp;D INFORMATICS</small>
-        </span>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Trisha Bhattacharyya, home">
+        <span class="monogram">TB</span>
+        <span>TRISHA BHATTACHARYYA</span>
       </a>
-      <div class="top-links">
-        <a href="https://www.linkedin.com/in/trisha-bhattacharyya" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="say-hello" href="mailto:trisha.bhattac@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+      <p class="header-note">BIOTECH <span>×</span> R&amp;D SYSTEMS <span>×</span> PEOPLE</p>
+      <div class="header-links">
+        <a href="https://www.linkedin.com/in/trisha-bhattacharyya" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
+        <a href="mailto:trisha.bhattac@gmail.com">SAY HELLO ↗</a>
       </div>
     </header>
 
-    <main id="home">
-      <section class="stage" id="explore" aria-label="Interactive portfolio map">
-        <div class="intro">
-          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> LONDON · IMPERIAL MSc</p>
-          <h1>Equal parts<br><em>pipette</em> &amp;<br><em>Python.</em></h1>
-          <p class="intro-line">LAB <span>·</span> DATA <span>·</span> PEOPLE</p>
-          <p class="explore-hint">Pick a planet.<br><span>Hover, tap or tab to explore.</span></p>
+    <main class="dashboard" id="top">
+      <section class="profile-card" aria-labelledby="name">
+        <div class="portrait-frame">
+          <img src="assets/trisha-profile.jpg" alt="Professional portrait of Trisha Bhattacharyya">
+          <span class="portrait-sticker">PIPETTE<br>＋ PYTHON</span>
         </div>
-
-        <div class="orbit-map" role="group" aria-label="Explore Trisha's science, work, skills, people, education, and personality">
-          <span class="orbit orbit-one" aria-hidden="true"></span>
-          <span class="orbit orbit-two" aria-hidden="true"></span>
-          <span class="orbit orbit-three" aria-hidden="true"></span>
-          <span class="orbit-dot orbit-dot-one" aria-hidden="true"></span>
-          <span class="orbit-dot orbit-dot-two" aria-hidden="true"></span>
-          <span class="orbit-dot orbit-dot-three" aria-hidden="true"></span>
-
-          <div class="orbit-core" aria-hidden="true">
-            <span class="core-star">✳</span>
-            <strong>TRISHA</strong>
-            <small>SCIENCE IN MOTION</small>
+        <div class="profile-copy">
+          <p class="eyebrow">LONDON · BIOTECH × R&amp;D INFORMATICS</p>
+          <h1 id="name">Trisha<br>Bhattacharyya<span class="period">.</span></h1>
+          <p class="tagline">Equal parts pipette &amp; Python.</p>
+          <div class="identity-chip">
+            <span>INFJ-T</span>
+            <span class="chip-divider"></span>
+            <span>DECISIVE PLANNER</span>
           </div>
-
-          <button class="orbit-node node-science" type="button" data-panel="science" aria-controls="info-panel" aria-pressed="true">
-            <span class="node-symbol" aria-hidden="true">⌬</span>
-            <span class="node-label">SCIENCE</span>
-          </button>
-          <button class="orbit-node node-work" type="button" data-panel="work" aria-controls="info-panel" aria-pressed="false">
-            <span class="node-symbol" aria-hidden="true">↗</span>
-            <span class="node-label">WORK</span>
-          </button>
-          <button class="orbit-node node-skills" type="button" data-panel="skills" aria-controls="info-panel" aria-pressed="false">
-            <span class="node-symbol" aria-hidden="true">&lt;/&gt;</span>
-            <span class="node-label">SKILLS</span>
-          </button>
-          <button class="orbit-node node-people" type="button" data-panel="people" aria-controls="info-panel" aria-pressed="false">
-            <span class="node-symbol" aria-hidden="true">✳</span>
-            <span class="node-label">PEOPLE</span>
-          </button>
-          <button class="orbit-node node-education" type="button" data-panel="education" aria-controls="info-panel" aria-pressed="false">
-            <span class="node-symbol" aria-hidden="true">∿</span>
-            <span class="node-label">EDUCATION</span>
-          </button>
-          <button class="orbit-node node-mindset" type="button" data-panel="mindset" aria-controls="info-panel" aria-pressed="false">
-            <span class="node-symbol" aria-hidden="true">◌</span>
-            <span class="node-label">MINDSET</span>
-          </button>
         </div>
-
-        <aside class="info-panel" id="info-panel" aria-live="polite" aria-atomic="true"></aside>
+        <span class="margin-note">curiosity, in progress ↗</span>
       </section>
+
+      <nav class="orbit-map" aria-label="Explore Trisha's portfolio">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit-center" aria-hidden="true">
+          <span class="orbit-center-mark">TB</span>
+          <span>LAB<br>DATA<br>PEOPLE</span>
+        </div>
+        <button class="orbit-node node-work is-active" type="button" data-panel="experience" aria-pressed="true">
+          <span class="node-icon">01</span><span>WORK</span>
+        </button>
+        <button class="orbit-node node-education" type="button" data-panel="education" aria-pressed="false">
+          <span class="node-icon">02</span><span>EDU</span>
+        </button>
+        <button class="orbit-node node-skills" type="button" data-panel="skills" aria-pressed="false">
+          <span class="node-icon">03</span><span>TOOLS</span>
+        </button>
+        <button class="orbit-node node-certifications" type="button" data-panel="certifications" aria-pressed="false">
+          <span class="node-icon">04</span><span>BADGES</span>
+        </button>
+        <button class="orbit-node node-personality" type="button" data-panel="personality" aria-pressed="false">
+          <span class="node-icon">05</span><span>VIBE</span>
+        </button>
+        <p class="map-caption">PICK AN ORBIT<br><span>hover · click · tap</span></p>
+      </nav>
+
+      <aside class="detail-panel" aria-live="polite" aria-label="Portfolio details">
+        <div class="panel-topline">
+          <span class="panel-index">FIELD NOTES / 01</span>
+          <span class="panel-spark" aria-hidden="true">✳</span>
+        </div>
+        <div class="panel-content" id="panel-content">
+          <p class="panel-loading">Choose an orbit to explore.</p>
+        </div>
+        <div class="panel-footer">
+          <span>TRISHA'S PORTFOLIO</span>
+          <span>SCROLL LESS. ASK MORE. ↗</span>
+        </div>
+      </aside>
     </main>
 
-    <footer class="footer">
-      <span>TRISHA BHATTACHARYYA <i>·</i> LONDON</span>
-      <div>
-        <a href="https://vizzy.com/@trishabh" target="_blank" rel="noopener noreferrer">More of me <span aria-hidden="true">↗</span></a>
-        <a href="mailto:trisha.bhattac@gmail.com">Email <span aria-hidden="true">↗</span></a>
-      </div>
+    <footer class="site-footer">
+      <span>MADE OF CURIOSITY + GOOD QUESTIONS</span>
+      <a href="https://vizzy.com/@trishabh" target="_blank" rel="noreferrer">PROFILE / VIZZY ↗</a>
     </footer>
 
-    <template id="panel-science">
-      <p class="panel-kicker">01 / SCIENCE</p>
-      <h2>Biology is the starting point.</h2>
-      <p>HIV-1 research at Imperial. Molecular imaging at Stanford.</p>
-      <div class="panel-tags"><span>Immune response</span><span>Imaging + AI</span></div>
-    </template>
-
-    <template id="panel-work">
-      <p class="panel-kicker">02 / WORK</p>
-      <h2>Three years at Zifo.</h2>
-      <p>ELN assay workflows, Camunda, chromatography migrations, and dashboards at Zifo.</p>
-      <div class="panel-tags"><span>ELN workflows</span><span>40% reporting uplift</span></div>
-    </template>
-
-    <template id="panel-skills">
-      <p class="panel-kicker">03 / SKILLS</p>
-      <h2>Comfortable in both worlds.</h2>
-      <p>Tools I use to connect lab needs to working systems.</p>
-      <div class="panel-tags"><span>Python</span><span>SQL</span><span>ELN / LIMS</span><span>Camunda</span><span>Power BI</span><span>Agentic AI</span></div>
-    </template>
-
-    <template id="panel-people">
-      <p class="panel-kicker">04 / PEOPLE</p>
-      <h2>Good work starts with listening.</h2>
-      <p>Scientists in client stand-ups. Year 12 students mentored at Imperial.</p>
-      <div class="panel-tags"><span>English</span><span>Hindi</span><span>Bengali</span></div>
+    <template id="panel-experience">
+      <p class="panel-kicker">EXPERIENCE / 2022—NOW</p>
+      <h2>Work in the wild<span class="period">.</span></h2>
+      <div class="experience-list">
+        <article class="experience-card zifo-card">
+          <div class="brand-box zifo-brand"><img src="assets/zifo-logo.svg" alt="Zifo logo"></div>
+          <div class="experience-copy">
+            <div class="experience-heading"><h3>Zifo</h3><span>2022—25</span></div>
+            <p class="role-line">System Analyst → Scientific Application Analyst → Analyst, R&amp;D Informatics and Diagnostics</p>
+            <div class="mini-tags"><span>L7 ESP ELN</span><span>Camunda BPMN</span><span>SQL Server → Oracle</span><span>40% reporting uplift</span></div>
+          </div>
+        </article>
+        <article class="experience-card">
+          <div class="brand-box imperial-brand"><img src="assets/imperial-logo.png" alt="Imperial College London wordmark"></div>
+          <div class="experience-copy">
+            <div class="experience-heading"><h3>Imperial</h3><span>2025—26</span></div>
+            <p><strong>Postgraduate Researcher</strong> · May–Aug 2026<br><strong>Student Mentor</strong> · Dec 2025–Apr 2026</p>
+            <p class="quiet-line">HIV-1 integration profiles ↔ immune response<br>CIE · Faculty of Natural Sciences</p>
+          </div>
+        </article>
+        <article class="experience-card">
+          <div class="brand-box stanford-brand" aria-label="Stanford Medicine">STANFORD<br><small>MEDICINE</small></div>
+          <div class="experience-copy">
+            <div class="experience-heading"><h3>Mini-Fellowship</h3><span>JUN—AUG ’26</span></div>
+            <p>Molecular imaging + AI applications</p>
+          </div>
+        </article>
+      </div>
     </template>
 
     <template id="panel-education">
-      <p class="panel-kicker">05 / EDUCATION</p>
-      <h2>Biotechnology, then and now.</h2>
-      <p>MSc Applied Biosciences &amp; Biotechnology · Imperial College London (2025–26). BTech Biotechnology · Heritage Institute of Technology (2018–22).</p>
-      <div class="panel-tags"><span>AI Foundations</span><span>DNA Decoded</span><span>Cancer biology</span><span>Critical thinking</span><span>Psychology</span></div>
+      <p class="panel-kicker">EDUCATION / THE SHORT VERSION</p>
+      <h2>Good places to learn<span class="period">.</span></h2>
+      <div class="education-list">
+        <article class="school-card">
+          <div class="school-mark imperial-school"><img src="assets/imperial-logo.png" alt="Imperial College London"></div>
+          <div><h3>Imperial College London</h3><p>MSc Applied Biosciences &amp; Biotechnology</p><span>2025—26 · London</span></div>
+          <span class="school-number">01</span>
+        </article>
+        <article class="school-card">
+          <div class="school-mark heritage-school"><img src="assets/heritage-logo.jpg" alt="Heritage Institute of Technology 25-year seal"></div>
+          <div><h3>Heritage Institute of Technology</h3><p>BTech Biotechnology</p><span>2018—22 · Kolkata</span></div>
+          <span class="school-number">02</span>
+        </article>
+      </div>
+      <p class="panel-note">A biotechnology foundation, with a growing toolkit for research informatics.</p>
     </template>
 
-    <template id="panel-mindset">
-      <p class="panel-kicker">06 / MINDSET · INFJ-T</p>
-      <h2>A decisive, assertive planner.</h2>
-      <div class="metrics">
-        <div class="metric"><span>Extroverted thinking</span><b>94%</b><i style="--score: 94%"></i></div>
-        <div class="metric"><span>Introverted thinking</span><b>83%</b><i style="--score: 83%"></i></div>
-        <div class="metric"><span>Introverted feeling</span><b>59%</b><i style="--score: 59%"></i></div>
-        <div class="metric"><span>Extroverted feeling</span><b>16%</b><i style="--score: 16%"></i></div>
+    <template id="panel-skills">
+      <p class="panel-kicker">TOOLS / THINGS I BUILD WITH</p>
+      <h2>Comfortable in both worlds<span class="period">.</span></h2>
+      <div class="skill-groups">
+        <section class="skill-group">
+          <span class="skill-label">CODE + DATA</span>
+          <div class="skill-tags"><span>Python</span><span>SQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </section>
+        <section class="skill-group">
+          <span class="skill-label">R&amp;D SYSTEMS</span>
+          <div class="skill-tags"><span>ELN / LIMS</span><span>Camunda</span><span>Agentic AI</span><span>APIs</span><span>ETL</span></div>
+        </section>
+        <section class="skill-group">
+          <span class="skill-label">DATA + DELIVERY</span>
+          <div class="skill-tags"><span>Power BI</span><span>Docker</span><span>YAML</span><span>Workflow design</span></div>
+        </section>
       </div>
-      <a class="vizzy-source" href="https://vizzy.com/@trishabh" target="_blank" rel="noopener noreferrer">From my Vizzy profile ↗</a>
+      <p class="panel-note">Turning the messy middle between a lab question and a usable system into something that works.</p>
+    </template>
+
+    <template id="panel-certifications">
+      <p class="panel-kicker">CERTIFICATIONS / BITS OF LEARNING</p>
+      <h2>Curiosity, with receipts<span class="period">.</span></h2>
+      <div class="certificate-grid">
+        <article class="certificate-card certificate-ai"><span class="certificate-stamp">AI</span><div><h3>AI Foundations</h3><p>OpenAI</p></div></article>
+        <article class="certificate-card certificate-dna"><span class="certificate-stamp">DNA</span><div><h3>DNA Decoded</h3><p>DNA Decoded</p></div></article>
+        <article class="certificate-card certificate-critical"><span class="certificate-stamp">THINK</span><div><h3>Developing a Critical Thinking Mindset</h3></div></article>
+        <article class="certificate-card certificate-bio"><span class="certificate-stamp">BIO</span><div><h3>Introduction to the Biology of Cancer</h3></div></article>
+        <article class="certificate-card certificate-psych"><span class="certificate-stamp">WHY?</span><div><h3>Introduction to Psychology</h3></div></article>
+      </div>
+      <p class="panel-note">Completion dates: to confirm.</p>
+    </template>
+
+    <template id="panel-personality">
+      <p class="panel-kicker">VIZZY / THE HUMAN OPERATING SYSTEM</p>
+      <h2>A decisive, assertive planner<span class="period">.</span></h2>
+      <div class="personality-intro"><span class="type-mark">INFJ-T</span><p>That’s the label I use. The psychometrics have a few plot twists.</p></div>
+      <div class="trait-list">
+        <div class="trait"><span>Extroverted thinking</span><span class="trait-track"><i style="--score:94%"></i></span><b>94%</b></div>
+        <div class="trait"><span>Introverted thinking</span><span class="trait-track"><i style="--score:83%"></i></span><b>83%</b></div>
+        <div class="trait"><span>Introverted feeling</span><span class="trait-track"><i style="--score:59%"></i></span><b>59%</b></div>
+        <div class="trait"><span>Extroverted feeling</span><span class="trait-track"><i style="--score:16%"></i></span><b>16%</b></div>
+      </div>
+      <div class="rabbit-hole">
+        <span class="rabbit-label">LATEST WIKIPEDIA DETOUR</span>
+        <p>Charles Darwin, HMS Beagle, and a few footnotes later…</p>
+        <a href="https://en.wikipedia.org/wiki/Second_voyage_of_HMS_Beagle" target="_blank" rel="noreferrer">GO DOWN THE RABBIT HOLE ↗</a>
+      </div>
     </template>
   </body>
 </html>

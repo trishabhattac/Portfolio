@@ -1,25 +1,31 @@
-const infoPanel = document.querySelector("#info-panel");
-const orbitNodes = [...document.querySelectorAll(".orbit-node")];
+const panelContent = document.querySelector("#panel-content");
+const panelIndex = document.querySelector(".panel-index");
+const orbitButtons = [...document.querySelectorAll(".orbit-node")];
 
-function showPanel(node) {
-  const template = document.querySelector(`#panel-${node.dataset.panel}`);
-  if (!template || node.getAttribute("aria-pressed") === "true") return;
+function showPanel(button) {
+  const template = document.querySelector(`#panel-${button.dataset.panel}`);
 
-  infoPanel.replaceChildren(template.content.cloneNode(true));
+  if (!template || !panelContent) {
+    return;
+  }
 
-  for (const orbitNode of orbitNodes) {
-    orbitNode.setAttribute("aria-pressed", String(orbitNode === node));
+  panelContent.replaceChildren(template.content.cloneNode(true));
+  panelIndex.textContent = `FIELD NOTES / ${String(orbitButtons.indexOf(button) + 1).padStart(2, "0")}`;
+
+  for (const orbitButton of orbitButtons) {
+    const active = orbitButton === button;
+    orbitButton.classList.toggle("is-active", active);
+    orbitButton.setAttribute("aria-pressed", String(active));
   }
 }
 
-for (const node of orbitNodes) {
-  node.addEventListener("pointerenter", () => showPanel(node));
-  node.addEventListener("focus", () => showPanel(node));
-  node.addEventListener("click", () => showPanel(node));
+for (const button of orbitButtons) {
+  button.addEventListener("pointerenter", () => showPanel(button));
+  button.addEventListener("focus", () => showPanel(button));
+  button.addEventListener("click", () => showPanel(button));
 }
 
-const initialNode = orbitNodes.find((node) => node.getAttribute("aria-pressed") === "true");
-if (initialNode) {
-  const initialTemplate = document.querySelector(`#panel-${initialNode.dataset.panel}`);
-  if (initialTemplate) infoPanel.replaceChildren(initialTemplate.content.cloneNode(true));
+const initialPanel = orbitButtons.find((button) => button.dataset.panel === "experience");
+if (initialPanel) {
+  showPanel(initialPanel);
 }

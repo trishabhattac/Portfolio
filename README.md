@@ -1,6 +1,6 @@
 # Trisha Bhattacharyya — Portfolio
 
-A compact, responsive portfolio built as an interactive orbit map. Explore the science, work, skills, people, education, and Vizzy personality snapshot by hovering, tapping, or using the keyboard. No build step or external packages are required.
+A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, and a Vizzy-inspired personality snapshot by hovering, tapping, or using the keyboard. On small screens the orbits become touch-friendly tabs. No build step or external packages are required.
 
 ## Preview locally
 
@@ -8,9 +8,9 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000` from this f
 
 ## Update content
 
-Edit the matching panel templates in `index.html`. The orbit map and its panel behavior are in `script.js`; layout and colors are in `styles.css`.
+Edit the matching panel templates in `index.html`. The orbit map and its panel behavior are in `script.js`; layout and colors are in `styles.css`. The current profile image is from Trisha's Vizzy profile. The Zifo, Imperial, and Heritage logo assets are included locally in `assets/`.
 
-To add personal photos later, create an `assets` folder and add the images there, then link them from the relevant panel or a small visual detail. The current design intentionally keeps the first view short and visual.
+To add more personal photos later, place them in `assets/` and link them from a panel or a small visual detail. The current design intentionally keeps the first view short and visual.
 
 ## Publish
 
