@@ -210,7 +210,7 @@ export async function initWork({ reduce, gsap, ScrollTrigger }) {
     const out = swap + 2.4;
     tl.to(chrome.concat(proj), { autoAlpha: 0, duration: 0.25 }, out)
       .to(zoom, { p: 0, duration: 1.1, ease: 'power2.out', onUpdate: drawZoom }, out + 0.1)
-      .to(around, { autoAlpha: 1, duration: 0.3 }, out + 0.9)
+      .to(around.filter((el) => !el.matches('.mc__note')), { autoAlpha: 1, duration: 0.3 }, out + 0.9) // the "keep scrolling" note stays gone: you've seen it
       .to(lidState, { open: LID.crack, duration: 0.4, onUpdate: drawLid }, out + 1.1);
 
     const st = ScrollTrigger.create({

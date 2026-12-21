@@ -105,6 +105,10 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
   margin: 8px 0 0;
   font-style: italic; font-weight: 400; font-size: clamp(18px, 2.1vw, 23px);
 }
+.hero__plain {
+  max-width: 660px; margin: 8px auto 0; padding: 0 8px; text-wrap: balance;
+  font-family: var(--f-mono); font-size: clamp(12px, 1.15vw, 14px); line-height: 1.5; letter-spacing: .01em; opacity: .8;
+}
 .circled { position: relative; display: inline-block; margin: 0 .22em 0 .3em; white-space: nowrap; color: var(--maroon); }
 .circled__ring {
   position: absolute; left: -30%; top: -48%; width: 160%; height: 196%;
@@ -115,7 +119,7 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 .stage {
   position: relative; z-index: 2;
   width: min(96vw, 820px);
-  height: clamp(360px, calc(100svh - 414px), 660px);
+  height: clamp(360px, calc(100svh - 434px), 660px);
   margin-top: 6px;
 }
 
@@ -257,7 +261,8 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 .mc__char:focus-visible { outline: 2px dashed var(--maroon); outline-offset: 6px; }
 .mc__char.is-zooming { will-change: transform; }
 /* pinned on big screens: exactly one window tall, me in the middle of it */
-.mc.is-pinned { height: 100vh; height: 100svh; justify-content: center; padding-top: 40px; padding-bottom: 20px; }
+.mc.is-pinned { height: 100vh; height: 100svh; justify-content: center; padding-top: 24px; padding-bottom: 12px; }
+.mc.is-pinned .mc__char { height: min(66vh, 620px); }
 
 .mc__note {
   position: absolute; left: 92%; top: 52%; margin: 0;
@@ -279,7 +284,7 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
    ========================================================== */
 .edu {
   position: relative; overflow: hidden;
-  padding: clamp(80px, 14vh, 140px) 20px clamp(80px, 12vh, 120px);
+  padding: clamp(80px, 14vh, 140px) 20px clamp(36px, 5vh, 56px);
 }
 .edu__head { position: relative; z-index: 1; text-align: center; margin-bottom: clamp(32px, 6vh, 56px); }
 .edu h2 {
@@ -498,7 +503,6 @@ button.folder__btn:hover, button.folder__btn:focus-visible, .folder.is-open butt
 .proj__open:focus-visible { outline: 2px dashed var(--maroon); outline-offset: 4px; }
 
 @media (max-width: 600px) {
-  .proj__sticker { width: 88px; right: -6px; bottom: -16px; font-size: 13px; }
 }
 
 /* the "consulting skills" laptop sticker on the L7 card */
@@ -656,7 +660,10 @@ button.folder__btn:hover, button.folder__btn:focus-visible, .folder.is-open butt
 .deck__stickers { margin: 0; padding: 0; list-style: none; display: flex; gap: clamp(14px, 2vw, 26px); }
 .certs .badge { color: var(--ink); }
 .certs .folder__btn { margin-top: -4px; }
-.certs .badge__tip { bottom: auto; top: calc(100% + 14px); width: max-content; max-width: 170px; white-space: normal; text-align: center; line-height: 1.35; }
+.certs .badge__tip { /* the certification's name: on hover, focus or tap. Wraps when long. */
+  bottom: auto; top: calc(100% + 14px); width: max-content; max-width: 160px;
+  white-space: normal; text-align: center; line-height: 1.35; rotate: calc(-1 * var(--tilt, 0deg));
+}
 .certs { gap: 30px; }
 /* side by side: imperial/ with the thesis, certifications/ with the stickers, headings level */
 @media (min-width: 601px) {
@@ -671,15 +678,16 @@ button.folder__btn:hover, button.folder__btn:focus-visible, .folder.is-open butt
   rotate: var(--tilt, 0deg); transform-origin: 50% 60%;
   transition: rotate .35s cubic-bezier(.3, 1.6, .5, 1), scale .35s cubic-bezier(.3, 1.6, .5, 1);
 }
-.badge:hover { rotate: 0deg; scale: 1.08; }
+.badge:hover, .badge:focus-visible { rotate: 0deg; scale: 1.08; }
+.badge { cursor: help; outline: none; }
+.badge:focus-visible .badge__art { outline: 2px dashed var(--blush); outline-offset: 4px; border-radius: 50%; }
 .badge__art, .badge__art svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
 .badge__text { /* sits in the rosette's empty middle */
   position: absolute; left: 50%; top: 40.9%; translate: -50% -50%;
   width: 56%; text-align: center;
-  font-weight: 600; font-size: 9.5px; line-height: 1.05; font-variation-settings: "SOFT" 100, "opsz" 30;
+  font-weight: 600; font-size: 11px; line-height: 1.05; font-variation-settings: "SOFT" 100, "opsz" 30;
+  overflow-wrap: break-word;
 }
-.badge__text--long { font-size: 8.6px; line-height: 1.02; }
-.badge__text small { display: block; margin-bottom: 2px; font-family: var(--f-mono); font-weight: 500; font-size: 6.8px; letter-spacing: .04em; text-transform: uppercase; color: var(--maroon); }
 .badge__when {
   position: absolute; left: 50%; bottom: -2px; translate: -50% 0;
   font-family: var(--f-mono); font-size: 9px; white-space: nowrap;
@@ -691,7 +699,7 @@ button.folder__btn:hover, button.folder__btn:focus-visible, .folder.is-open butt
   font-family: var(--f-mono); font-size: 11px; color: var(--cream); background: var(--ink); border-radius: 6px;
   opacity: 0; pointer-events: none; transition: opacity .15s, translate .15s;
 }
-.badge:hover .badge__tip { opacity: 1; translate: -50% 0; }
+.badge:hover .badge__tip, .badge:focus .badge__tip { opacity: 1; translate: -50% 0; }
 @media (prefers-reduced-motion: reduce) { .badge, .dock__app { transition: none; } }
 
 /* ============ the chapter index: ① where I started ② what I build ③ say hi ============ */
@@ -765,7 +773,7 @@ main { position: relative; }
 /* ==========================================================
    5. CONTACT · say hi
    ========================================================== */
-.contact { position: relative; overflow: hidden; padding: clamp(80px, 12vh, 120px) 20px 28px; }
+.contact { position: relative; overflow: hidden; padding: clamp(40px, 6vh, 64px) 20px 28px; }
 .contact__head { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .contact h2 {
   margin: 0; font-weight: 600; font-size: clamp(36px, 5vw, 60px); line-height: 1; letter-spacing: -.02em;
@@ -893,3 +901,22 @@ main { position: relative; }
   .chapters a:hover span, .chapters a:focus-visible span, .chapters a.is-telling span { translate: -50% 0; }
 }
 @media (prefers-reduced-motion: reduce) { .chapters, .chapters span { transition: none; } .chapters a[aria-current] b { animation: none; } }
+
+/* keep a lane free for the chapter index on the right, so it never sits on text */
+@media (min-width: 701px) {
+  .edu, .contact, .mc:not(.is-pinned) { padding-left: 72px; padding-right: 72px; }
+  .is-pinned .panels { padding: 0 56px; }
+}
+/* phones: the chapter bar only shows when you need it (scrolling back up, or arriving
+   in a new chapter), so it never covers a card while you read */
+@media (max-width: 700px) {
+  .chapters.is-on:not(.is-shown) { opacity: 0; visibility: hidden; translate: -50% 12px; }
+  /* the consulting sticker joins the card's flow, under its one-liner */
+  .proj__sticker {
+    position: static; order: 1; align-self: flex-start;
+    width: auto; aspect-ratio: auto; margin: -8px 0 16px; padding: 6px 14px 7px;
+    border-radius: 999px; rotate: -2deg; font-size: 14px;
+  }
+  .proj__sticker b { display: inline; margin: 0 6px 0 0; }
+  .proj__open { order: 2; }
+}
