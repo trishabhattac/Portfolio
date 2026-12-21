@@ -1,62 +1,92 @@
-// Section 4 · Projects
-// The section is my laptop's desktop: a menu bar with a London clock, five project
-// windows (illustration, one big number that counts up, a story that "maximises"
-// out of its window), a dock, and certification stickers on the deck below.
-// Little me cameos on two windows; on L7 the 39 cursors collapse into one button.
+// Section 4 · Projects: my laptop
+// Projects never sit in the page scroll. They live in a full-screen "laptop" (a <dialog>)
+// that only opens from the laptop in tech mode: it switches on, the windows pop up and
+// their numbers count, and "close laptop" (or Esc) puts you back where you were.
+// Inside: a menu bar with a London clock, five project windows (a story "maximises"
+// out of each), a dock of everyday apps, and certification stickers on the deck.
+// Without JS the dialog simply stays open in the page, so everything is still readable.
 
 import { fillSVG } from './inline-svg.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const BIG_CURSOR = { x: 330, y: 160 }; // where the single cursor sits in l7-39-clicks.svg
 
-export async function initProjects({ reduce, gsap, ScrollTrigger }) {
-  const sec = document.querySelector('.projects');
-  const cards = [...sec.querySelectorAll('.proj')];
+export async function initProjects({ reduce, gsap }) {
+  const view = document.querySelector('.laptop-view');
+  const desk = view.querySelector('.desk');
+  const black = view.querySelector('.laptop-view__black');
+  const cards = [...view.querySelectorAll('.proj')];
 
-  setUpWindow(sec, { reduce, gsap });
-  startClock(sec.querySelector('.menubar__clock'));
+  view.close?.(); // JS is here, so it becomes a pop-up laptop rather than a page section
+  setUpWindow(view, { reduce, gsap });
+  startClock(view.querySelector('.menubar__clock'));
+
+  // ---- open / close ----
+  let intro = () => {};
+  const open = ({ dive } = {}) => {
+    if (view.open) return;
+    view.classList.add('is-modal');
+    document.documentElement.classList.add('laptop-open');
+    view.showModal();
+    desk.scrollTop = 0;
+    view.querySelector('#proj-title').focus({ preventScroll: true });
+    if (gsap && !reduce) {
+      // the screen switches on: black lifts, the desktop brightens and settles
+      if (dive) gsap.fromTo(black, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.7, ease: 'power2.out' });
+      gsap.fromTo(desk, { filter: 'brightness(.35) saturate(.6)', scale: 1.03 },
+        { filter: 'brightness(1) saturate(1)', scale: 1, duration: 0.9, ease: 'power2.out', clearProps: 'filter,transform' });
+    }
+    intro();
+  };
+  const finish = () => {
+    view.close();
+    view.classList.remove('is-modal');
+    document.documentElement.classList.remove('laptop-open');
+    document.dispatchEvent(new CustomEvent('laptop:closed'));
+  };
+  const shut = () => {
+    if (!view.open) return;
+    if (gsap && !reduce) gsap.to(view, { opacity: 0, scale: 0.97, duration: 0.3, ease: 'power2.in', onComplete: () => { finish(); gsap.set(view, { clearProps: 'opacity,transform' }); } });
+    else finish();
+  };
+  view.querySelector('.laptop-view__close').addEventListener('click', shut);
+  view.addEventListener('cancel', (e) => { e.preventDefault(); shut(); }); // Esc
+  document.addEventListener('laptop:open', (e) => open(e.detail || {}));
 
   await Promise.all([
-    ...[...sec.querySelectorAll('[data-art]')].map((el) => fillSVG(el, `assets/projects/${el.dataset.art}.svg`)),
-    ...[...sec.querySelectorAll('[data-cameo]')].map((el) => fillSVG(el, `assets/character/${el.dataset.cameo}.svg`)),
-    ...[...sec.querySelectorAll('[data-dock-art]')].map((el) => fillSVG(el, `assets/projects/${el.dataset.dockArt}.svg`, { preserveAspectRatio: 'xMidYMid slice' })),
-    // the certification rosettes on the deck
-    ...[...document.querySelectorAll('[data-badge]')].map((el) => fillSVG(el, 'assets/badges/cert-badge.svg')),
+    ...[...view.querySelectorAll('[data-art]')].map((el) => fillSVG(el, `assets/projects/${el.dataset.art}.svg`)),
+    ...[...document.querySelectorAll('[data-cameo]')].map((el) => fillSVG(el, `assets/character/${el.dataset.cameo}.svg`)),
+    ...[...view.querySelectorAll('[data-dock-icon]')].map((el) => fillSVG(el, `assets/dock/${el.dataset.dockIcon}.svg`)),
+    ...[...view.querySelectorAll('[data-badge]')].map((el) => fillSVG(el, 'assets/badges/cert-badge.svg')),
   ]);
 
-  if (!gsap || !ScrollTrigger || reduce) return; // numbers already read their final values in the HTML
+  if (!gsap || reduce) return; // numbers already read their final values in the HTML
 
-  cards.forEach((card) => {
+  // ---- every time the laptop opens: windows pop up, numbers count, cursors collapse ----
+  const runs = cards.map((card) => {
     const num = card.querySelector('.proj__num');
     const to = Number(num.dataset.to);
     const from = Number(num.dataset.from || 0);
     const fmt = (v) => Math.round(v).toLocaleString('en-GB');
-    const counter = { v: from };
-    num.textContent = fmt(from);
-
-    gsap.set(card, { opacity: 0 });
     const l7 = card.dataset.proj === 'l7' ? cursorCollapse(card, gsap) : null;
-
-    ScrollTrigger.create({
-      trigger: card,
-      start: 'top 82%',
-      once: true,
-      onEnter: () => {
-        gsap.fromTo(card, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'transform,opacity' });
-        if (Math.abs(to - from) < 10) { // "1 weeks" mid-count reads wrong: small numbers just pop in
-          num.textContent = fmt(to);
-          gsap.fromTo(num, { scale: 0.3, opacity: 0, display: 'inline-block' }, { scale: 1, opacity: 1, duration: 0.6, delay: 0.3, ease: 'back.out(2.5)' });
-          l7?.play();
-          return;
-        }
+    return (i) => {
+      const delay = 0.35 + i * 0.09;
+      gsap.fromTo(card, { y: 40, opacity: 0 }, { y: 0, opacity: 1, delay, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
+      if (Math.abs(to - from) < 10) { // "1 weeks" mid-count reads wrong: small numbers just pop in
+        num.textContent = fmt(to);
+        gsap.fromTo(num, { scale: 0.3, opacity: 0, display: 'inline-block' }, { scale: 1, opacity: 1, delay: delay + 0.3, duration: 0.6, ease: 'back.out(2.5)' });
+      } else {
+        const counter = { v: from };
+        num.textContent = fmt(from);
         gsap.to(counter, {
-          v: to, delay: 0.3, duration: Math.abs(to - from) > 1000 ? 2.2 : 1.4, ease: 'power2.out',
+          v: to, delay: delay + 0.3, duration: Math.abs(to - from) > 1000 ? 2.2 : 1.4, ease: 'power2.out',
           onUpdate: () => { num.textContent = fmt(counter.v); },
         });
-        l7?.play();
-      },
-    });
+      }
+      l7?.restart(true);
+    };
   });
+  intro = () => runs.forEach((run, i) => run(i));
 }
 
 // the L7 illustration: 39 little cursors in a grid, an arrow, one big button with one big cursor.
@@ -102,8 +132,8 @@ function startClock(el) {
   setInterval(tick, 20000);
 }
 
-function setUpWindow(sec, { reduce, gsap }) {
-  const win = sec.querySelector('.win');
+function setUpWindow(view, { reduce, gsap }) {
+  const win = view.querySelector('.win');
   const title = win.querySelector('.win__title');
   const path = win.querySelector('.win__path');
   const content = win.querySelector('.win__content');
@@ -116,10 +146,10 @@ function setUpWindow(sec, { reduce, gsap }) {
     content.innerHTML = card.querySelector('.proj__more').innerHTML;
     if (win.showModal) win.showModal(); else win.setAttribute('open', '');
     win.querySelector('.win__body').scrollTop = 0;
-    // "maximise": grow the story window out of the card (or dock icon) that opened it
+    // "maximise": grow the story window out of the card that opened it
     if (gsap && !reduce) {
       const r = win.getBoundingClientRect();
-      const c = (from.closest('.proj') || from).getBoundingClientRect();
+      const c = from.closest('.proj').getBoundingClientRect();
       gsap.fromTo(win, {
         x: c.left + c.width / 2 - (r.left + r.width / 2),
         y: c.top + c.height / 2 - (r.top + r.height / 2),
@@ -128,9 +158,7 @@ function setUpWindow(sec, { reduce, gsap }) {
     }
   };
 
-  sec.querySelectorAll('.proj__open').forEach((btn) => btn.addEventListener('click', () => open(btn.closest('.proj'), btn)));
-  sec.querySelectorAll('.dock__app').forEach((btn) => btn.addEventListener('click', () =>
-    open(sec.querySelector(`.proj[data-proj="${btn.dataset.open}"]`), btn)));
+  view.querySelectorAll('.proj__open').forEach((btn) => btn.addEventListener('click', () => open(btn.closest('.proj'), btn)));
 
   const close = () => { if (win.close) win.close(); else win.removeAttribute('open'); };
   win.querySelector('.win__close').addEventListener('click', close);
@@ -139,5 +167,6 @@ function setUpWindow(sec, { reduce, gsap }) {
     const r = win.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
   });
+  win.addEventListener('cancel', (e) => e.stopPropagation());
   win.addEventListener('close', () => opener?.focus());
 }

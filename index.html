@@ -131,6 +131,7 @@
     <header class="edu__head">
       <p class="edu__hand">where it all started</p>
       <h2 id="edu-title">Education</h2>
+      <span class="edu__cameo" data-cameo="trisha-microscope" aria-hidden="true"></span>
       <p class="edu__hint" aria-hidden="true"><span class="hover-only">hover a card to flip it</span><span class="touch-only">tap a card to flip it</span></p>
     </header>
     <div class="edu__cards">
@@ -236,17 +237,10 @@
   <!-- the dark screen between diving into the laptop and it switching on -->
   <div class="portal" aria-hidden="true"></div>
 
-  <!-- ============ 4. PROJECTS ============ -->
-  <section class="projects" id="projects" aria-labelledby="proj-title">
-    <div class="orns" aria-hidden="true">
-      <span class="orn orn--keep" data-doodle="doodle-brackets" style="--x:4%;--y:3%;--w:70px;--r:-8deg"></span>
-      <span class="orn" data-doodle="doodle-sparkle" style="--x:90%;--y:4%;--w:26px;--r:0deg"></span>
-      <span class="orn" data-doodle="doodle-dna" style="--x:95%;--y:30%;--w:36px;--r:14deg"></span>
-      <span class="orn" data-doodle="doodle-dots" style="--x:1%;--y:40%;--w:44px;--r:0deg"></span>
-      <span class="orn" data-doodle="doodle-molecule" style="--x:1%;--y:74%;--w:76px;--r:-10deg"></span>
-      <span class="orn orn--keep" data-doodle="doodle-sparkle" style="--x:93%;--y:70%;--w:20px;--r:0deg"></span>
-      <span class="orn" data-doodle="doodle-loop" style="--x:84%;--y:95%;--w:120px;--r:4deg"></span>
-    </div>
+  <!-- ============ 4. PROJECTS · only reachable through the laptop in tech mode ============ -->
+  <dialog class="laptop-view" id="projects" aria-labelledby="proj-title" open>
+    <div class="laptop-view__black" aria-hidden="true"></div>
+    <button class="laptop-view__close" type="button">close laptop <span aria-hidden="true">×</span></button>
     <div class="laptop">
       <div class="laptop__screen">
         <span class="laptop__cam" aria-hidden="true"></span>
@@ -267,7 +261,6 @@
       <article class="proj" data-proj="raspberry-pi">
         <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">sample-tracker.app</span></div>
         <div class="proj__art" data-art="raspberry-pi-barcode" aria-hidden="true"></div>
-        <span class="proj__cameo" data-cameo="trisha-scanner" aria-hidden="true"></span>
         <p class="proj__big"><span class="visually-hidden">2weeks from design doc to working app</span><span aria-hidden="true"><span class="proj__num" data-to="2">2</span><span class="proj__unit">weeks</span></span></p>
         <p class="proj__label" aria-hidden="true">from design doc to working app</p>
         <h3 class="proj__title">Raspberry Pi sample-tracking app</h3>
@@ -326,7 +319,6 @@
       <article class="proj" data-proj="hiv">
         <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">hiv-pipeline.py</span></div>
         <div class="proj__art" data-art="hiv-integration-sites" aria-hidden="true"></div>
-        <span class="proj__cameo" data-cameo="trisha-microscope" aria-hidden="true"></span>
         <p class="proj__big"><span class="visually-hidden">448,000 integration sites, each mapped</span><span aria-hidden="true"><span class="proj__num" data-to="448000">448,000</span></span></p>
         <p class="proj__label" aria-hidden="true">integration sites, each mapped</p>
         <h3 class="proj__title">HIV&#8209;1 integration site analysis</h3>
@@ -341,13 +333,13 @@
         </div>
       </article>
     </div>
-        <nav class="dock" aria-label="Open a project's story">
-          <button class="dock__app" type="button" data-open="raspberry-pi" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="raspberry-pi-barcode" aria-hidden="true"></span><span class="dock__tip">sample tracker</span></button>
-          <button class="dock__app" type="button" data-open="hplc" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="hplc-dashboard" aria-hidden="true"></span><span class="dock__tip">HPLC dashboard</span></button>
-          <button class="dock__app" type="button" data-open="camunda" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="camunda-bpmn" aria-hidden="true"></span><span class="dock__tip">workflow migration</span></button>
-          <button class="dock__app" type="button" data-open="l7" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="l7-39-clicks" aria-hidden="true"></span><span class="dock__tip">L7 automation</span></button>
-          <button class="dock__app" type="button" data-open="hiv" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="hiv-integration-sites" aria-hidden="true"></span><span class="dock__tip">HIV-1 pipeline</span></button>
-        </nav>
+        <div class="dock" aria-hidden="true">
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="teams"></span><span class="dock__tip">Teams</span></span>
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="outlook"></span><span class="dock__tip">Outlook</span></span>
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="notes"></span><span class="dock__tip">Notes</span></span>
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="calculator"></span><span class="dock__tip">Calculator</span></span>
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="chrome"></span><span class="dock__tip">Chrome</span></span>
+        </div>
         </div>
       </div>
       <div class="laptop__deck" id="certifications" role="region" aria-labelledby="certs-title">
@@ -356,11 +348,14 @@
           <li class="badge" style="--tilt:-8deg">
             <span class="badge__art" data-badge aria-hidden="true"></span>
             <span class="badge__text"><small>OpenAI</small>AI Foundations</span>
+            <span class="badge__tip" aria-hidden="true">OpenAI · AI Foundations</span>
             <span class="badge__when">Dec 2026</span>
           </li>
           <li class="badge" style="--tilt:7deg">
             <span class="badge__art" data-badge aria-hidden="true"></span>
-            <span class="badge__text badge__text--long"><small>LinkedIn Learning</small>Developing a Critical Thinking Mindset</span>
+            <span class="badge__text badge__text--long" aria-hidden="true"><small>LinkedIn Learning</small>Critical Thinking Mindset</span>
+            <span class="visually-hidden">LinkedIn Learning: Developing a Critical Thinking Mindset</span>
+            <span class="badge__tip" aria-hidden="true">Developing a Critical Thinking Mindset</span>
             <span class="badge__when">2025</span>
           </li>
         </ul>
@@ -379,7 +374,7 @@
         <div class="win__content"></div>
       </div>
     </dialog>
-  </section>
+  </dialog>
 
   <!-- TEMP: placeholder until section 6 is built -->
   <section class="soon"><p>the goodbye wave is coming next…</p></section>
