@@ -1,17 +1,26 @@
 // Section 1 · Hero
-// eyes follow the pointer, blinks, click/tap to wave, floating thought clouds,
-// and a tiny walking me who crosses the page now and then.
+// eyes follow the pointer, blinks, click/tap to wave, and floating thought
+// clouds you can click to ask me about.
 
 import { svgNode, fillDoodles, part, drawable } from './inline-svg.js';
 import { initBrain } from './brain.js';
 
+// each thought is a question you can ask me: click it and I answer
+const WORK = { href: '#tech', label: 'see what I built ↓' };
+const ROOTS = { href: '#education', label: 'where I started ↓' };
 const CLOUDS = [
-  // lab side
-  { w: 'biology', x: 0.17, y: 0.12 }, { w: 'genes', x: 0.07, y: 0.3 }, { w: 'lab', x: 0.22, y: 0.45 },
-  { w: 'curious', x: 0.08, y: 0.6 }, { w: 'paint', x: 0.21, y: 0.74 },
-  // code side
-  { w: 'systems', x: 0.83, y: 0.14 }, { w: 'code', x: 0.93, y: 0.34 }, { w: 'data', x: 0.8, y: 0.52 },
-  { w: 'workflows', x: 0.91, y: 0.71 }, { w: 'automation', x: 0.77, y: 0.89 },
+  // how I work, on my left
+  { w: 'biology', x: 0.17, y: 0.12, a: 'MSc at Imperial, BTech in biotech. Science is where I started.', go: ROOTS },
+  { w: 'clients', x: 0.07, y: 0.3, a: 'Client calls, requirements, handover. I’m the one who translates.', go: WORK },
+  { w: 'curious', x: 0.22, y: 0.45, a: 'I ask why a process works the way it does. Then I ask again.' },
+  { w: 'jira', x: 0.08, y: 0.6, a: 'Tickets closed every sprint, test cases written, bugs chased down.', go: WORK },
+  { w: 'paint', x: 0.21, y: 0.74, a: 'Off the screen, I’m usually painting.' },
+  // what I build, on my right
+  { w: 'systems', x: 0.83, y: 0.14, a: '3 years at Zifo as a System Analyst, fitting software to real teams.', go: WORK },
+  { w: 'code', x: 0.93, y: 0.34, a: 'Python, JavaScript, YAML, Docker. Enough to build it, not just spec it.', go: WORK },
+  { w: 'data', x: 0.8, y: 0.52, a: 'Turned HPLC exports into Power BI dashboards: 40% less manual reporting.', go: WORK },
+  { w: 'workflows', x: 0.91, y: 0.71, a: 'Moved a whole lab’s workflows into Camunda: 85% more efficient.', go: WORK },
+  { w: 'automation', x: 0.77, y: 0.89, a: 'A 39-step lab workflow, down to one click.', go: WORK },
 ];
 
 /** A scalloped thought-cloud outline that fits a w×h box. */
@@ -141,7 +150,7 @@ export async function initHero({ reduce, gsap }) {
   const pills = CLOUDS.map(({ w, x, y }, i) => {
     const li = document.createElement('li');
     li.className = 'pill';
-    li.innerHTML = `<svg class="pill__cloud" aria-hidden="true" focusable="false"><g filter="url(#boil)"><path class="pill__shadow"/><path class="pill__fill"/></g></svg><span>${w}</span>`;
+    li.innerHTML = `<svg class="pill__cloud" aria-hidden="true" focusable="false"><g filter="url(#boil)"><path class="pill__shadow"/><path class="pill__fill"/></g></svg><span>${w}</span><button class="pill__hit" type="button" aria-label="Ask me about ${w}"></button>`;
     ring.append(li);
     return { el: li, x, y, phase: rand(0, Math.PI * 2), fx: rand(0.35, 0.6), fy: rand(0.45, 0.8), i };
   });
@@ -158,13 +167,47 @@ export async function initHero({ reduce, gsap }) {
   document.fonts?.ready.then(drawClouds);
   drawClouds();
 
-  // phones have no hover: tap a cloud to light it up
-  ring.addEventListener('pointerdown', (ev) => {
-    const p = ev.target.closest('.pill');
-    if (!p || ev.pointerType === 'mouse') return;
-    p.classList.add('is-on');
-    setTimeout(() => p.classList.remove('is-on'), 1400);
+  // ---- click a thought, I answer it ----
+  const answer = hero.querySelector('.answer');
+  const answerText = answer.querySelector('.answer__text');
+  const answerGo = answer.querySelector('.answer__go');
+  let asked = false;
+  let hideAnswer = null;
+  const closeAnswer = () => {
+    answer.classList.remove('is-on');
+    pills.forEach((p) => p.el.classList.remove('is-on'));
+  };
+  pills.forEach((p, i) => {
+    const { a, go, x } = CLOUDS[i];
+    p.el.querySelector('.pill__hit').addEventListener('click', () => {
+      asked = true;
+      pills.forEach((q) => q.el.classList.toggle('is-on', q === p));
+      answerText.textContent = a;
+      answerGo.hidden = !go;
+      if (go) { answerGo.href = go.href; answerGo.textContent = go.label; }
+      answer.classList.toggle('is-right', x > 0.5); // the answer opens on the cloud's side of my head
+      answer.classList.remove('is-on');
+      void answer.offsetWidth; // restart the pop
+      answer.classList.add('is-on');
+      if (gsap && !reduce) gsap.fromTo(charBtn, { y: 0 }, { y: -8, duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 1 });
+      clearTimeout(hideAnswer);
+      hideAnswer = setTimeout(closeAnswer, 9000);
+    });
   });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.pill, .answer')) closeAnswer(); });
+
+  // until someone asks, a thought puffs up now and then to say "I'm clickable"
+  if (gsap && !reduce) {
+    const nudge = () => {
+      if (asked) return;
+      if (visible && orbit.spread === 1) {
+        const p = pills[Math.floor(Math.random() * pills.length)];
+        gsap.fromTo(p.el.querySelector('.pill__cloud'), { scale: 1 }, { scale: 1.14, duration: 0.22, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 50%' });
+      }
+      setTimeout(nudge, 2600);
+    };
+    setTimeout(nudge, 4200);
+  }
 
   let W = 0, H = 0;
   new ResizeObserver(() => { W = stage.clientWidth; H = stage.clientHeight; drawClouds(); }).observe(stage);

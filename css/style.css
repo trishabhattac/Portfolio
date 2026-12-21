@@ -160,7 +160,7 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
   position: absolute; left: 50%; top: 50%; z-index: 3;
   padding: .95em 1.45em 1.05em;
   font-family: var(--f-mono); font-size: clamp(12px, 1.4vw, 15px); white-space: nowrap;
-  pointer-events: auto; cursor: default; user-select: none; -webkit-user-select: none;
+  pointer-events: auto; cursor: pointer; user-select: none; -webkit-user-select: none;
   transition: color .2s;
   will-change: transform;
 }
@@ -170,6 +170,30 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 .pill__shadow { fill: var(--ink); }
 .pill:hover, .pill.is-on { color: var(--cream); }
 .pill:hover .pill__fill, .pill.is-on .pill__fill { fill: var(--maroon); }
+.pill__hit { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: 40%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pill__hit:focus-visible { outline: 2px dashed var(--maroon); outline-offset: 2px; }
+.pill:has(.pill__hit:focus-visible) { color: var(--cream); }
+.pill:has(.pill__hit:focus-visible) .pill__fill { fill: var(--maroon); }
+
+/* my answer to the thought you clicked */
+.answer {
+  position: absolute; z-index: 6; top: 27%; right: 57%;
+  width: min(250px, 30%); padding: 12px 16px 12px;
+  background: var(--paper); border: 1.8px solid var(--ink); border-radius: 18px 18px 4px 18px; box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--f-head); font-size: 15.5px; line-height: 1.35; color: var(--ink);
+  opacity: 0; visibility: hidden; scale: .5; rotate: 3deg; transform-origin: 100% 100%;
+  transition: opacity .15s, scale .35s cubic-bezier(.3, 1.6, .5, 1), visibility .15s;
+}
+.answer.is-right { right: auto; left: 57%; border-radius: 18px 18px 18px 4px; transform-origin: 0 100%; rotate: -3deg; }
+.answer.is-on { opacity: 1; visibility: visible; scale: 1; }
+.answer__text { margin: 0; }
+.answer__go { display: inline-block; margin-top: 8px; font-family: var(--f-hand); font-weight: 700; font-size: 19px; color: var(--maroon); text-decoration: none; }
+.answer__go:hover, .answer__go:focus-visible { text-decoration: underline wavy var(--blush); }
+.answer__go[hidden] { display: none; }
+@media (max-width: 700px) {
+  .answer, .answer.is-right { left: 50%; right: auto; top: 30%; width: min(280px, 84%); translate: -50% 0; rotate: 0deg; transform-origin: 50% 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .answer { transition: opacity .2s, visibility .2s; scale: 1; } }
 
 /* doodles */
 .stars { position: absolute; z-index: 1; width: clamp(110px, 16vw, 180px); aspect-ratio: 400 / 180; pointer-events: none; }
@@ -799,15 +823,11 @@ main { position: relative; }
 @keyframes nudge { 50% { translate: 0 5px; } }
 @media (prefers-reduced-motion: reduce) { .handoff span { animation: none; } }
 
-/* hero tagline = the map: "lab" and "code" jump to their stops */
-.tagline a { text-decoration: none; position: relative; }
+/* hero tagline: "code" in the same dark tag as "tech mode_" */
 .coded {
   margin-left: .15em; padding: 0 .3em; border-radius: 4px;
   font-family: var(--f-mono); font-style: normal; font-size: .9em; background: var(--ink); color: var(--blush);
-  transition: background .2s;
 }
-.coded:hover, .coded:focus-visible { background: var(--maroon); color: var(--cream); }
-.tagline a:focus-visible { outline: 2px dashed var(--maroon); outline-offset: 4px; }
 
 /* ============ my work, on the main page ============ */
 /* hero: a stamp beside the title */
