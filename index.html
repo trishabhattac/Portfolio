@@ -1,252 +1,109 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#651c3d">
-    <meta name="description" content="Trisha Bhattacharyya — technology implementation, data analytics, and business strategy.">
-    <title>Trisha Bhattacharyya — technology × data</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="script.js?v=8" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Trisha Bhattacharyya, home">
-        <span class="monogram"><span class="mark-glyph" aria-hidden="true">tb<span class="mark-dot">.</span></span></span>
-        <span>TRISHA BHATTACHARYYA</span>
-      </a>
-      <p class="header-note">TECH IMPLEMENTATION <span>×</span> DATA <span>×</span> BUSINESS</p>
-      <div class="header-links">
-        <a href="https://www.linkedin.com/in/trisha-bhattacharyya" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
-        <a href="mailto:trisha.bhattac@gmail.com">SAY HELLO ↗</a>
-      </div>
-    </header>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trisha Bhattacharyya · Systems Analyst &amp; Technical Consultant</title>
+  <meta name="description" content="Trisha Bhattacharyya, a London-based systems analyst and technical consultant who speaks both lab and code.">
+  <meta name="theme-color" content="#F6EFE4">
+  <meta property="og:title" content="Trisha Bhattacharyya · Systems Analyst & Technical Consultant">
+  <meta property="og:description" content="Fluent in lab, fluent in code.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237A1F2E'/%3E%3Ctext x='29' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23F6EFE4' text-anchor='middle'%3Et%3C/text%3E%3Ccircle cx='44' cy='42' r='4' fill='%23E8B4B8'/%3E%3C/svg%3E">
 
-    <main class="dashboard" id="top">
-      <section class="profile-card" aria-labelledby="name">
-        <div class="portrait-frame">
-          <div class="portrait-image-wrap">
-            <img src="assets/trisha-vizzy-profile.jpg" alt="Portrait of Trisha Bhattacharyya">
-          </div>
-          <span class="portrait-sticker">PIPETTE<br>＋ PYTHON</span>
-        </div>
-        <div class="profile-copy">
-          <p class="eyebrow">LONDON · IMPLEMENTATION × DATA ANALYTICS</p>
-          <h1 id="name">Trisha<br>Bhattacharyya<span class="period">.</span></h1>
-          <p class="tagline">Turning business needs into working data solutions.</p>
-          <div class="identity-chip">
-            <span>TECH CONSULTING</span>
-            <span class="chip-divider"></span>
-            <span>DATA ANALYTICS</span>
-          </div>
-          <a class="download-cv" href="assets/Trisha-Bhattacharyya-CV.pdf" download="Trisha-Bhattacharyya-CV.pdf" aria-label="Download Trisha Bhattacharyya's CV as a PDF">
-            <span>DOWNLOAD CV</span>
-            <span class="download-meta">PDF · 1 PAGE</span>
-            <span class="download-arrow" aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <span class="margin-note">curiosity, in progress ↗</span>
-      </section>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 
-      <nav class="orbit-map" aria-label="Explore Trisha's portfolio">
-        <div class="orbit-center" aria-hidden="true">
-          <span class="orbit-center-mark"><span class="mark-glyph" aria-hidden="true">tb<span class="mark-dot">.</span></span></span>
-          <span>TECH<br>DATA<br>PEOPLE</span>
-        </div>
-        <div class="planet-orbit planet-work">
-          <div class="orbit-path" aria-hidden="true"></div>
-          <button class="orbit-node node-work is-active" type="button" data-panel="experience" aria-controls="panel-content" aria-pressed="true">
-            <span class="planet-face"><span class="node-icon">01</span><span>WORK</span></span>
-          </button>
-        </div>
-        <div class="planet-orbit planet-education">
-          <div class="orbit-path" aria-hidden="true"></div>
-          <button class="orbit-node node-education" type="button" data-panel="education" aria-controls="panel-content" aria-pressed="false">
-            <span class="planet-face"><span class="node-icon">02</span><span>EDU</span></span>
-          </button>
-        </div>
-        <div class="planet-orbit planet-skills">
-          <div class="orbit-path" aria-hidden="true"></div>
-          <button class="orbit-node node-skills" type="button" data-panel="skills" aria-controls="panel-content" aria-pressed="false">
-            <span class="planet-face"><span class="node-icon">03</span><span>TOOLS</span></span>
-          </button>
-        </div>
-        <div class="planet-orbit planet-certifications">
-          <div class="orbit-path" aria-hidden="true"></div>
-          <button class="orbit-node node-certifications" type="button" data-panel="certifications" aria-controls="panel-content" aria-pressed="false">
-            <span class="planet-face"><span class="node-icon">04</span><span>BADGES</span></span>
-          </button>
-        </div>
-        <div class="planet-orbit planet-strengths">
-          <div class="orbit-path" aria-hidden="true"></div>
-          <button class="orbit-node node-strengths" type="button" data-panel="strengths" aria-controls="panel-content" aria-pressed="false">
-            <span class="planet-face"><span class="node-icon">05</span><span>STRENGTHS</span></span>
-          </button>
-        </div>
-        <div class="planet-orbit planet-beyond">
-          <div class="orbit-path" aria-hidden="true"></div>
-          <button class="orbit-node node-beyond" type="button" data-panel="beyond" aria-controls="panel-content" aria-pressed="false">
-            <span class="planet-face"><span class="node-icon">06</span><span>BEYOND</span></span>
-          </button>
-        </div>
-      </nav>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
 
-      <aside class="detail-panel" aria-live="polite" aria-label="Portfolio details">
-        <div class="panel-topline">
-          <span class="panel-index">FIELD NOTES / 01</span>
-          <span class="panel-spark" aria-hidden="true">✳</span>
-        </div>
-        <div class="panel-content" id="panel-content">
-          <p class="panel-loading">Choose an orbit to explore.</p>
-        </div>
-        <div class="panel-footer">
-          <span>TRISHA'S PORTFOLIO</span>
-          <span>TECH × DATA × PEOPLE ↗</span>
-        </div>
-      </aside>
-    </main>
+<!-- Shared hand-drawn filters. Every inlined SVG on the page points at these,
+     so their own <defs> are stripped on load (see js/inline-svg.js). -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="n">
+        <animate attributeName="seed" values="2;9;16" dur="0.42s" repeatCount="indefinite" calcMode="discrete"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="crayon" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.55" numOctaves="3" seed="5" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.95" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="streak"/>
+      <feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.72"/></feComponentTransfer>
+      <feMerge><feMergeNode in="base"/><feMergeNode in="streak"/></feMerge>
+    </filter>
+    <filter id="soft" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.7" numOctaves="2" seed="8" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.99  0 0 0 0 0.88  0 0 0 0 0.76  1.4 0 0 0 -0.62" result="m"/>
+      <feComposite in="m" in2="SourceGraphic" operator="in" result="hl"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hl"/></feMerge>
+    </filter>
+    <filter id="crayon2" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.5 0.03" numOctaves="3" seed="11" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.95" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="streak"/>
+      <feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+      <feMerge><feMergeNode in="base"/><feMergeNode in="streak"/></feMerge>
+    </filter>
+    <pattern id="smock" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#7A1F2E"/>
+      <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#A13A4B" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+</svg>
 
-    <footer class="site-footer">
-      <span>MADE OF CURIOSITY + GOOD QUESTIONS</span>
-      <a href="https://vizzy.com/@trishabh" target="_blank" rel="noreferrer">PROFILE / VIZZY ↗</a>
-    </footer>
+<header class="topbar">
+  <a class="brand" href="#top">Trisha Bhattacharyya</a>
+  <span class="topbar__where">London</span>
+  <a class="topbar__cv" href="assets/cv/Trisha-Bhattacharyya-CV.pdf" download>CV&nbsp;↓</a>
+</header>
 
-    <template id="panel-experience">
-      <p class="panel-kicker">EXPERIENCE / 2022—NOW</p>
-      <h2>Work in the wild<span class="period">.</span></h2>
-      <div class="experience-list">
-        <article class="experience-card zifo-card">
-          <div class="brand-box zifo-brand"><img src="assets/zifo-logo.svg" alt="Zifo logo"></div>
-          <div class="experience-copy">
-            <div class="experience-heading"><h3>Zifo</h3><span>2022—25</span></div>
-            <p class="role-line">System Analyst → Scientific Application Analyst → Analyst, R&amp;D Informatics and Diagnostics</p>
-            <div class="mini-tags"><span>L7 ESP ELN</span><span>Camunda BPMN</span><span>SQL Server → Oracle</span><span>40% less reporting effort</span></div>
-          </div>
-        </article>
-        <article class="experience-card">
-          <div class="brand-box imperial-brand"><img src="assets/imperial-logo.png" alt="Imperial College London wordmark"></div>
-          <div class="experience-copy">
-            <div class="experience-heading"><h3>Imperial</h3><span>2025—26</span></div>
-            <p><strong>Postgraduate Researcher</strong> · May–Aug 2026<br><strong>Student Mentor</strong> · Dec 2025–Apr 2026</p>
-            <p class="quiet-line">HIV-1 integration profiles ↔ immune response<br>CIE · Faculty of Natural Sciences</p>
-          </div>
-        </article>
-        <article class="experience-card">
-          <div class="brand-box stanford-brand" aria-label="Stanford Medicine">STANFORD<br><small>MEDICINE</small></div>
-          <div class="experience-copy">
-            <div class="experience-heading"><h3>Mini-Fellowship</h3><span>JUN—AUG ’26</span></div>
-            <p>Molecular imaging + AI applications</p>
-          </div>
-        </article>
-      </div>
-    </template>
+<main>
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <p class="hello" data-intro>hi, I'm Trisha</p>
+      <h1 id="hero-title">
+        <span class="line" data-intro>Systems Analyst <span class="amp">&amp;</span></span>
+        <span class="line" data-intro>Technical Consultant</span>
+      </h1>
+      <span class="underline" data-doodle="doodle-underline" aria-hidden="true"></span>
+      <p class="tagline" data-intro>fluent in <span class="circled">lab</span>, fluent in code</p>
+    </div>
 
-    <template id="panel-education">
-      <p class="panel-kicker">EDUCATION / THE SHORT VERSION</p>
-      <h2>Good places to learn<span class="period">.</span></h2>
-      <div class="education-list">
-        <article class="school-card">
-          <div class="school-mark imperial-school"><img src="assets/imperial-logo.png" alt="Imperial College London"></div>
-          <div><h3>Imperial College London</h3><p>MSc Applied Biosciences &amp; Biotechnology</p><span>2025—26 · London</span></div>
-          <span class="school-number">01</span>
-        </article>
-        <article class="school-card">
-          <div class="school-mark heritage-school"><img src="assets/heritage-logo.jpg" alt="Heritage Institute of Technology 25-year seal"></div>
-          <div><h3>Heritage Institute of Technology</h3><p>BTech Biotechnology</p><span>2018—22 · Kolkata</span></div>
-          <span class="school-number">02</span>
-        </article>
-      </div>
-      <p class="panel-note">A biotechnology foundation, with a growing toolkit for research informatics.</p>
-    </template>
+    <div class="stage" id="stage">
+      <span class="stars stars--l" data-doodle="doodle-stars" aria-hidden="true"></span>
+      <span class="stars stars--r" data-doodle="doodle-stars" aria-hidden="true"></span>
 
-    <template id="panel-skills">
-      <p class="panel-kicker">TOOLS / DATA, PLATFORMS + DELIVERY</p>
-      <h2>From analysis to implementation<span class="period">.</span></h2>
-      <div class="skill-groups">
-        <section class="skill-group">
-          <span class="skill-label">DATA + ANALYTICS</span>
-          <div class="skill-tags"><span>Python</span><span>SQL</span><span>Power BI</span><span>HPLC data modelling</span></div>
-        </section>
-        <section class="skill-group">
-          <span class="skill-label">DATABASES + PLATFORMS</span>
-          <div class="skill-tags"><span>Snowflake</span><span>Oracle</span><span>MongoDB</span><span>SQL Server</span><span>ELN / LIMS</span></div>
-        </section>
-        <section class="skill-group">
-          <span class="skill-label">IMPLEMENTATION + BUILD</span>
-          <div class="skill-tags"><span>Camunda BPMN</span><span>APIs</span><span>ETL</span><span>Agentic AI</span><span>Python</span><span>HTML / CSS / JS</span><span>Raspberry Pi</span><span>Docker</span><span>YAML</span></div>
-        </section>
-      </div>
-      <p class="panel-note">Tools I've used to connect business questions, scientific workflows, and usable systems.</p>
-    </template>
+      <div class="brain" aria-hidden="true" data-intro></div>
 
-    <template id="panel-beyond">
-      <p class="panel-kicker">BEYOND THE LAB / CLIENTS + DELIVERY</p>
-      <h2>Make it useful. Make it work<span class="period">.</span></h2>
-      <div class="project-list">
-        <article class="project-card">
-          <span class="project-label">RAPID PROTOTYPING · RASPBERRY PI</span>
-          <h3>German-language client app · 2 weeks</h3>
-          <p>Learned an unfamiliar stack, built and deployed the Raspberry Pi proof of concept in German. The client loved it; it became a full-time project.</p>
-        </article>
-        <article class="project-card">
-          <span class="project-label">POWER BI · HPLC DATA MODELLING</span>
-          <h3>40% less reporting effort</h3>
-          <p>Built a Power BI dashboard on an HPLC data model, reducing reporting effort by 40%.</p>
-        </article>
-        <article class="project-card">
-          <span class="project-label">CLIENT-FACING · TRANSFERABLE SKILLS</span>
-          <h3>Receptionist · La Famiglia</h3>
-          <p>Current client-facing work: clear communication, coordination, and calm problem-solving under pressure.</p>
-        </article>
-      </div>
-    </template>
+      <ul class="ring" aria-label="Things I'm into" data-intro></ul>
 
-    <template id="panel-certifications">
-      <p class="panel-kicker">CERTIFICATIONS / BITS OF LEARNING</p>
-      <h2>Curiosity, with receipts<span class="period">.</span></h2>
-      <div class="certificate-grid">
-        <article class="certificate-card certificate-ai"><span class="certificate-stamp">AI</span><div><h3>AI Foundations</h3><p>OpenAI</p></div></article>
-        <article class="certificate-card certificate-dna"><span class="certificate-stamp">DNA</span><div><h3>DNA Decoded</h3><p>DNA Decoded</p></div></article>
-        <article class="certificate-card certificate-critical"><span class="certificate-stamp">THINK</span><div><h3>Developing a Critical Thinking Mindset</h3></div></article>
-        <article class="certificate-card certificate-bio"><span class="certificate-stamp">BIO</span><div><h3>Introduction to the Biology of Cancer</h3></div></article>
-        <article class="certificate-card certificate-psych"><span class="certificate-stamp">WHY?</span><div><h3>Introduction to Psychology</h3></div></article>
-      </div>
-    </template>
+      <button class="char" type="button" aria-label="Trisha. Click to say hi." data-intro>
+        <noscript><img src="assets/character/trisha-neutral.svg" alt=""></noscript>
+      </button>
+      <span class="bubble" aria-live="polite"></span>
 
-    <template id="panel-strengths">
-      <p class="panel-kicker">PROFESSIONAL STRENGTHS / HOW I WORK</p>
-      <h2>Where I make a difference<span class="period">.</span></h2>
-      <p class="assessment-tag">16PERSONALITIES · INFJ-T ADVOCATE</p>
-      <div class="strength-grid">
-        <article class="strength-card">
-          <span>01 / DESIGN</span>
-          <h3>R&amp;D workflow design</h3>
-          <p>Turn lab needs into practical ELN/LIMS, Camunda and API workflows.</p>
-        </article>
-        <article class="strength-card">
-          <span>02 / DATA</span>
-          <h3>Scientific data problem-solving</h3>
-          <p>Connect and move data across systems; Power BI reporting uplifted 40%.</p>
-        </article>
-        <article class="strength-card">
-          <span>03 / DELIVERY</span>
-          <h3>Project planning &amp; delivery</h3>
-          <p>Break complex goals into clear steps and keep delivery moving.</p>
-        </article>
-        <article class="strength-card">
-          <span>04 / PEOPLE</span>
-          <h3>Communication &amp; mentoring</h3>
-          <p>Bridge client and scientist teams; mentored Year 12 students at Imperial.</p>
-        </article>
-      </div>
-      <div class="rabbit-hole">
-        <span class="rabbit-label">LATEST WIKIPEDIA DETOUR</span>
-        <p>Charles Darwin, HMS Beagle, and a few footnotes later…</p>
-        <a href="https://en.wikipedia.org/wiki/Second_voyage_of_HMS_Beagle" target="_blank" rel="noreferrer">GO DOWN THE RABBIT HOLE ↗</a>
-      </div>
-    </template>
-  </body>
+      <p class="note" data-intro aria-hidden="true">
+        <span class="note__text"><span class="hover-only">psst… click me</span><span class="touch-only">tap me, I wave</span></span>
+        <span class="note__arrow" data-doodle="doodle-arrow"></span>
+      </p>
+    </div>
+
+    <div class="walker" aria-hidden="true">
+      <img src="assets/character/trisha-walk-1.svg" alt="">
+      <img src="assets/character/trisha-walk-2.svg" alt="">
+    </div>
+  </section>
+</main>
+
+</body>
 </html>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+
+<defs>
+  <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="n">
+      <animate attributeName="seed" values="2;9;16" dur="0.42s" repeatCount="indefinite" calcMode="discrete"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="crayon" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.55" numOctaves="3" seed="5" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.95" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="streak"/>
+    <feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.72"/></feComponentTransfer>
+    <feMerge><feMergeNode in="base"/><feMergeNode in="streak"/></feMerge>
+  </filter>
+  <filter id="soft" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.7" numOctaves="2" seed="8" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.99  0 0 0 0 0.88  0 0 0 0 0.76  1.4 0 0 0 -0.62" result="m"/>
+    <feComposite in="m" in2="SourceGraphic" operator="in" result="hl"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hl"/></feMerge>
+  </filter>
+  <filter id="crayon2" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.5 0.03" numOctaves="3" seed="11" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.95" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="streak"/>
+    <feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <feMerge><feMergeNode in="base"/><feMergeNode in="streak"/></feMerge>
+  </filter>
+  <pattern id="smock" width="12" height="8" patternUnits="userSpaceOnUse">
+    <rect width="12" height="8" fill="#7A1F2E"/>
+    <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#A13A4B" stroke-width="1.4"/>
+  </pattern>
+</defs><g filter="url(#boil)">
+      <circle cx="40" cy="150" r="18" fill="#FFFDF8" filter="url(#crayon)"/><circle cx="40" cy="150" r="18" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 150 Q76.0 140.0 92 150 M81.2 155.2 L92 150 L81.2 144.8" fill="none" stroke="#231C1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M96 124 L172 124 Q180 124 180 132 L180 168 Q180 176 172 176 L96 176 Q88 176 88 168 L88 132 Q88 124 96 124 Z" fill="#E8B4B8" filter="url(#crayon)"/><path d="M96 124 L172 124 Q180 124 180 132 L180 168 Q180 176 172 176 L96 176 Q88 176 88 168 L88 132 Q88 124 96 124 Z" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M184 150 Q196.0 140.0 208 150 M197.2 155.2 L208 150 L197.2 144.8" fill="none" stroke="#231C1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M236 118 L268 150 L236 182 L204 150 Z" fill="#C9A24A" filter="url(#crayon)"/><path d="M236 118 L268 150 L236 182 L204 150 Z" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M226 140 L246 160 M246 140 L226 160" fill="none" stroke="#231C1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M250 128 Q269.0 96.0 288 84 M284.9 95.6 L288 84 L277.0 88.8" fill="none" stroke="#231C1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M250 172 Q269.0 184.0 288 216 M277.0 211.2 L288 216 L284.9 204.4" fill="none" stroke="#231C1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M294 58 L366 58 Q374 58 374 66 L374 98 Q374 106 366 106 L294 106 Q286 106 286 98 L286 66 Q286 58 294 58 Z" fill="#7A1F2E" filter="url(#crayon)"/><path d="M294 58 L366 58 Q374 58 374 66 L374 98 Q374 106 366 106 L294 106 Q286 106 286 98 L286 66 Q286 58 294 58 Z" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M294 194 L366 194 Q374 194 374 202 L374 234 Q374 242 366 242 L294 242 Q286 242 286 234 L286 202 Q286 194 294 194 Z" fill="#7A1F2E" filter="url(#crayon)"/><path d="M294 194 L366 194 Q374 194 374 202 L374 234 Q374 242 366 242 L294 242 Q286 242 286 234 L286 202 Q286 194 294 194 Z" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M110 140 L158 140 M110 152 L150 152 M110 164 L142 164" fill="none" stroke="#231C1C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M300 74 L350 74 M300 88 L338 88 M300 210 L350 210 M300 224 L334 224" fill="none" stroke="#F6EFE4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M330 110 L330 190" fill="none" stroke="#231C1C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/></g></svg>

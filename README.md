@@ -1,21 +1,26 @@
-# Trisha Bhattacharyya — Portfolio
+# Trisha Bhattacharyya · portfolio
 
-A compact, responsive portfolio built around an interactive orbit map. Explore experience, education, practical skills, certifications, professional strengths, and client-facing project examples by clicking or tapping a planet, or by using the keyboard. Each planet travels on its own orbit; selecting it enlarges the planet before its details animate into view. The portrait lands first, the Pipette + Python sticker pops in, and the profile text follows. No build step or external packages are required.
+A hand-drawn, storybook-style portfolio: plain HTML, CSS and JS, with GSAP from a CDN. No build step.
 
 ## Preview locally
 
-Open `index.html` in a browser, or run `python3 -m http.server 8000` from this folder and visit `http://localhost:8000`.
+The page loads its SVGs with `fetch`, so it needs a local server (opening the file directly won't work):
 
-## Update content
+```sh
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
 
-Edit the matching panel templates in `index.html`. The orbit map and its panel behavior are in `script.js`; layout and colors are in `styles.css`. The current profile image, downloadable CV, and Zifo, Imperial, and Heritage logo assets are included locally in `assets/`.
+## Layout
 
-To add more personal photos later, place them in `assets/` and link them from a panel or a small visual detail. The current design intentionally keeps the first view short and visual.
+- `index.html`: the page, plus the shared hand-drawn SVG filters (`#boil`, `#crayon`, …)
+- `css/style.css`: all styles
+- `js/main.js`: entry point
+- `js/inline-svg.js`: inlines asset SVGs, renaming their ids to `data-part` so many poses can share a page
+- `js/hero.js`: section 1 (eyes, blink, wave, orbiting words, walker, intro)
+- `js/brain.js`: the scribbly thinking brain above my head
+- `assets/`: the art pack (see `assets/README.md`), CV in `assets/cv/`
 
-## Publish
+## Status
 
-This project is published with GitHub Pages from the `main` branch and repository root. After changes are pushed, GitHub Pages updates the public site:
-
-https://trishabhattac.github.io/Portfolio/
-
-Add that URL to LinkedIn under **Featured → Add a link** or **Contact info → Website**.
+Being rebuilt section by section on the `redesign` branch. `main` still serves the old site on GitHub Pages until the redesign is merged.

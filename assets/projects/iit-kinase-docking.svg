@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+
+<defs>
+  <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="n">
+      <animate attributeName="seed" values="2;9;16" dur="0.42s" repeatCount="indefinite" calcMode="discrete"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="crayon" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.55" numOctaves="3" seed="5" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.95" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="streak"/>
+    <feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.72"/></feComponentTransfer>
+    <feMerge><feMergeNode in="base"/><feMergeNode in="streak"/></feMerge>
+  </filter>
+  <filter id="soft" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.7" numOctaves="2" seed="8" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.99  0 0 0 0 0.88  0 0 0 0 0.76  1.4 0 0 0 -0.62" result="m"/>
+    <feComposite in="m" in2="SourceGraphic" operator="in" result="hl"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hl"/></feMerge>
+  </filter>
+  <filter id="crayon2" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.5 0.03" numOctaves="3" seed="11" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.95" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="streak"/>
+    <feComponentTransfer in="SourceGraphic" result="base"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <feMerge><feMergeNode in="base"/><feMergeNode in="streak"/></feMerge>
+  </filter>
+  <pattern id="smock" width="12" height="8" patternUnits="userSpaceOnUse">
+    <rect width="12" height="8" fill="#7A1F2E"/>
+    <path d="M0 4 Q3 1 6 4 T12 4" fill="none" stroke="#A13A4B" stroke-width="1.4"/>
+  </pattern>
+</defs><g filter="url(#boil)">
+      <path d="M80 90 C120 40 220 40 250 90 C290 150 260 240 180 250 C100 260 40 200 60 150 C66 124 70 104 80 90 Z" fill="#E8B4B8" filter="url(#crayon)"/><path d="M80 90 C120 40 220 40 250 90 C290 150 260 240 180 250 C100 260 40 200 60 150 C66 124 70 104 80 90 Z" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M100 120 C140 90 170 150 200 110 C220 86 236 120 220 150 C200 190 150 160 130 200 C120 220 160 230 190 214" fill="none" stroke="#7A1F2E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M232 128 C250 136 252 164 232 172 C246 160 246 140 232 128 Z" fill="#F6EFE4" filter="url(#crayon)"/><path d="M232 128 C250 136 252 164 232 172 C246 160 246 140 232 128 Z" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <polygon points="319.1 161.0 300.0 172.0 280.9 161.0 280.9 139.0 300.0 128.0 319.1 139.0" fill="#C9A24A" filter="url(#crayon)"/><polygon points="319.1 161.0 300.0 172.0 280.9 161.0 280.9 139.0 300.0 128.0 319.1 139.0" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M322 150 L350 150 M350 150 L362 138 M350 150 L362 162" fill="none" stroke="#231C1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M244 142 L276 146 M244 160 L278 158" fill="none" stroke="#231C1C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+      <circle cx="362" cy="136" r="5" fill="#5B8DB8" filter="url(#crayon)"/><circle cx="362" cy="136" r="5" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="364" cy="164" r="5" fill="#7A1F2E" filter="url(#crayon)"/><circle cx="364" cy="164" r="5" fill="none" stroke="#231C1C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
