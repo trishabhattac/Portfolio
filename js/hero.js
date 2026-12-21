@@ -3,7 +3,6 @@
 // clouds you can click to ask me about.
 
 import { svgNode, fillDoodles, part, drawable } from './inline-svg.js';
-import { initBrain } from './brain.js';
 
 // each thought is a question you can ask me: click it and I answer
 const WORK = { href: '#tech', label: 'see what I built ↓' };
@@ -11,9 +10,9 @@ const ROOTS = { href: '#education', label: 'where I started ↓' };
 const CLOUDS = [
   // how I work, on my left
   { w: 'biology', x: 0.17, y: 0.12, a: 'MSc at Imperial, BTech in biotech. Science is where I started.', go: ROOTS },
-  { w: 'clients', x: 0.07, y: 0.3, a: 'Client calls, requirements, handover. I’m the one who translates.', go: WORK },
-  { w: 'curious', x: 0.22, y: 0.45, a: 'I ask why a process works the way it does. Then I ask again.' },
-  { w: 'jira', x: 0.08, y: 0.6, a: 'Tickets closed every sprint, test cases written, bugs chased down.', go: WORK },
+  { w: 'clients', x: 0.07, y: 0.3, a: 'I sit with clients, work out what they actually need, then turn it into a plan the team can build.', go: WORK },
+  { w: 'curious', x: 0.22, y: 0.45, a: 'I like knowing how things work, from cells to code.' },
+  { w: 'teaching', x: 0.08, y: 0.6, a: 'When a new system goes live, I show people how to use it, so it actually gets used.', go: WORK },
   { w: 'paint', x: 0.21, y: 0.74, a: 'Off the screen, I’m usually painting.' },
   // what I build, on my right
   { w: 'systems', x: 0.83, y: 0.14, a: '3 years at Zifo as a System Analyst, fitting software to real teams.', go: WORK },
@@ -46,7 +45,25 @@ export async function initHero({ reduce, gsap }) {
   const hero = document.querySelector('.hero');
   const stage = hero.querySelector('.stage');
   const charBtn = hero.querySelector('.char');
-  const bubble = hero.querySelector('.bubble');
+  // one speech bubble above my head: hellos and answers both come out of it
+  const answer = hero.querySelector('.answer');
+  const answerText = answer.querySelector('.answer__text');
+  const answerGo = answer.querySelector('.answer__go');
+  let hideAnswer = null;
+  const quiet = () => {
+    answer.classList.remove('is-on');
+    hero.querySelectorAll('.pill.is-on').forEach((p) => p.classList.remove('is-on'));
+  };
+  const speak = (text, go, ms) => {
+    answerText.textContent = text;
+    answerGo.hidden = !go;
+    if (go) { answerGo.href = go.href; answerGo.textContent = go.label; }
+    answer.classList.remove('is-on');
+    void answer.offsetWidth; // restart the pop
+    answer.classList.add('is-on');
+    clearTimeout(hideAnswer);
+    hideAnswer = setTimeout(quiet, ms);
+  };
   const ring = hero.querySelector('.ring');
 
   const circled = hero.querySelector('.circled');
@@ -65,7 +82,6 @@ export async function initHero({ reduce, gsap }) {
   wave.classList.add('is-off');
   charBtn.replaceChildren(neutral, wave);
   const poses = [neutral, wave];
-  initBrain(hero.querySelector('.brain'), { gsap, reduce });
 
   // ---- visibility (pause everything when the hero is off screen) ----
   let visible = true;
@@ -129,8 +145,7 @@ export async function initHero({ reduce, gsap }) {
     waving = true;
     neutral.classList.add('is-off');
     wave.classList.remove('is-off');
-    bubble.textContent = HELLOS[Math.floor(Math.random() * HELLOS.length)];
-    bubble.classList.add('is-on');
+    speak(HELLOS[Math.floor(Math.random() * HELLOS.length)], null, 1600);
     if (gsap && !reduce) {
       gsap.fromTo(part(wave, 'arm-r'), { rotation: 0 },
         { rotation: -16, svgOrigin: '276 398', duration: 0.17, ease: 'sine.inOut', yoyo: true, repeat: 7 });
@@ -139,7 +154,6 @@ export async function initHero({ reduce, gsap }) {
     setTimeout(() => {
       wave.classList.add('is-off');
       neutral.classList.remove('is-off');
-      bubble.classList.remove('is-on');
       waving = false;
     }, 1500);
   }
@@ -168,33 +182,17 @@ export async function initHero({ reduce, gsap }) {
   drawClouds();
 
   // ---- click a thought, I answer it ----
-  const answer = hero.querySelector('.answer');
-  const answerText = answer.querySelector('.answer__text');
-  const answerGo = answer.querySelector('.answer__go');
   let asked = false;
-  let hideAnswer = null;
-  const closeAnswer = () => {
-    answer.classList.remove('is-on');
-    pills.forEach((p) => p.el.classList.remove('is-on'));
-  };
   pills.forEach((p, i) => {
-    const { a, go, x } = CLOUDS[i];
+    const { a, go } = CLOUDS[i];
     p.el.querySelector('.pill__hit').addEventListener('click', () => {
       asked = true;
       pills.forEach((q) => q.el.classList.toggle('is-on', q === p));
-      answerText.textContent = a;
-      answerGo.hidden = !go;
-      if (go) { answerGo.href = go.href; answerGo.textContent = go.label; }
-      answer.classList.toggle('is-right', x > 0.5); // the answer opens on the cloud's side of my head
-      answer.classList.remove('is-on');
-      void answer.offsetWidth; // restart the pop
-      answer.classList.add('is-on');
+      speak(a, go, 9000);
       if (gsap && !reduce) gsap.fromTo(charBtn, { y: 0 }, { y: -8, duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 1 });
-      clearTimeout(hideAnswer);
-      hideAnswer = setTimeout(closeAnswer, 9000);
     });
   });
-  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.pill, .answer')) closeAnswer(); });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.pill, .answer, .char')) quiet(); });
 
   // until someone asks, a thought puffs up now and then to say "I'm clickable"
   if (gsap && !reduce) {
@@ -212,7 +210,7 @@ export async function initHero({ reduce, gsap }) {
   let W = 0, H = 0;
   new ResizeObserver(() => { W = stage.clientWidth; H = stage.clientHeight; drawClouds(); }).observe(stage);
 
-  // spread: 0 = all tucked inside the brain, 1 = floating in place (intro animates it)
+  // spread: 0 = all tucked above my head, 1 = floating in place (intro animates it)
   const orbit = { spread: reduce || !gsap ? 1 : 0 };
   const BRAIN = { x: 0.5, y: 0.13 };
 
@@ -269,12 +267,10 @@ function intro({ hero, charBtn, ring, orbit, reduce, gsap }) {
     .fromTo('h1 .line', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 }, 0.1)
     .to(underline, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.55)
     .fromTo('.tagline', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 }, 0.7)
-    .fromTo('.zifo-stamp', { opacity: 0, scale: 1.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.2)' }, 1.5)
     .to(circle, { strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut' }, 1.1)
     .fromTo(charBtn, { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1, ease: 'back.out(1.6)' }, 0.45)
-    .fromTo('.brain', { opacity: 0, scale: 0.3, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'back.out(1.8)' }, 1.0)
     .set(ring, { opacity: 1 }, 1.4)
-    .to(orbit, { spread: 1, duration: 1.6, ease: 'back.out(1.2)' }, 1.4) // thoughts pop out of the brain
+    .to(orbit, { spread: 1, duration: 1.6, ease: 'back.out(1.2)' }, 1.2) // thoughts pop out of my head
     .from(q('.stars svg path'), { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.08, ease: 'back.out(3)' }, 1.3)
     .fromTo('.note', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.9)
     .to(arrow, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 2.0);

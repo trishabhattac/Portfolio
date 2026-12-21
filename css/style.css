@@ -132,29 +132,10 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 .char noscript img { width: 100%; }
 .char [data-part="eye-l"], .char [data-part="eye-r"] { transition: transform .08s ease-in; }
 
-.bubble {
-  position: absolute; z-index: 5; left: calc(50% + 10%); top: 28%;
-  padding: 4px 14px 6px;
-  font-family: var(--f-hand); font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); color: var(--maroon);
-  background: var(--paper); border: 1.8px solid var(--ink); border-radius: 18px 18px 18px 4px;
-  box-shadow: 2px 2px 0 var(--ink);
-  opacity: 0; transform: scale(.4) rotate(-6deg); transform-origin: 0 100%;
-  pointer-events: none;
-  transition: opacity .18s, transform .35s cubic-bezier(.3, 1.6, .5, 1);
-}
-.bubble.is-on { opacity: 1; transform: scale(1) rotate(-4deg); }
 
-/* thinking brain, right above my head */
-.brain {
-  position: absolute; left: 50%; top: 0; z-index: 2;
-  height: 33%; aspect-ratio: 300 / 220;
-  translate: -50% 0;
-  pointer-events: none;
-}
-.brain svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 /* floating thought clouds */
-/* no z-index here: pills must stack with the brain and me, not in their own layer */
+/* no z-index here: pills must stack with me, not in their own layer */
 .ring { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
 .pill {
   position: absolute; left: 50%; top: 50%; z-index: 3;
@@ -175,24 +156,29 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 .pill:has(.pill__hit:focus-visible) { color: var(--cream); }
 .pill:has(.pill__hit:focus-visible) .pill__fill { fill: var(--maroon); }
 
-/* my answer to the thought you clicked */
+/* my speech bubble: above my head, so it never sits on the clouds */
 .answer {
-  position: absolute; z-index: 6; top: 27%; right: 57%;
-  width: min(250px, 30%); padding: 12px 16px 12px;
-  background: var(--paper); border: 1.8px solid var(--ink); border-radius: 18px 18px 4px 18px; box-shadow: 3px 3px 0 var(--ink);
-  font-family: var(--f-head); font-size: 15.5px; line-height: 1.35; color: var(--ink);
-  opacity: 0; visibility: hidden; scale: .5; rotate: 3deg; transform-origin: 100% 100%;
+  position: absolute; z-index: 6; left: 50%; bottom: calc(82% - 16px); /* tail just above my hair */
+  width: max-content; max-width: min(400px, 62%);
+  padding: 10px 16px 11px; text-align: center;
+  background: var(--paper); border: 1.8px solid var(--ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--f-head); font-size: 15px; line-height: 1.35; color: var(--ink);
+  translate: -50% 0; transform-origin: 50% 100%;
+  opacity: 0; visibility: hidden; scale: .5;
   transition: opacity .15s, scale .35s cubic-bezier(.3, 1.6, .5, 1), visibility .15s;
 }
-.answer.is-right { right: auto; left: 57%; border-radius: 18px 18px 18px 4px; transform-origin: 0 100%; rotate: -3deg; }
+.answer::after { /* the tail, pointing down at me */
+  content: ""; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 16px;
+  background: var(--paper); border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink);
+  translate: -50% 0; rotate: 45deg;
+}
 .answer.is-on { opacity: 1; visibility: visible; scale: 1; }
 .answer__text { margin: 0; }
-.answer__go { display: inline-block; margin-top: 8px; font-family: var(--f-hand); font-weight: 700; font-size: 19px; color: var(--maroon); text-decoration: none; }
+.answer__go { display: inline-block; margin-top: 4px; font-family: var(--f-hand); font-weight: 700; font-size: 19px; line-height: 1; color: var(--maroon); text-decoration: none; }
 .answer__go:hover, .answer__go:focus-visible { text-decoration: underline wavy var(--blush); }
 .answer__go[hidden] { display: none; }
-@media (max-width: 700px) {
-  .answer, .answer.is-right { left: 50%; right: auto; top: 30%; width: min(280px, 84%); translate: -50% 0; rotate: 0deg; transform-origin: 50% 100%; }
-}
+@media (max-width: 700px) { .answer { max-width: 86%; font-size: 14px; } }
+@media (max-width: 600px) { .answer { bottom: calc(72% - 12px); } }
 @media (prefers-reduced-motion: reduce) { .answer { transition: opacity .2s, visibility .2s; scale: 1; } }
 
 /* doodles */
@@ -213,7 +199,6 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 @media (max-width: 600px) {
   .stage { height: clamp(360px, calc(100svh - 330px), 560px); }
   .char { height: 72%; }
-  .brain { height: 27%; }
   .note { left: 0; bottom: -2%; }
   .stars--l { left: -4%; top: 0; }
   .stars--r { display: none; }
@@ -245,7 +230,6 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 .js:not(.intro-done) [data-intro] { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble { transition: opacity .2s; transform: rotate(-4deg); }
 }
 
 /* ==========================================================
@@ -830,23 +814,6 @@ main { position: relative; }
 }
 
 /* ============ my work, on the main page ============ */
-/* hero: a stamp beside the title */
-.zifo-stamp {
-  position: absolute; left: calc(50% + clamp(270px, 25vw, 340px)); top: 18px;
-  display: grid; place-content: center; text-align: center; gap: 2px;
-  width: 112px; aspect-ratio: 1; padding: 12px; border-radius: 50%;
-  background: var(--gold); border: 1.8px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
-  font-family: var(--f-hand); font-weight: 700; font-size: 19px; line-height: 1; color: var(--ink); text-decoration: none;
-  rotate: 10deg; transition: rotate .3s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s;
-}
-.zifo-stamp b { display: block; font-family: var(--f-head); font-size: 28px; letter-spacing: -.02em; color: var(--maroon); }
-.zifo-stamp small { display: block; margin-top: 3px; font-family: var(--f-mono); font-weight: 500; font-size: 8.5px; letter-spacing: .04em; line-height: 1.25; text-transform: uppercase; }
-.zifo-stamp:hover, .zifo-stamp:focus-visible { rotate: -4deg; box-shadow: 5px 5px 0 var(--ink); outline: none; }
-@media (max-width: 900px) {
-  .zifo-stamp { position: static; display: inline-flex; align-items: baseline; gap: 6px; width: auto; aspect-ratio: auto; margin: 14px 0 0; padding: 6px 14px; border-radius: 999px; rotate: -2deg; font-size: 17px; }
-  .zifo-stamp b { display: inline; font-size: 20px; }
-  .zifo-stamp small { display: none; }
-}
 
 /* tech mode: sticky notes of what I shipped, beside the laptop */
 .shipped {
@@ -876,3 +843,5 @@ main { position: relative; }
   .mc__stage .shipped { order: 2; }
 }
 @media (min-width: 701px) and (max-width: 1000px) { .mc__note { top: calc(min(58vh, 500px) * .52); } }
+/* "psst… click a thought": the arrow points up at the nearest cloud, not at me */
+.note .note__arrow { rotate: -105deg; translate: -34px -44px; }
