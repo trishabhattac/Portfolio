@@ -9,17 +9,17 @@ const WORK = { href: '#tech', label: 'see what I built ↓' };
 const ROOTS = { href: '#education', label: 'where I started ↓' };
 const CLOUDS = [
   // how I work, on my left
-  { w: 'biology', x: 0.17, y: 0.12, a: 'MSc at Imperial, BTech in biotech. Science is where I started.', go: ROOTS },
-  { w: 'clients', x: 0.07, y: 0.3, a: 'I sit with clients, work out what they actually need, then turn it into a plan the team can build.', go: WORK },
-  { w: 'curious', x: 0.22, y: 0.45, a: 'I like knowing how things work, from cells to code.' },
-  { w: 'implementation', x: 0.09, y: 0.6, a: 'Configure it, test it, go live, train the people using it. I see a system all the way through.', go: WORK },
-  { w: 'creative', x: 0.21, y: 0.74, a: 'Off the screen, I write, paint and do theatre.' },
+  { w: 'biology', x: 0.17, y: 0.12, a: 'MSc at Imperial, BTech in biotech. Science is where I started.', go: ROOTS, pose: 'microscope' },
+  { w: 'clients', x: 0.07, y: 0.3, a: 'I sit with clients, work out what they actually need, then turn it into a plan the team can build.', go: WORK, pose: 'point' },
+  { w: 'curious', x: 0.22, y: 0.45, a: 'I like knowing how things work, from cells to code.', pose: 'microscope' },
+  { w: 'implementation', x: 0.09, y: 0.6, a: 'Configure it, test it, go live, train the people using it. I see a system all the way through.', go: WORK, pose: 'laptop' },
+  { w: 'creative', x: 0.21, y: 0.74, a: 'Off the screen, I write, paint and do theatre.', pose: 'paint' },
   // what I build, on my right
-  { w: 'systems', x: 0.83, y: 0.14, a: '3 years at Zifo as a System Analyst, fitting software to real teams.', go: WORK },
-  { w: 'code', x: 0.93, y: 0.34, a: 'Python, JavaScript, YAML, Docker. Enough to build it, not just spec it.', go: WORK },
-  { w: 'data', x: 0.8, y: 0.52, a: 'Turned HPLC exports into Power BI dashboards: 40% less manual reporting.', go: WORK },
-  { w: 'workflows', x: 0.91, y: 0.71, a: 'Moved a whole lab’s workflows into Camunda: 85% more efficient.', go: WORK },
-  { w: 'automation', x: 0.77, y: 0.89, a: 'A 39-step lab workflow, down to one click.', go: WORK },
+  { w: 'systems', x: 0.83, y: 0.14, a: '3 years at Zifo as a System Analyst, fitting software to real teams.', go: WORK, pose: 'laptop' },
+  { w: 'code', x: 0.93, y: 0.34, a: 'Python, JavaScript, YAML, Docker. Enough to build it, not just spec it.', go: WORK, pose: 'laptop' },
+  { w: 'data', x: 0.8, y: 0.52, a: 'Turned HPLC exports into Power BI dashboards: 40% less manual reporting.', go: WORK, pose: 'point' },
+  { w: 'workflows', x: 0.91, y: 0.71, a: 'Moved a whole lab’s workflows into Camunda: 85% more efficient.', go: WORK, pose: 'point' },
+  { w: 'automation', x: 0.77, y: 0.89, a: 'A 39-step lab workflow, down to one click.', go: WORK, pose: 'scanner' },
 ];
 
 /** A scalloped thought-cloud outline that fits a w×h box. */
@@ -50,7 +50,9 @@ export async function initHero({ reduce, gsap }) {
   const answerText = answer.querySelector('.answer__text');
   const answerGo = answer.querySelector('.answer__go');
   let hideAnswer = null;
+  let rest = () => {}; // back to my plain pose (set once the art is in)
   const quiet = () => {
+    rest();
     answer.classList.remove('is-on');
     hero.querySelectorAll('.pill.is-on').forEach((p) => p.classList.remove('is-on'));
   };
@@ -83,6 +85,17 @@ export async function initHero({ reduce, gsap }) {
   charBtn.replaceChildren(neutral, wave, charBtn.querySelector('.dizzy'));
   const poses = [neutral, wave];
 
+  // the pose that goes with each thought (microscope, laptop, paint…), loaded on first use
+  const dizzy = charBtn.querySelector('.dizzy');
+  const showPose = (node) => charBtn.querySelectorAll(':scope > svg').forEach((n) => n.classList.toggle('is-off', n !== node));
+  const extraPoses = {};
+  const loadPose = (name) => (extraPoses[name] ??= svgNode(`assets/character/trisha-${name}.svg`).then((n) => {
+    n.classList.add('is-off');
+    charBtn.insertBefore(n, dizzy);
+    return n;
+  }));
+  setTimeout(() => new Set(CLOUDS.map((c) => c.pose)).forEach(loadPose), 2500);
+
   // ---- visibility (pause everything when the hero is off screen) ----
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
@@ -90,7 +103,8 @@ export async function initHero({ reduce, gsap }) {
   // ---- eyes + head ----
   const eyes = ['l', 'r'].map((s) => ({
     s,
-    ellipse: () => part(poses.find((p) => !p.classList.contains('is-off')), `eye-${s}`).querySelector('ellipse'),
+    // the pose on show; a thought pose (microscope, laptop…) has its eyes in the same place as neutral
+    ellipse: () => part(poses.find((p) => !p.classList.contains('is-off')) ?? neutral, `eye-${s}`).querySelector('ellipse'),
     pupils: poses.map((p) => part(p, `pupil-${s}`)),
     x: -7, y: -1, tx: -7, ty: -1,
   }));
@@ -125,7 +139,7 @@ export async function initHero({ reduce, gsap }) {
   }
 
   function blink() {
-    if (visible) {
+    if (visible && !waving) { // no blinking mid-wave or mid-faint (eyes stay shut on the floor)
       poses.forEach((p) => ['l', 'r'].forEach((s) => {
         const g = part(p, `eye-${s}`);
         g.style.transform = 'scaleY(.08)';
@@ -143,8 +157,7 @@ export async function initHero({ reduce, gsap }) {
   function sayHi() {
     if (waving) return;
     waving = true;
-    neutral.classList.add('is-off');
-    wave.classList.remove('is-off');
+    showPose(wave);
     speak(HELLOS[Math.floor(Math.random() * HELLOS.length)], null, 1600);
     if (gsap && !reduce) {
       gsap.fromTo(part(wave, 'arm-r'), { rotation: 0 },
@@ -152,12 +165,12 @@ export async function initHero({ reduce, gsap }) {
       gsap.fromTo(charBtn, { y: 0 }, { y: -10, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 });
     }
     setTimeout(() => {
-      wave.classList.add('is-off');
-      neutral.classList.remove('is-off');
+      showPose(neutral);
       waving = false;
     }, 1500);
   }
   charBtn.addEventListener('click', sayHi);
+  rest = () => { if (!waving) showPose(neutral); };
 
   // ---- thought clouds: lab words on my left, code words on my right ----
   // x, y = where each cloud floats, as a fraction of the stage
@@ -184,11 +197,12 @@ export async function initHero({ reduce, gsap }) {
   // ---- click a thought, I answer it ----
   let asked = false;
   pills.forEach((p, i) => {
-    const { a, go } = CLOUDS[i];
+    const { a, go, pose } = CLOUDS[i];
     p.el.querySelector('.pill__hit').addEventListener('click', () => {
       asked = true;
       pills.forEach((q) => q.el.classList.toggle('is-on', q === p));
       speak(a, go, 9000);
+      if (pose) loadPose(pose).then((n) => { if (!waving && p.el.classList.contains('is-on')) showPose(n); });
       if (gsap && !reduce) gsap.fromTo(charBtn, { y: 0 }, { y: -8, duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 1 });
     });
   });
@@ -212,8 +226,10 @@ export async function initHero({ reduce, gsap }) {
     }));
     const faint = () => {
       fainted = true;
-      waving = true; // no waving from the floor
       quiet();
+      waving = true; // no waving from the floor
+      showPose(neutral);
+      const legs = part(neutral, 'legs');
       hits = [];
       charBtn.classList.add('is-dizzy');
       gsap.timeline({
@@ -226,10 +242,13 @@ export async function initHero({ reduce, gsap }) {
       })
         .to(charBtn, { rotation: 6, duration: 0.1, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 100%' })
         .call(() => eyesShut(true))
-        .to(charBtn, { rotation: -84, y: 6, duration: 0.7, ease: 'bounce.out', transformOrigin: '38% 99%' })
+        // knees give way, then over to the right with my legs folding up
+        .to(charBtn, { rotation: 84, y: 6, duration: 0.7, ease: 'bounce.out', transformOrigin: '58% 99%' }, '>')
+        .to(legs, { rotation: 70, svgOrigin: '240 545', duration: 0.5, ease: 'back.out(2)' }, '<0.15')
         .to({}, { duration: 1.8 })
         .call(() => eyesShut(false))
-        .to(charBtn, { rotation: 0, y: 0, duration: 0.8, ease: 'back.out(1.5)' });
+        .to(legs, { rotation: 0, duration: 0.4, ease: 'power2.out' })
+        .to(charBtn, { rotation: 0, y: 0, duration: 0.8, ease: 'back.out(1.5)' }, '<');
     };
     pills.forEach((p) => p.el.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || fainted || speed < 1.5) return;

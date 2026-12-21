@@ -853,3 +853,19 @@ main { position: relative; }
   0% { transform: translate(-50%, -50%) rotate(0deg) translateX(38px) rotate(0deg) scaleY(1); }
   100% { transform: translate(-50%, -50%) rotate(360deg) translateX(38px) rotate(-360deg); }
 }
+
+/* filling the stage: a floor under my feet, a plant and a mug beside me, a few twinkles */
+.floor { /* same box as me, so the props stay by my feet at any size */
+  position: absolute; left: 50%; bottom: 0; z-index: 1; height: 82%; aspect-ratio: 480 / 700;
+  translate: -50% 0; pointer-events: none;
+}
+.floor__shadow { position: absolute; left: 4%; right: 4%; bottom: 1%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(35, 28, 28, .16), transparent); }
+.floor__prop { position: absolute; bottom: 2%; }
+.floor__prop svg { display: block; width: 100%; height: auto; overflow: visible; }
+.floor__prop--plant { left: -27%; width: 19%; rotate: -3deg; }
+.floor__prop--mug { left: 96%; width: 15%; rotate: 4deg; }
+.twinkle { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: 1; pointer-events: none; animation: twinkle 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.twinkle svg { display: block; width: 100%; height: auto; }
+@keyframes twinkle { 0%, 100% { scale: .6; opacity: .35; } 50% { scale: 1; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
+@media (max-width: 600px) { .floor__prop--plant { display: none; } }
