@@ -105,7 +105,7 @@
   </section>
 
   <!-- ============ 2. MATCH CUT · tech mode ============ -->
-  <section class="mc" id="tech" data-mode="terminal" aria-labelledby="mc-title">
+  <section class="mc" id="tech" aria-labelledby="mc-title">
     <div class="mc__pin">
       <h2 class="mc__cue" id="mc-title">
         <span class="mc__cue-hand">ok, switching to</span>
@@ -114,18 +114,51 @@
       <div class="mc__char" aria-hidden="true"></div>
 
       <div class="mc__screen">
-        <div class="mc__bar">
-          <span class="mc__prompt">trisha@portfolio:~$ grep -r</span>
-          <div class="mc__tabs" role="tablist" aria-label="Pick a word">
-            <button type="button" role="tab" aria-selected="true" data-word="automated">"automated"</button>
-            <button type="button" role="tab" aria-selected="false" data-word="data">"data"</button>
-            <button type="button" role="tab" aria-selected="false" data-word="systems">"systems"</button>
-          </div>
-          <button type="button" class="mc__lights" aria-pressed="false">lights on</button>
+        <video class="mc__video" muted loop playsinline preload="none" aria-hidden="true"></video>
+
+        <nav class="mc__chapters" aria-label="Tech mode chapters">
+          <button type="button" data-ch="0" aria-current="true">what I automate</button>
+          <button type="button" data-ch="1">how I tame data</button>
+          <button type="button" data-ch="2">the systems I build</button>
+        </nav>
+
+        <!-- the match cut: the word holds still, the sentence changes around it -->
+        <div class="mc__cut" aria-hidden="true">
+          <p class="mc__before"></p>
+          <span class="mc__word"></span>
+          <p class="mc__after"></p>
         </div>
-        <video class="mc__video" muted loop playsinline preload="none"
-               aria-label="Lines from my real work flicking past, one highlighted word held still in the middle"></video>
+        <div class="mc__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+
         <p class="mc__note">every line in here is from my real work</p>
+      </div>
+
+      <!-- every sentence, readable in one go: screen readers always, everyone when motion is reduced -->
+      <div class="mc__list">
+        <section data-ch="0">
+          <h3>what I automate</h3>
+          <ul>
+            <li>A cancer lab clicked 39 times per run. I <b>automated</b> it down to one.</li>
+            <li>HPLC reports were built by hand. Now they're <b>automated</b> in Power BI.</li>
+            <li>Scan a sample's barcode and it's <b>automated</b> straight into the database.</li>
+          </ul>
+        </section>
+        <section data-ch="1">
+          <h3>how I tame data</h3>
+          <ul>
+            <li>448,000 HIV-1 integration sites of <b>data</b>, each mapped to its nearest gene.</li>
+            <li>Messy instrument <b>data</b>, cleaned up so scientists can actually find things.</li>
+            <li>Lab <b>data</b> pulled from Snowflake into dashboards anyone can filter.</li>
+          </ul>
+        </section>
+        <section data-ch="2">
+          <h3>the systems I build</h3>
+          <ul>
+            <li>Lab <b>systems</b> set up for pharma clients across the UK, EU and US.</li>
+            <li>A top-10 biopharma's workflows, moved onto their own <b>systems</b> in five months.</li>
+            <li>I sit between scientists and <b>systems</b>, and translate both ways.</li>
+          </ul>
+        </section>
       </div>
 
       <p class="mc__back">…and back to the lab</p>
