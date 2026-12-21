@@ -62,22 +62,21 @@ export async function initProjects({ reduce, gsap }) {
 
   if (!gsap || reduce) return; // numbers already read their final values in the HTML
 
-  // ---- every time the laptop opens: windows pop up, numbers count, cursors collapse ----
-  const runs = cards.map((card) => {
+  // ---- each window pops up and counts when it scrolls into view on the desk (fresh every time the laptop opens) ----
+  const runs = new Map(cards.map((card) => {
     const num = card.querySelector('.proj__num');
     const to = Number(num.dataset.to);
     const from = Number(num.dataset.from || 0);
     const fmt = (v) => Math.round(v).toLocaleString('en-GB');
     const l7 = card.dataset.proj === 'l7' ? cursorCollapse(card, gsap) : null;
-    return (i) => {
-      const delay = 0.35 + i * 0.09;
-      gsap.fromTo(card, { y: 40, opacity: 0 }, { y: 0, opacity: 1, delay, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
+    const hide = () => { gsap.set(card, { y: 40, opacity: 0 }); num.textContent = fmt(from); l7?.pause(0); };
+    const run = (delay) => {
+      gsap.to(card, { y: 0, opacity: 1, delay, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
       if (Math.abs(to - from) < 10) { // "1 weeks" mid-count reads wrong: small numbers just pop in
         num.textContent = fmt(to);
         gsap.fromTo(num, { scale: 0.3, opacity: 0, display: 'inline-block' }, { scale: 1, opacity: 1, delay: delay + 0.3, duration: 0.6, ease: 'back.out(2.5)' });
       } else {
         const counter = { v: from };
-        num.textContent = fmt(from);
         gsap.to(counter, {
           v: to, delay: delay + 0.3, duration: Math.abs(to - from) > 1000 ? 2.2 : 1.4, ease: 'power2.out',
           onUpdate: () => { num.textContent = fmt(counter.v); },
@@ -85,8 +84,24 @@ export async function initProjects({ reduce, gsap }) {
       }
       l7?.restart(true);
     };
-  });
-  intro = () => runs.forEach((run, i) => run(i));
+    return [card, { hide, run }];
+  }));
+
+  let seen;
+  const io = new IntersectionObserver((entries) => {
+    const fresh = entries.filter((e) => e.isIntersecting && !seen.has(e.target));
+    fresh.forEach((e, i) => {
+      seen.add(e.target);
+      io.unobserve(e.target);
+      runs.get(e.target).run((seen.size === fresh.length ? 0.35 : 0.05) + i * 0.09);
+    });
+  }, { root: desk, threshold: 0.35 });
+
+  intro = () => {
+    seen = new Set();
+    cards.forEach((card) => { gsap.killTweensOf(card); runs.get(card).hide(); io.observe(card); });
+  };
+  document.addEventListener('laptop:closed', () => io.disconnect());
 }
 
 // the L7 illustration: 39 little cursors in a grid, an arrow, one big button with one big cursor.
