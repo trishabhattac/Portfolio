@@ -354,7 +354,6 @@ function intro({ hero, charBtn, ring, orbit, reduce, gsap }) {
     .fromTo('h1 .line', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 }, 0.1)
     .to(underline, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.55)
     .fromTo('.tagline', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 }, 0.7)
-    .fromTo('.hero__plain', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6 }, 0.95)
     .to(circle, { strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut' }, 1.1)
     .fromTo(charBtn, { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1, ease: 'back.out(1.6)' }, 0.45)
     .set(ring, { opacity: 1 }, 1.4)
