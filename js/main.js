@@ -1,5 +1,7 @@
 import { initHero } from './hero.js';
 import { initMatchcut } from './matchcut.js';
+import { initEdu } from './edu.js';
+import { fillDoodles } from './inline-svg.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gsap = window.gsap || null; // CDN; the site still works without it, just stiller
@@ -13,13 +15,30 @@ if (gsap && ScrollTrigger) {
 // reduced motion: stop the line-boil wobble everywhere (shared filter in index.html)
 if (reduce) document.querySelectorAll('.svg-defs animate').forEach((a) => a.remove());
 
+// On reload the browser jumps back to the old scroll spot while the page is still
+// building, which throws off the pinned section's measurements. Take that job over:
+// remember the spot, start at the top, and return once everything is measured.
+const SPOT = 'portfolio-scroll';
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('pagehide', () => sessionStorage.setItem(SPOT, String(scrollY)));
+const returnTo = Number(sessionStorage.getItem(SPOT)) || 0;
+sessionStorage.removeItem(SPOT);
+
 const reveal = () => document.documentElement.classList.add('intro-done');
 const report = (err) => console.error(err);
+
+// background ornaments outside the hero (the hero fills its own doodles)
+document.querySelectorAll('main > section:not(.hero) .orns').forEach((o) => fillDoodles(o).catch(report));
 
 Promise.allSettled([
   initHero({ reduce, gsap }).catch(report).finally(reveal),
   initMatchcut({ reduce, gsap, ScrollTrigger }).catch(report),
+  initEdu({ reduce, gsap, ScrollTrigger }).catch(report),
 ]).then(() => {
   // layout settles once art and fonts are in; re-measure the pinned sections
-  document.fonts?.ready.then(() => ScrollTrigger?.refresh());
+  const settle = () => {
+    ScrollTrigger?.refresh();
+    if (returnTo && !location.hash) scrollTo(0, returnTo);
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(settle);
 });

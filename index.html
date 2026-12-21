@@ -62,13 +62,24 @@
 
 <header class="topbar">
   <a class="brand" href="#top">Trisha Bhattacharyya</a>
-  <span class="topbar__where">London</span>
+  <span class="topbar__where">London, England</span>
   <a class="topbar__cv" href="assets/cv/Trisha-Bhattacharyya-CV.pdf" download>CV&nbsp;↓</a>
 </header>
 
 <main>
   <!-- ============ 1. HERO ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="orns" aria-hidden="true">
+      <span class="orn orn--keep" data-doodle="doodle-sparkle" style="--x:13%;--y:13%;--w:30px;--r:0deg"></span>
+      <span class="orn" data-doodle="doodle-dna" style="--x:5%;--y:24%;--w:50px;--r:-14deg"></span>
+      <span class="orn" data-doodle="doodle-dots" style="--x:16%;--y:46%;--w:54px;--r:0deg"></span>
+      <span class="orn" data-doodle="doodle-molecule" style="--x:4%;--y:68%;--w:92px;--r:-8deg"></span>
+      <span class="orn" data-doodle="doodle-brackets" style="--x:85%;--y:15%;--w:84px;--r:6deg"></span>
+      <span class="orn" data-doodle="doodle-sparkle" style="--x:91%;--y:32%;--w:22px;--r:0deg"></span>
+      <span class="orn" data-doodle="doodle-flask" style="--x:88%;--y:50%;--w:62px;--r:10deg"></span>
+      <span class="orn orn--keep" data-doodle="doodle-dots" style="--x:76%;--y:30%;--w:46px;--r:40deg"></span>
+      <span class="orn" data-doodle="doodle-loop" style="--x:78%;--y:80%;--w:130px;--r:-6deg"></span>
+    </div>
     <div class="hero__text">
       <p class="hello" data-intro>hi, I'm Trisha</p>
       <h1 id="hero-title">
@@ -77,6 +88,7 @@
       </h1>
       <span class="underline" data-doodle="doodle-underline" aria-hidden="true"></span>
       <p class="tagline" data-intro>fluent in <span class="circled">lab</span>, fluent in code</p>
+      <p class="where" data-intro><span class="where__pin" data-doodle="doodle-pin" aria-hidden="true"></span>London, England</p>
     </div>
 
     <div class="stage" id="stage">
@@ -104,16 +116,121 @@
     </div>
   </section>
 
-  <!-- ============ 2. MATCH CUT · tech mode ============ -->
+  <!-- ============ 2. EDUCATION · flip cards ============ -->
+  <section class="edu" id="education" aria-labelledby="edu-title">
+    <div class="orns" aria-hidden="true">
+      <span class="orn" data-doodle="doodle-sparkle" style="--x:6%;--y:10%;--w:26px;--r:0deg"></span>
+      <span class="orn orn--keep" data-doodle="doodle-flask" style="--x:90%;--y:8%;--w:52px;--r:12deg"></span>
+      <span class="orn" data-doodle="doodle-loop" style="--x:2%;--y:88%;--w:120px;--r:-4deg"></span>
+      <span class="orn" data-doodle="doodle-dna" style="--x:94%;--y:52%;--w:38px;--r:18deg"></span>
+      <span class="orn orn--keep" data-doodle="doodle-dots" style="--x:4%;--y:44%;--w:44px;--r:0deg"></span>
+      <span class="orn" data-doodle="doodle-sparkle" style="--x:84%;--y:90%;--w:20px;--r:0deg"></span>
+    </div>
+    <header class="edu__head">
+      <p class="edu__hand">where it all started</p>
+      <h2 id="edu-title">Education</h2>
+      <p class="edu__hint" aria-hidden="true"><span class="hover-only">hover a card to flip it</span><span class="touch-only">tap a card to flip it</span></p>
+    </header>
+    <div class="edu__cards">
+      <article class="card" data-card="stanford">
+        <button class="card__flip" type="button" aria-pressed="false" aria-label="Flip the Stanford School of Medicine card"></button>
+        <div class="card__inner">
+          <div class="card__face card__front">
+            <span class="card__emblem" data-emblem="stanford" aria-hidden="true"></span>
+            <h3 class="card__name">Stanford School of Medicine</h3>
+            <p class="card__place">California · 2026</p>
+            <p class="card__line">Medical scans, meet machine learning.</p>
+          </div>
+          <div class="card__face card__back">
+            <p class="card__kind">Mini-fellowship</p>
+            <p class="card__what">Biomedical Imaging &amp; AI Applications</p>
+            <p class="card__meta">2026</p>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-card="imperial">
+        <button class="card__flip" type="button" aria-pressed="false" aria-label="Flip the Imperial College London card"></button>
+        <div class="card__inner">
+          <div class="card__face card__front">
+            <span class="card__emblem" data-emblem="imperial" aria-hidden="true"></span>
+            <h3 class="card__name">Imperial College London</h3>
+            <p class="card__place">London · 2025–26</p>
+            <p class="card__line">448,000 integration sites and one very tired low-spec Mac.</p>
+          </div>
+          <div class="card__face card__back">
+            <p class="card__kind">MSc · Merit</p>
+            <p class="card__what">Applied Biosciences &amp; Biotechnology</p>
+            <p class="card__meta">2025–26</p>
+            <p class="card__extra">Research project: 448,000 HIV-1 integration sites, each mapped to its nearest gene. <strong>Distinction.</strong></p>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-card="heritage">
+        <button class="card__flip" type="button" aria-pressed="false" aria-label="Flip the Heritage Institute of Technology card"></button>
+        <div class="card__inner">
+          <div class="card__face card__front">
+            <span class="card__emblem" data-emblem="heritage" aria-hidden="true"></span>
+            <h3 class="card__name">Heritage Institute of Technology</h3>
+            <p class="card__place">Kolkata · 2018–22</p>
+            <p class="card__line">Where the pipettes came first.</p>
+          </div>
+          <div class="card__face card__back">
+            <p class="card__kind">BTech</p>
+            <p class="card__what">Biotechnology</p>
+            <p class="card__meta">2018–22</p>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-card="iit-indore">
+        <button class="card__flip" type="button" aria-pressed="false" aria-label="Flip the IIT Indore card"></button>
+        <div class="card__inner">
+          <div class="card__face card__front">
+            <span class="card__emblem" data-emblem="iit-indore" aria-hidden="true"></span>
+            <h3 class="card__name">IIT Indore</h3>
+            <p class="card__place">Indore · 2021</p>
+            <p class="card__line">Three months watching kinases misbehave as gastric cancer grows.</p>
+          </div>
+          <div class="card__face card__back">
+            <p class="card__kind">Research intern</p>
+            <p class="card__what">Protein kinases in gastric cancer</p>
+            <p class="card__meta">Aug–Oct 2021</p>
+            <p class="card__extra">Followed which kinases switch up or down as the cancer progresses, then docked them.</p>
+            <ul class="card__tags" aria-label="Tools"><li>PDB</li><li>UniProt</li><li>NCBI</li><li>STRING</li><li>AutoDock</li></ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 3. MATCH CUT · tech mode ============ -->
   <section class="mc" id="tech" aria-labelledby="mc-title">
     <div class="mc__pin">
       <h2 class="mc__cue" id="mc-title">
         <span class="mc__cue-hand">ok, switching to</span>
         <span class="mc__cue-mono">tech mode<span class="caret">_</span></span>
       </h2>
+      <div class="orns" aria-hidden="true">
+        <span class="orn orn--keep" data-doodle="doodle-dna" style="--x:11%;--y:28%;--w:46px;--r:12deg"></span>
+        <span class="orn" data-doodle="doodle-sparkle" style="--x:24%;--y:18%;--w:28px;--r:0deg"></span>
+        <span class="orn" data-doodle="doodle-flask" style="--x:18%;--y:64%;--w:58px;--r:-10deg"></span>
+        <span class="orn" data-doodle="doodle-loop" style="--x:4%;--y:86%;--w:120px;--r:4deg"></span>
+        <span class="orn" data-doodle="doodle-molecule" style="--x:74%;--y:26%;--w:86px;--r:10deg"></span>
+        <span class="orn orn--keep" data-doodle="doodle-sparkle" style="--x:88%;--y:14%;--w:22px;--r:0deg"></span>
+        <span class="orn" data-doodle="doodle-brackets" style="--x:80%;--y:60%;--w:80px;--r:-6deg"></span>
+        <span class="orn orn--keep" data-doodle="doodle-dots" style="--x:68%;--y:80%;--w:52px;--r:0deg"></span>
+        <span class="orn" data-doodle="doodle-stars" style="--x:26%;--y:40%;--w:120px;--r:-8deg"></span>
+        <span class="orn" data-doodle="doodle-sparkle" style="--x:62%;--y:62%;--w:20px;--r:0deg"></span>
+      </div>
       <div class="mc__char" aria-hidden="true"></div>
 
       <div class="mc__screen">
+        <div class="orns orns--dark" aria-hidden="true">
+          <span class="orn orn--keep" data-doodle="doodle-brackets" style="--x:5%;--y:24%;--w:70px;--r:-6deg"></span>
+          <span class="orn" data-doodle="doodle-dna" style="--x:90%;--y:44%;--w:40px;--r:10deg"></span>
+          <span class="orn" data-doodle="doodle-sparkle" style="--x:88%;--y:18%;--w:22px;--r:0deg"></span>
+          <span class="orn orn--keep" data-doodle="doodle-dots" style="--x:6%;--y:74%;--w:48px;--r:0deg"></span>
+          <span class="orn" data-doodle="doodle-molecule" style="--x:82%;--y:76%;--w:76px;--r:8deg"></span>
+        </div>
         <video class="mc__video" muted loop playsinline preload="none" aria-hidden="true"></video>
 
         <nav class="mc__chapters" aria-label="Tech mode chapters">
@@ -165,8 +282,8 @@
     </div>
   </section>
 
-  <!-- TEMP: placeholder until section 3 is built -->
-  <section class="soon"><p>education is coming next…</p></section>
+  <!-- TEMP: placeholder until section 4 is built -->
+  <section class="soon"><p>projects are coming next…</p></section>
 </main>
 
 </body>

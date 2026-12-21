@@ -1,4 +1,4 @@
-// Section 2 · Match cut ("tech mode")
+// Section 3 · Match cut ("tech mode")
 // Scroll: I open my laptop → the page zooms into the screen → inside, one word stays
 // put while the sentence around it changes with each scroll step (the match cut) →
 // then it zooms back out, the lid shuts, cream again.
@@ -168,11 +168,14 @@ export async function initMatchcut({ reduce, gsap, ScrollTrigger }) {
       duration: 2.4,
       ease: 'power2.in',
     }, 1.6)
+    // the doodles around me fly outwards as we dive into the screen
+    .to('.mc__pin > .orns', { scale: 1.5, opacity: 0, duration: 2, ease: 'power2.in' }, 1.6)
     .fromTo(screen, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 3.6)
     .fromTo('.mc__chapters, .mc__cut, .mc__dots, .mc__note', { y: 16 }, { y: 0, duration: 0.6, ease: 'power2.out' }, 3.7)
     // …the nine sentences play out here, driven by onUpdate above…
     .to(screen, { autoAlpha: 0, duration: 0.6 }, OUT)
     .to(charBox, { x: 0, y: 0, scale: 1, duration: 2.3, ease: 'power2.out' }, OUT + 0.3)
+    .to('.mc__pin > .orns', { scale: 1, opacity: 1, duration: 2, ease: 'power2.out' }, OUT + 0.5)
     .to(lidState, { open: 0.04, duration: 1.2, ease: 'power2.in', onUpdate: drawLid }, OUT + 2.5)
     .fromTo('.mc__back', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7 }, OUT + 3.0)
     .to({}, { duration: 0.6 }, END - 0.6);
