@@ -123,14 +123,26 @@ export async function initHero({ reduce, gsap }) {
     const c = charBtn.getBoundingClientRect();
     headT = Math.max(-4, Math.min(4, ((cx - (c.left + c.width / 2)) / innerWidth) * 8));
   }
-  const onPointer = (ev) => { lastPointer = performance.now(); lookAt(ev.clientX, ev.clientY); };
+  // hovering a cloud: I look at it and tilt my head towards it, thinking about that word
+  let thinkingOf = null;
+  const lookAtCloud = () => {
+    const r = thinkingOf.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    lookAt(cx, r.top + r.height / 2);
+    const c = charBtn.getBoundingClientRect();
+    headT = cx > c.left + c.width / 2 ? 7 : -7;
+  };
+  const onPointer = (ev) => {
+    lastPointer = performance.now();
+    if (thinkingOf) lookAtCloud(); else lookAt(ev.clientX, ev.clientY);
+  };
   addEventListener('pointermove', onPointer, { passive: true });
   addEventListener('pointerdown', onPointer, { passive: true });
 
   // idle: glance around when nobody's moving (this is what phones mostly see)
   let nextGlance = 0;
   function idle(now) {
-    if (now - lastPointer < 3500 || now < nextGlance) return;
+    if (thinkingOf || now - lastPointer < 3500 || now < nextGlance) return;
     nextGlance = now + rand(1400, 3200);
     if (Math.random() < 0.3) { eyes.forEach((e) => { e.tx = -7; e.ty = -1; }); headT = 0; return; }
     const a = rand(0, Math.PI * 2), d = rand(0.4, 0.9);
@@ -193,6 +205,11 @@ export async function initHero({ reduce, gsap }) {
   });
   document.fonts?.ready.then(drawClouds);
   drawClouds();
+
+  pills.forEach((p) => {
+    p.el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { thinkingOf = p.el; lastPointer = performance.now(); lookAtCloud(); } });
+    p.el.addEventListener('pointerleave', () => { thinkingOf = null; });
+  });
 
   // ---- click a thought, I answer it ----
   let asked = false;
