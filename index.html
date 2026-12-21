@@ -103,6 +103,37 @@
       <img src="assets/character/trisha-walk-2.svg" alt="">
     </div>
   </section>
+
+  <!-- ============ 2. MATCH CUT · tech mode ============ -->
+  <section class="mc" id="tech" data-mode="terminal" aria-labelledby="mc-title">
+    <div class="mc__pin">
+      <h2 class="mc__cue" id="mc-title">
+        <span class="mc__cue-hand">ok, switching to</span>
+        <span class="mc__cue-mono">tech mode<span class="caret">_</span></span>
+      </h2>
+      <div class="mc__char" aria-hidden="true"></div>
+
+      <div class="mc__screen">
+        <div class="mc__bar">
+          <span class="mc__prompt">trisha@portfolio:~$ grep -r</span>
+          <div class="mc__tabs" role="tablist" aria-label="Pick a word">
+            <button type="button" role="tab" aria-selected="true" data-word="automated">"automated"</button>
+            <button type="button" role="tab" aria-selected="false" data-word="data">"data"</button>
+            <button type="button" role="tab" aria-selected="false" data-word="systems">"systems"</button>
+          </div>
+          <button type="button" class="mc__lights" aria-pressed="false">lights on</button>
+        </div>
+        <video class="mc__video" muted loop playsinline preload="none"
+               aria-label="Lines from my real work flicking past, one highlighted word held still in the middle"></video>
+        <p class="mc__note">every line in here is from my real work</p>
+      </div>
+
+      <p class="mc__back">…and back to the lab</p>
+    </div>
+  </section>
+
+  <!-- TEMP: placeholder until section 3 is built -->
+  <section class="soon"><p>education is coming next…</p></section>
 </main>
 
 </body>
