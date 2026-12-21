@@ -89,7 +89,8 @@
         <span class="line" data-intro>Technical Consultant</span>
       </h1>
       <span class="underline" data-doodle="doodle-underline" aria-hidden="true"></span>
-      <p class="tagline" data-intro>fluent in <span class="circled">lab</span>, fluent in code</p>
+      <a class="zifo-stamp" href="#tech" data-intro><b>3 yrs</b> at Zifo <small>lab software for pharma &amp; biotech</small></a>
+      <p class="tagline" data-intro>fluent in <a class="circled" href="#education">lab</a>, fluent in <a class="coded" href="#tech">code</a></p>
     </div>
 
     <div class="stage" id="stage">
@@ -111,11 +112,6 @@
       </p>
     </div>
 
-    <button class="walker" type="button" aria-label="Follow me down to education" tabindex="-1">
-      <img src="assets/character/trisha-walk-1.svg" alt="">
-      <img src="assets/character/trisha-walk-2.svg" alt="">
-      <span class="walker__say" aria-hidden="true">follow me ↓</span>
-    </button>
   </section>
 
   <!-- ============ 2. EDUCATION · flip cards ============ -->
@@ -131,6 +127,7 @@
     <header class="edu__head">
       <p class="edu__hand">where it all started</p>
       <h2 id="edu-title">Education</h2>
+      <span class="stop stop--edu" aria-hidden="true"><b>1</b>the lab</span>
       <span class="edu__cameo" data-cameo="trisha-microscope" aria-hidden="true"></span>
       <p class="edu__hint" aria-hidden="true"><span class="hover-only">hover a card to flip it</span><span class="touch-only">tap a card to flip it</span></p>
     </header>
@@ -165,7 +162,7 @@
             <p class="card__what">Applied Biosciences &amp; Biotechnology</p>
             <p class="card__meta">2025–26</p>
             <p class="card__extra">Research project: 448,000 HIV&#8209;1 integration sites, each mapped to its nearest gene. <strong>Distinction.</strong></p>
-            <ul class="card__tags card__tags--small" aria-label="Modules"><li>Antimicrobial Resistance</li><li>Data-Driven Biology</li><li>Plant &amp; Animal Health</li><li>Human Health &amp; Therapeutics</li><li>Biotech Entrepreneurship</li><li>Insect Biotech</li><li>Systems Biology</li></ul>
+            <ul class="card__tags card__tags--small" aria-label="Modules"><li>Antimicrobial Resistance</li><li>Data-Driven Biology</li><li>Plant &amp; Animal Health</li><li>Human Health &amp; Therapeutics</li><li>Biotech Entrepreneurship</li></ul>
           </div>
         </div>
       </article>
@@ -205,6 +202,7 @@
         </div>
       </article>
     </div>
+    <p class="handoff">then I swapped the pipette for a laptop <span aria-hidden="true">↓</span></p>
   </section>
 
   <!-- ============ 3. TECH MODE · the doorway into projects ============ -->
@@ -222,14 +220,24 @@
     <h2 class="mc__cue" id="mc-title">
       <span class="mc__cue-hand">ok, switching to</span>
       <span class="mc__cue-mono">tech mode<span class="caret" aria-hidden="true">_</span></span>
+      <span class="stop stop--tech" aria-hidden="true"><b>2</b>the code</span>
     </h2>
     <div class="mc__stage">
-      <a class="mc__char" href="#projects" aria-label="Open my laptop and go to my projects">
+      <div class="shipped">
+        <p class="shipped__hand">shipped at Zifo</p>
+        <ul class="shipped__notes">
+          <li style="--tilt:-5deg;--bg:var(--paper)"><b>2 weeks</b>design doc to working app</li>
+          <li style="--tilt:4deg;--bg:var(--blush)"><b>40%</b>less manual reporting</li>
+          <li style="--tilt:-2deg;--bg:#F3DFA6"><b>85%</b>more efficient lab workflows</li>
+          <li style="--tilt:6deg;--bg:#C9DBEA"><b>39 → 1</b>clicks per run</li>
+        </ul>
+      </div>
+      <a class="mc__char" href="#projects" aria-label="Open my laptop and see my work">
         <noscript><img src="assets/character/trisha-laptop.svg" alt=""></noscript>
       </a>
       <p class="mc__note" aria-hidden="true">
         <span class="note__arrow mc__arrow" data-doodle="doodle-arrow"></span>
-        <span><span class="hover-only">psst… click my laptop</span><span class="touch-only">tap my laptop</span><br><small>the projects live in there</small></span>
+        <span><span class="hover-only">psst… click my laptop</span><span class="touch-only">tap my laptop</span><br><small>my work lives in there</small></span>
       </p>
     </div>
   </section>
@@ -240,23 +248,38 @@
   <!-- ============ 4. PROJECTS · only reachable through the laptop in tech mode ============ -->
   <dialog class="laptop-view" id="projects" aria-labelledby="proj-title" open>
     <div class="laptop-view__black" aria-hidden="true"></div>
-    <button class="laptop-view__close" type="button">close laptop <span aria-hidden="true">×</span></button>
+    <button class="laptop-view__close" type="button" aria-label="Close laptop"><span aria-hidden="true">×</span></button>
     <div class="laptop">
       <div class="laptop__screen">
         <span class="laptop__cam" aria-hidden="true"></span>
         <div class="desk">
-        <div class="menubar" aria-hidden="true">
-          <span class="menubar__me">trisha’s laptop</span>
-          <span class="menubar__item is-on">projects</span>
-          <span class="menubar__item">file</span>
-          <span class="menubar__item">view</span>
-          <span class="menubar__right"><span class="menubar__wifi"></span><span class="menubar__batt"><i></i></span><span class="menubar__clock">London</span></span>
+        <div class="menubar">
+          <span class="menubar__me" aria-hidden="true">trisha’s laptop</span>
+          <div class="menubar__tabs" role="tablist" aria-label="What's on my laptop">
+            <button class="menubar__tab" role="tab" id="tab-exp" aria-selected="true" aria-controls="panel-exp">experience</button>
+            <button class="menubar__tab" role="tab" id="tab-proj" aria-selected="false" aria-controls="panel-proj" tabindex="-1">projects</button>
+          </div>
+          <span class="menubar__right" aria-hidden="true"><span class="menubar__wifi"></span><span class="menubar__batt"><i></i></span><span class="menubar__clock">London</span></span>
         </div>
-    <header class="sec-head">
-      <h2 id="proj-title" tabindex="-1">Projects</h2>
-      <p class="sec-head__hint">click a window for the full story</p>
-    </header>
-    <div class="proj-grid">
+    <h2 class="visually-hidden" id="proj-title" tabindex="-1">My experience and projects</h2>
+    <p class="desk__hint">click a window for the full story</p>
+    <div class="proj-grid" role="tabpanel" id="panel-exp" aria-labelledby="tab-exp">
+      <div class="folder folder--zifo">
+        <h3 class="folder__name">
+          <button class="folder__btn" type="button" aria-expanded="false" aria-controls="zifo-pop">
+            <span class="folder__icon" aria-hidden="true"></span>zifo<span class="folder__slash">/</span>
+            <span class="folder__meta">3 yrs</span>
+          </button>
+        </h3>
+        <div class="folder__pop" id="zifo-pop">
+          <p>Scientific informatics for pharma &amp; biotech labs. Aug 2022 – Jul 2025.</p>
+          <ol aria-label="My roles at Zifo">
+            <li><span>’22</span> System Analyst</li>
+            <li><span>’24</span> Scientific Application Analyst</li>
+            <li><span>’25</span> Analyst, R&amp;D Informatics &amp; Diagnostics</li>
+          </ol>
+        </div>
+      </div>
       <article class="proj" data-proj="raspberry-pi">
         <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">sample-tracker.app</span></div>
         <div class="proj__art" data-art="raspberry-pi-barcode" aria-hidden="true"></div>
@@ -315,6 +338,11 @@
           <ul class="proj__tags" aria-label="Tools"><li>L7 ESP</li><li>Docker</li><li>Vue.js</li><li>Python APIs</li><li>Jira</li><li>stakeholder management</li></ul>
         </div>
       </article>
+    </div>
+    <div class="proj-grid proj-grid--solo" role="tabpanel" id="panel-proj" aria-labelledby="tab-proj">
+      <div class="folder folder--imperial">
+        <h3 class="folder__name"><span class="folder__btn"><span class="folder__icon" aria-hidden="true"></span>imperial<span class="folder__slash">/</span><span class="folder__meta">MSc thesis</span></span></h3>
+      </div>
       <article class="proj" data-proj="hiv">
         <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">hiv-pipeline.py</span></div>
         <div class="proj__art" data-art="hiv-integration-sites" aria-hidden="true"></div>
@@ -376,7 +404,10 @@
   </dialog>
 
   <!-- TEMP: placeholder until section 6 is built -->
-  <section class="soon"><p>the goodbye wave is coming next…</p></section>
+  <section class="soon" id="contact">
+    <span class="stop stop--hi" aria-hidden="true"><b>3</b>say hi</span>
+    <p>the goodbye wave is coming next…</p>
+  </section>
 </main>
 
 </body>

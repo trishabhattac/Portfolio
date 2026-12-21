@@ -21,6 +21,35 @@ export async function initProjects({ reduce, gsap }) {
   setUpWindow(view, { reduce, gsap });
   startClock(view.querySelector('.menubar__clock'));
 
+  // the zifo folder opens on hover (CSS) or on a tap/click, for touch screens and keyboards
+  view.querySelectorAll('button.folder__btn').forEach((btn) => {
+    const folder = btn.closest('.folder');
+    const set = (on) => { folder.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', () => set(!folder.classList.contains('is-open')));
+    view.addEventListener('click', (e) => { if (!folder.contains(e.target)) set(false); });
+  });
+
+  // ---- menu-bar tabs: experience | projects ----
+  const tabs = [...view.querySelectorAll('[role="tab"]')];
+  const pick = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    desk.scrollTop = 0;
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) { e.preventDefault(); pick(tabs[(i + step + tabs.length) % tabs.length], true); }
+    });
+  });
+  pick(tabs[0]);
+
   // ---- open / close ----
   let intro = () => {};
   const open = ({ dive } = {}) => {
@@ -28,7 +57,7 @@ export async function initProjects({ reduce, gsap }) {
     view.classList.add('is-modal');
     document.documentElement.classList.add('laptop-open');
     view.showModal();
-    desk.scrollTop = 0;
+    pick(tabs[0]);
     view.querySelector('#proj-title').focus({ preventScroll: true });
     if (gsap && !reduce) {
       // the screen switches on: black lifts, the desktop brightens and settles
