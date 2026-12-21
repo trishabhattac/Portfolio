@@ -28,6 +28,9 @@ export async function initContact({ reduce, gsap }) {
     svgNode('assets/character/trisha-wave.svg'),
   ]);
   me.prepend(paint, wave);
+  // the brush is drawn with the props, not the arm: hand it to the arm so they move together
+  const brushTip = part(paint, 'prop')?.firstElementChild;
+  if (brushTip) part(paint, 'arm-r').append(brushTip);
   me.querySelector('noscript')?.remove();
 
   const show = (pose) => { paint.classList.toggle('is-off', pose !== paint); wave.classList.toggle('is-off', pose !== wave); };

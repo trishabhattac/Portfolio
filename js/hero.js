@@ -17,7 +17,7 @@ const CLOUDS = [
   // what I build, on my right
   { w: 'systems', x: 0.83, y: 0.14, a: '3 years at Zifo as a System Analyst, fitting software to real teams.', go: WORK, pose: 'laptop' },
   { w: 'code', x: 0.93, y: 0.34, a: 'Python, JavaScript, YAML, Docker. Enough to build it, not just spec it.', go: WORK, pose: 'laptop' },
-  { w: 'data', x: 0.8, y: 0.52, a: 'Turned HPLC exports into Power BI dashboards: 40% less manual reporting.', go: WORK, pose: 'point' },
+  { w: 'data', x: 0.8, y: 0.52, a: 'Built Power BI dashboards from HPLC data that covered 40% more of the client’s reporting needs.', go: WORK, pose: 'point' },
   { w: 'workflows', x: 0.91, y: 0.71, a: 'Moved a whole lab’s workflows into Camunda: 85% more efficient.', go: WORK, pose: 'point' },
   { w: 'automation', x: 0.77, y: 0.89, a: 'A 39-step lab workflow, down to one click.', go: WORK, pose: 'scanner' },
 ];
