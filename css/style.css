@@ -498,14 +498,14 @@ button.folder__btn:hover, button.folder__btn:focus-visible, .folder.is-open butt
 .proj__open:focus-visible { outline: 2px dashed var(--maroon); outline-offset: 4px; }
 
 @media (max-width: 600px) {
-  .proj__sticker { width: 92px; right: -6px; font-size: 13px; }
+  .proj__sticker { width: 88px; right: -6px; bottom: -16px; font-size: 13px; }
 }
 
 /* the "consulting skills" laptop sticker on the L7 card */
-.proj__sticker {
-  position: absolute; z-index: 2; right: -12px; top: 22px;
+.proj__sticker { /* stuck on the bottom corner, clear of the drawing and the text */
+  position: absolute; z-index: 2; right: -18px; bottom: -22px;
   display: grid; place-items: center; text-align: center;
-  width: 108px; aspect-ratio: 1; padding: 12px;
+  width: 98px; aspect-ratio: 1; padding: 11px;
   border-radius: 50%; background: var(--blush); border: 1.8px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
   font-family: var(--f-hand); font-size: 15px; line-height: 1; color: var(--ink);
   rotate: 10deg; pointer-events: none;
