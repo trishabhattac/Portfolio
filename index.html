@@ -233,8 +233,8 @@
     </div>
   </section>
 
-  <!-- the "inside the laptop" flash between tech mode and projects -->
-  <div class="portal" aria-hidden="true"><p class="portal__cmd"><span class="portal__typed"></span><span class="caret">_</span></p></div>
+  <!-- the dark screen between diving into the laptop and it switching on -->
+  <div class="portal" aria-hidden="true"></div>
 
   <!-- ============ 4. PROJECTS ============ -->
   <section class="projects" id="projects" aria-labelledby="proj-title">
@@ -247,14 +247,25 @@
       <span class="orn orn--keep" data-doodle="doodle-sparkle" style="--x:93%;--y:70%;--w:20px;--r:0deg"></span>
       <span class="orn" data-doodle="doodle-loop" style="--x:84%;--y:95%;--w:120px;--r:4deg"></span>
     </div>
+    <div class="laptop">
+      <div class="laptop__screen">
+        <span class="laptop__cam" aria-hidden="true"></span>
+        <div class="desk">
+        <div class="menubar" aria-hidden="true">
+          <span class="menubar__me">trisha’s laptop</span>
+          <span class="menubar__item is-on">projects</span>
+          <span class="menubar__item">file</span>
+          <span class="menubar__item">view</span>
+          <span class="menubar__right"><span class="menubar__wifi"></span><span class="menubar__batt"><i></i></span><span class="menubar__clock">London</span></span>
+        </div>
     <header class="sec-head">
       <p class="sec-head__hand">you’re inside my laptop now</p>
       <h2 id="proj-title" tabindex="-1">Projects</h2>
-      <p class="sec-head__hint">click a card for the full story</p>
+      <p class="sec-head__hint">click a window for the full story</p>
     </header>
     <div class="proj-grid">
       <article class="proj" data-proj="raspberry-pi">
-        <p class="proj__path" aria-hidden="true">~/projects/01</p>
+        <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">sample-tracker.app</span></div>
         <div class="proj__art" data-art="raspberry-pi-barcode" aria-hidden="true"></div>
         <span class="proj__cameo" data-cameo="trisha-scanner" aria-hidden="true"></span>
         <p class="proj__big"><span class="visually-hidden">2weeks from design doc to working app</span><span aria-hidden="true"><span class="proj__num" data-to="2">2</span><span class="proj__unit">weeks</span></span></p>
@@ -269,7 +280,7 @@
         </div>
       </article>
       <article class="proj" data-proj="hplc">
-        <p class="proj__path" aria-hidden="true">~/projects/02</p>
+        <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">hplc-dashboard</span></div>
         <div class="proj__art" data-art="hplc-dashboard" aria-hidden="true"></div>
         <p class="proj__big"><span class="visually-hidden">40% less manual reporting</span><span aria-hidden="true"><span class="proj__num" data-to="40">40</span><span class="proj__unit">%</span></span></p>
         <p class="proj__label" aria-hidden="true">less manual reporting</p>
@@ -283,7 +294,7 @@
         </div>
       </article>
       <article class="proj" data-proj="camunda">
-        <p class="proj__path" aria-hidden="true">~/projects/03</p>
+        <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">workflow-migration</span></div>
         <div class="proj__art" data-art="camunda-bpmn" aria-hidden="true"></div>
         <p class="proj__big"><span class="visually-hidden">85% more efficient · in 5 months</span><span aria-hidden="true"><span class="proj__num" data-to="85">85</span><span class="proj__unit">%</span></span></p>
         <p class="proj__label" aria-hidden="true">more efficient · in 5 months</p>
@@ -297,7 +308,7 @@
         </div>
       </article>
       <article class="proj" data-proj="l7">
-        <p class="proj__path" aria-hidden="true">~/projects/04</p>
+        <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">l7-automation</span></div>
         <div class="proj__art" data-art="l7-39-clicks" aria-hidden="true"></div>
         <span class="proj__sticker" aria-hidden="true"><b>consulting skills</b>client calls · requirements · handover</span>
         <p class="proj__big"><span class="visually-hidden">39 → 1 clicks per run</span><span aria-hidden="true"><span class="proj__pre">39 → </span><span class="proj__num" data-to="1" data-from="39">1</span></span></p>
@@ -313,7 +324,7 @@
         </div>
       </article>
       <article class="proj" data-proj="hiv">
-        <p class="proj__path" aria-hidden="true">~/projects/05</p>
+        <div class="proj__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="proj__file">hiv-pipeline.py</span></div>
         <div class="proj__art" data-art="hiv-integration-sites" aria-hidden="true"></div>
         <span class="proj__cameo" data-cameo="trisha-microscope" aria-hidden="true"></span>
         <p class="proj__big"><span class="visually-hidden">448,000 integration sites, each mapped</span><span aria-hidden="true"><span class="proj__num" data-to="448000">448,000</span></span></p>
@@ -330,10 +341,36 @@
         </div>
       </article>
     </div>
+        <nav class="dock" aria-label="Open a project's story">
+          <button class="dock__app" type="button" data-open="raspberry-pi" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="raspberry-pi-barcode" aria-hidden="true"></span><span class="dock__tip">sample tracker</span></button>
+          <button class="dock__app" type="button" data-open="hplc" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="hplc-dashboard" aria-hidden="true"></span><span class="dock__tip">HPLC dashboard</span></button>
+          <button class="dock__app" type="button" data-open="camunda" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="camunda-bpmn" aria-hidden="true"></span><span class="dock__tip">workflow migration</span></button>
+          <button class="dock__app" type="button" data-open="l7" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="l7-39-clicks" aria-hidden="true"></span><span class="dock__tip">L7 automation</span></button>
+          <button class="dock__app" type="button" data-open="hiv" aria-haspopup="dialog"><span class="dock__icon" data-dock-art="hiv-integration-sites" aria-hidden="true"></span><span class="dock__tip">HIV-1 pipeline</span></button>
+        </nav>
+        </div>
+      </div>
+      <div class="laptop__deck" id="certifications" role="region" aria-labelledby="certs-title">
+        <h2 class="deck__label" id="certs-title"><span>stickers on my laptop</span> certifications</h2>
+        <ul class="deck__stickers">
+          <li class="badge" style="--tilt:-8deg">
+            <span class="badge__art" data-badge aria-hidden="true"></span>
+            <span class="badge__text"><small>OpenAI</small>AI Foundations</span>
+            <span class="badge__when">Dec 2026</span>
+          </li>
+          <li class="badge" style="--tilt:7deg">
+            <span class="badge__art" data-badge aria-hidden="true"></span>
+            <span class="badge__text badge__text--long"><small>LinkedIn Learning</small>Developing a Critical Thinking Mindset</span>
+            <span class="badge__when">2025</span>
+          </li>
+        </ul>
+        <span class="deck__pad" aria-hidden="true"></span>
+      </div>
+    </div>
 
     <dialog class="win" aria-labelledby="win-title">
       <div class="win__bar">
-        <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="win__path" aria-hidden="true"></span>
         <button class="win__close" type="button" aria-label="Close">×</button>
       </div>
@@ -342,23 +379,6 @@
         <div class="win__content"></div>
       </div>
     </dialog>
-  </section>
-
-  <!-- ============ 5. CERTIFICATIONS · one small shelf ============ -->
-  <section class="certs" id="certifications" aria-labelledby="certs-title">
-    <div class="certs__pane">
-      <header class="certs__head">
-        <p class="certs__hand">also collected</p>
-        <h2 id="certs-title">Certifications</h2>
-      </header>
-      <ul class="certs__shelf">
-        <li class="badge">
-          <span class="badge__art" data-badge aria-hidden="true"></span>
-          <span class="badge__text"><small>OpenAI</small>AI Foundations</span>
-          <span class="badge__when">Dec 2026</span>
-        </li>
-      </ul>
-    </div>
   </section>
 
   <!-- TEMP: placeholder until section 6 is built -->

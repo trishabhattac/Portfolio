@@ -1,7 +1,7 @@
 // Section 3 · Tech mode: the doorway into projects
 // Me with my laptop. Scroll in and the lid opens a crack; hover and it opens a bit
-// more; click and it swings open, the page dives into the screen, and you come out
-// the other side in the projects section.
+// more; click and it swings open, the page dives into the screen, and the screen
+// switches on: you're on my laptop's desktop, where the projects live.
 
 import { svgNode, part, fillDoodles } from './inline-svg.js';
 
@@ -15,7 +15,6 @@ export async function initMatchcut({ reduce, gsap, ScrollTrigger }) {
   const sec = document.querySelector('.mc');
   const charBox = sec.querySelector('.mc__char');
   const portal = document.querySelector('.portal');
-  const typed = portal.querySelector('.portal__typed');
   const target = document.querySelector('#projects');
   const heading = target.querySelector('h2');
 
@@ -54,7 +53,8 @@ export async function initMatchcut({ reduce, gsap, ScrollTrigger }) {
   })();
 
   const land = () => {
-    target.scrollIntoView({ behavior: 'auto' });
+    const screenTop = target.querySelector('.laptop').getBoundingClientRect().top + scrollY;
+    window.scrollTo({ top: screenTop - 10, behavior: 'auto' });
     heading.focus({ preventScroll: true });
   };
 
@@ -94,24 +94,21 @@ export async function initMatchcut({ reduce, gsap, ScrollTrigger }) {
     gsap.set(charBox, { transformOrigin: `${(SCREEN.cx / VB.w) * 100}% ${(SCREEN.cy / VB.h) * 100}%` });
     charBox.classList.add('is-zooming');
 
-    const words = 'opening projects…';
-    const type = { n: 0 };
-    typed.textContent = '';
+    const desk = target.querySelector('.desk');
 
-    gsap.timeline({
-      onComplete: () => { busy = false; },
-    })
+    gsap.timeline({ onComplete: () => { busy = false; } })
       .to(lidState, { open: LID.open, duration: 0.45, ease: 'power2.out', onUpdate: drawLid })
       .to(charBox, { x: innerWidth / 2 - sx, y: innerHeight / 2 - sy, scale, duration: 0.9, ease: 'power3.in' }, 0.3)
-      .to(portal, { autoAlpha: 1, duration: 0.25 }, 0.95)
-      .to(type, { n: words.length, duration: 0.5, ease: 'none', onUpdate: () => { typed.textContent = words.slice(0, Math.round(type.n)); } }, 1.1)
+      .to(portal, { autoAlpha: 1, duration: 0.2 }, 1.0)
       .add(() => {
-        // behind the dark screen: reset the laptop and jump to projects
+        // behind the dark screen: reset the laptop and jump to the projects desktop
         gsap.set(charBox, { x: 0, y: 0, scale: 1 });
         charBox.classList.remove('is-zooming');
         lidState.open = LID.crack; drawLid();
         land();
-      }, 1.75)
-      .to(portal, { autoAlpha: 0, duration: 0.5, ease: 'power1.out' }, 1.9);
+      }, 1.25)
+      // …and the screen switches on: black lifts, the desktop brightens and settles
+      .to(portal, { autoAlpha: 0, duration: 0.7, ease: 'power2.out' }, 1.35)
+      .fromTo(desk, { filter: 'brightness(.35) saturate(.6)', scale: 1.03 }, { filter: 'brightness(1) saturate(1)', scale: 1, duration: 0.9, ease: 'power2.out', clearProps: 'filter,transform' }, 1.35);
   });
 }
