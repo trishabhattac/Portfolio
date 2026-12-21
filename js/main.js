@@ -2,6 +2,7 @@ import { initHero } from './hero.js';
 import { initMatchcut } from './matchcut.js';
 import { initEdu } from './edu.js';
 import { initProjects } from './projects.js';
+import { initContact } from './contact.js';
 import { fillDoodles } from './inline-svg.js';
 import { initTrail } from './trail.js';
 
@@ -66,6 +67,7 @@ Promise.allSettled([
   initMatchcut({ reduce, gsap, ScrollTrigger }).catch(report),
   initEdu({ reduce, gsap, ScrollTrigger }).catch(report),
   initProjects({ reduce, gsap, ScrollTrigger }).catch(report),
+  initContact({ reduce, gsap }).catch(report),
 ]).then(() => {
   // layout settles once art and fonts are in; re-measure the pinned sections
   const settle = () => {

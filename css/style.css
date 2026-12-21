@@ -747,8 +747,6 @@ button.folder__btn:hover, button.folder__btn:focus-visible, .folder.is-open butt
 @media (prefers-reduced-motion: reduce) { .badge, .dock__app { transition: none; } }
 
 /* TEMP placeholder for the next section */
-.soon { min-height: 50vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; position: relative; }
-.soon p { font-family: var(--f-hand); font-size: 28px; color: var(--maroon); opacity: .7; }
 
 /* ============ the trail: one dotted line through ① the lab ② the code ③ say hi ============ */
 main { position: relative; }
@@ -869,3 +867,93 @@ main { position: relative; }
 @keyframes twinkle { 0%, 100% { scale: .6; opacity: .35; } 50% { scale: 1; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
 @media (max-width: 600px) { .floor__prop--flower { display: none; } }
+
+/* ==========================================================
+   5. CONTACT · the end of the trail
+   ========================================================== */
+.contact { position: relative; overflow: hidden; padding: clamp(80px, 12vh, 120px) 20px 28px; }
+.contact__head { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.contact__hand { margin: 8px 0 0; font-family: var(--f-hand); font-weight: 700; font-size: clamp(24px, 3vw, 32px); color: var(--maroon); rotate: -3deg; }
+.contact h2 {
+  margin: 0; font-weight: 600; font-size: clamp(36px, 5vw, 60px); line-height: 1; letter-spacing: -.02em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+}
+.contact__stage {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 3vw, 44px);
+  margin-top: clamp(24px, 5vh, 48px);
+}
+.contact__me {
+  position: relative; flex: none; height: clamp(300px, 46vh, 440px); aspect-ratio: 480 / 700;
+  padding: 0; border: 0; background: none; cursor: pointer; border-radius: 40%;
+  -webkit-tap-highlight-color: transparent;
+}
+.contact__me svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.contact__me .is-off { display: none; }
+.contact__me noscript img { width: 100%; }
+.contact__me:focus-visible { outline: 2px dashed var(--maroon); outline-offset: 6px; }
+.contact__bye {
+  position: absolute; left: 50%; top: -8%; translate: -50% 0;
+  padding: 4px 14px 6px; white-space: nowrap;
+  font-family: var(--f-hand); font-weight: 700; font-size: 24px; color: var(--maroon);
+  background: var(--paper); border: 1.8px solid var(--ink); border-radius: 16px; box-shadow: 2px 2px 0 var(--ink);
+  opacity: 0; scale: .5; transform-origin: 50% 100%;
+  transition: opacity .15s, scale .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.contact__me.is-waving .contact__bye { opacity: 1; scale: 1; }
+
+/* the sign I painted: a canvas on an easel */
+.canvas {
+  position: relative; width: min(430px, 100%); margin-bottom: 64px; padding: 24px 26px 22px;
+  background: var(--paper); border: 1.8px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 var(--ink);
+  rotate: 1.5deg;
+}
+.canvas::before { /* paint dabs in the corners */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(circle at 94% 8%, var(--blush) 0 9px, transparent 10px),
+    radial-gradient(circle at 88% 4%, var(--gold) 0 5px, transparent 6px),
+    radial-gradient(circle at 4% 94%, var(--blue) 0 7px, transparent 8px),
+    radial-gradient(circle at 9% 97%, var(--blush) 0 4px, transparent 5px);
+  opacity: .8;
+}
+.canvas__leg { position: absolute; z-index: -1; bottom: -66px; width: 11px; height: 66px; background: #B98B5E; border: 1.6px solid var(--ink); border-radius: 3px; }
+.canvas__leg--l { left: 20%; rotate: 10deg; }
+.canvas__leg--r { right: 20%; rotate: -10deg; }
+.canvas__note { margin: 0 0 14px; font-family: var(--f-hand); font-weight: 700; font-size: 24px; color: var(--maroon); rotate: -2deg; }
+.canvas__links { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+.canvas__links li { display: flex; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: 14px; }
+.canvas__icon {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 1.6px solid var(--ink); background: var(--c); color: var(--ink);
+  font-family: var(--f-mono); font-weight: 600; font-size: 13px;
+}
+.canvas__links li:nth-child(1) { --c: var(--blush); }
+.canvas__links li:nth-child(2) { --c: #F3DFA6; }
+.canvas__links li:nth-child(3) { --c: #C9DBEA; }
+.canvas__links li:nth-child(4) { --c: var(--cream); }
+.canvas__links li:nth-child(5) { --c: var(--gold); }
+.canvas__links a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.canvas__links a:hover, .canvas__links a:focus-visible { color: var(--maroon); text-decoration: underline wavy var(--blush) 1.5px; text-underline-offset: 4px; outline: none; }
+.canvas__copy {
+  margin-left: auto; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  font-family: var(--f-mono); font-size: 11px; background: none; border: 1.4px solid var(--ink); color: var(--ink);
+}
+.canvas__copy:hover, .canvas__copy:focus-visible { background: var(--ink); color: var(--cream); outline: none; }
+
+.footer {
+  position: relative; z-index: 1;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  max-width: 1100px; margin: clamp(40px, 7vh, 70px) auto 0; padding-top: 16px;
+  border-top: 1.5px dashed rgba(35, 28, 28, .25);
+  font-family: var(--f-mono); font-size: 12px; color: rgba(35, 28, 28, .75);
+}
+.footer a { color: var(--maroon); text-decoration: none; }
+.footer a:hover, .footer a:focus-visible { text-decoration: underline wavy var(--blush); }
+
+@media (max-width: 700px) {
+  .contact__stage { flex-direction: column; align-items: center; }
+  .contact__me { height: 260px; }
+  .canvas { margin-bottom: 56px; padding: 20px 18px; }
+  .canvas__links li { font-size: 13px; }
+}
