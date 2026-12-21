@@ -1,11 +1,34 @@
 // Section 1 · Hero
-// eyes follow the pointer, blinks, click/tap to wave, orbiting word pills,
+// eyes follow the pointer, blinks, click/tap to wave, floating thought clouds,
 // and a tiny walking me who crosses the page now and then.
 
 import { svgNode, fillDoodles, part, drawable } from './inline-svg.js';
 import { initBrain } from './brain.js';
 
-const WORDS = ['genes', 'systems', 'code', 'workflows', 'lab', 'data', 'paint', 'curious', 'automation', 'biology'];
+const CLOUDS = [
+  // lab side
+  { w: 'biology', x: 0.17, y: 0.12 }, { w: 'genes', x: 0.07, y: 0.3 }, { w: 'lab', x: 0.22, y: 0.45 },
+  { w: 'curious', x: 0.08, y: 0.6 }, { w: 'paint', x: 0.21, y: 0.74 },
+  // code side
+  { w: 'systems', x: 0.83, y: 0.14 }, { w: 'code', x: 0.93, y: 0.34 }, { w: 'data', x: 0.8, y: 0.52 },
+  { w: 'workflows', x: 0.91, y: 0.71 }, { w: 'automation', x: 0.77, y: 0.89 },
+];
+
+/** A scalloped thought-cloud outline that fits a w×h box. */
+function cloudPath(w, h) {
+  const cx = w / 2, cy = h / 2, rx = w / 2 - 4, ry = h / 2 - 4;
+  const n = Math.max(6, Math.round(w / 24));
+  const pt = (a, k) => [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k];
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const [x, y] = pt(a, 0.9);
+    if (i === 0) { d = `M${x.toFixed(1)} ${y.toFixed(1)}`; continue; }
+    const [qx, qy] = pt(a - Math.PI / n, 1.3); // the bulge between two dips
+    d += ` Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  return d + 'Z';
+}
 const HELLOS = ['hi!', 'hello!', 'oh, hey!', 'hiya!'];
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -113,48 +136,59 @@ export async function initHero({ reduce, gsap }) {
   }
   charBtn.addEventListener('click', sayHi);
 
-  // ---- orbiting pills ----
-  const pills = WORDS.map((w) => {
+  // ---- thought clouds: lab words on my left, code words on my right ----
+  // x, y = where each cloud floats, as a fraction of the stage
+  const pills = CLOUDS.map(({ w, x, y }, i) => {
     const li = document.createElement('li');
     li.className = 'pill';
-    li.textContent = w;
+    li.innerHTML = `<svg class="pill__cloud" aria-hidden="true" focusable="false"><g filter="url(#boil)"><path class="pill__shadow"/><path class="pill__fill"/></g></svg><span>${w}</span>`;
     ring.append(li);
-    return li;
+    return { el: li, x, y, phase: rand(0, Math.PI * 2), fx: rand(0.35, 0.6), fy: rand(0.45, 0.8), i };
   });
-  // phones have no hover: tap a pill to light it up
+  const drawClouds = () => pills.forEach(({ el }) => {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const svg = el.querySelector('svg');
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const d = cloudPath(w, h);
+    el.querySelector('.pill__fill').setAttribute('d', d);
+    const sh = el.querySelector('.pill__shadow');
+    sh.setAttribute('d', d);
+    sh.setAttribute('transform', 'translate(2.5 2.5)');
+  });
+  document.fonts?.ready.then(drawClouds);
+  drawClouds();
+
+  // phones have no hover: tap a cloud to light it up
   ring.addEventListener('pointerdown', (ev) => {
     const p = ev.target.closest('.pill');
     if (!p || ev.pointerType === 'mouse') return;
     p.classList.add('is-on');
     setTimeout(() => p.classList.remove('is-on'), 1400);
   });
-  // hovering a pill gently stops the orbit so it's easy to catch
-  let speedT = 1;
-  ring.addEventListener('pointerover', (ev) => { if (ev.pointerType === 'mouse' && ev.target.closest('.pill')) speedT = 0; });
-  ring.addEventListener('pointerout', (ev) => { if (ev.pointerType === 'mouse' && ev.target.closest('.pill')) speedT = 1; });
 
   let W = 0, H = 0;
-  new ResizeObserver(() => { W = stage.clientWidth; H = stage.clientHeight; }).observe(stage);
+  new ResizeObserver(() => { W = stage.clientWidth; H = stage.clientHeight; drawClouds(); }).observe(stage);
 
-  const orbit = { angle: -Math.PI / 2, speed: reduce ? 0 : 1, spread: reduce || !gsap ? 1 : 0 };
-  const PERIOD = 70; // seconds per lap: slow
+  // spread: 0 = all tucked inside the brain, 1 = floating in place (intro animates it)
+  const orbit = { spread: reduce || !gsap ? 1 : 0 };
+  const BRAIN = { x: 0.5, y: 0.13 };
 
-  function placePills(dt) {
-    orbit.speed += (speedT * (reduce ? 0 : 1) - orbit.speed) * 0.08;
-    orbit.angle += (dt / 1000) * ((Math.PI * 2) / PERIOD) * orbit.speed;
-    const narrow = W < 520;
-    // keep the widest pill (~90px) on screen on phones
-    const rx = (narrow ? Math.max(0, W / 2 - 46) : W * 0.46) * orbit.spread;
-    const ry = H * (narrow ? 0.40 : 0.38) * orbit.spread;
-    const cy = H * 0.08; // ring centre sits a bit low, around my head and shoulders
-    pills.forEach((el, i) => {
-      const a = orbit.angle + (i / pills.length) * Math.PI * 2;
-      const depth = Math.sin(a); // -1 = far side (top), 1 = near side (bottom)
-      const s = 0.86 + 0.14 * (depth + 1) / 2;
-      el.style.transform = `translate(-50%,-50%) translate(${(Math.cos(a) * rx).toFixed(1)}px,${(cy + depth * ry).toFixed(1)}px) scale(${s.toFixed(3)})`;
-      // far-side pills slip behind me, so it reads as a ring around me
-      el.style.zIndex = !reduce && depth < -0.3 ? '1' : '3';
-    });
+  function placePills(now) {
+    const t = now / 1000;
+    for (const p of pills) {
+      const pw = p.el.offsetWidth, ph = p.el.offsetHeight;
+      // on narrow screens pull the clouds in so they stay fully on screen
+      const sx = Math.min(Math.max(p.x * W, pw / 2 + 4), W - pw / 2 - 4);
+      const sy = p.y * H;
+      const bx = BRAIN.x * W, by = BRAIN.y * H;
+      const k = orbit.spread;
+      const drift = reduce ? 0 : 1;
+      const x = bx + (sx - bx) * k + Math.sin(t * p.fx + p.phase) * 9 * drift;
+      const y = by + (sy - by) * k + Math.cos(t * p.fy + p.phase) * 7 * drift;
+      const r = Math.sin(t * p.fx * 0.8 + p.phase) * 2.5 * drift;
+      p.el.style.transform = `translate(-50%,-50%) translate(${(x - W / 2).toFixed(1)}px,${(y - H / 2).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${(0.4 + 0.6 * k).toFixed(3)})`;
+      p.el.style.opacity = Math.min(1, k * 2.5).toFixed(2);
+    }
   }
 
   // ---- main loop ----
@@ -170,7 +204,7 @@ export async function initHero({ reduce, gsap }) {
       }
       head += (headT - head) * 0.06;
       if (!reduce) heads.forEach((h) => { h.style.transform = `rotate(${head.toFixed(2)}deg)`; });
-      placePills(dt);
+      placePills(now);
     }
     requestAnimationFrame(frame);
   }
@@ -216,8 +250,8 @@ function intro({ hero, charBtn, ring, orbit, reduce, gsap }) {
     .to(circle, { strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut' }, 1.1)
     .fromTo(charBtn, { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1, ease: 'back.out(1.6)' }, 0.45)
     .fromTo('.brain', { opacity: 0, scale: 0.3, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'back.out(1.8)' }, 1.0)
-    .fromTo(ring, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.85)
-    .to(orbit, { spread: 1, duration: 1.8, ease: 'expo.out' }, 0.85)
+    .set(ring, { opacity: 1 }, 1.4)
+    .to(orbit, { spread: 1, duration: 1.6, ease: 'back.out(1.2)' }, 1.4) // thoughts pop out of the brain
     .from(q('.stars svg path'), { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.08, ease: 'back.out(3)' }, 1.3)
     .fromTo('.note', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.9)
     .to(arrow, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 2.0);
