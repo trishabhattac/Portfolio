@@ -12,8 +12,8 @@ const CLOUDS = [
   { w: 'biology', x: 0.17, y: 0.12, a: 'MSc at Imperial, BTech in biotech. Science is where I started.', go: ROOTS },
   { w: 'clients', x: 0.07, y: 0.3, a: 'I sit with clients, work out what they actually need, then turn it into a plan the team can build.', go: WORK },
   { w: 'curious', x: 0.22, y: 0.45, a: 'I like knowing how things work, from cells to code.' },
-  { w: 'teaching', x: 0.08, y: 0.6, a: 'When a new system goes live, I show people how to use it, so it actually gets used.', go: WORK },
-  { w: 'paint', x: 0.21, y: 0.74, a: 'Off the screen, I’m usually painting.' },
+  { w: 'implementation', x: 0.09, y: 0.6, a: 'Configure it, test it, go live, train the people using it. I see a system all the way through.', go: WORK },
+  { w: 'creative', x: 0.21, y: 0.74, a: 'Off the screen, I write, paint and do theatre.' },
   // what I build, on my right
   { w: 'systems', x: 0.83, y: 0.14, a: '3 years at Zifo as a System Analyst, fitting software to real teams.', go: WORK },
   { w: 'code', x: 0.93, y: 0.34, a: 'Python, JavaScript, YAML, Docker. Enough to build it, not just spec it.', go: WORK },
@@ -80,7 +80,7 @@ export async function initHero({ reduce, gsap }) {
     fillDoodles(hero),
   ]);
   wave.classList.add('is-off');
-  charBtn.replaceChildren(neutral, wave);
+  charBtn.replaceChildren(neutral, wave, charBtn.querySelector('.dizzy'));
   const poses = [neutral, wave];
 
   // ---- visibility (pause everything when the hero is off screen) ----
@@ -194,6 +194,52 @@ export async function initHero({ reduce, gsap }) {
   });
   document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.pill, .answer, .char')) quiet(); });
 
+  // ---- easter egg: whip the mouse across the clouds and I faint ----
+  if (gsap && !reduce) {
+    let speed = 0;
+    let lastMove = { t: 0, x: 0, y: 0 };
+    let hits = []; // [{ el, t }] clouds the mouse ran into lately
+    let fainted = false;
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const t = performance.now();
+      const dt = t - lastMove.t;
+      speed = dt > 0 && dt < 120 ? Math.hypot(e.clientX - lastMove.x, e.clientY - lastMove.y) / dt : 0;
+      lastMove = { t, x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    const eyesShut = (shut) => poses.forEach((p) => ['l', 'r'].forEach((s) => {
+      part(p, `eye-${s}`).style.transform = shut ? 'scaleY(.08)' : '';
+    }));
+    const faint = () => {
+      fainted = true;
+      waving = true; // no waving from the floor
+      quiet();
+      hits = [];
+      charBtn.classList.add('is-dizzy');
+      gsap.timeline({
+        onComplete: () => {
+          charBtn.classList.remove('is-dizzy');
+          waving = false;
+          fainted = false;
+          speak('whoa. not so fast.', null, 2200);
+        },
+      })
+        .to(charBtn, { rotation: 6, duration: 0.1, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 100%' })
+        .call(() => eyesShut(true))
+        .to(charBtn, { rotation: -84, y: 6, duration: 0.7, ease: 'bounce.out', transformOrigin: '38% 99%' })
+        .to({}, { duration: 1.8 })
+        .call(() => eyesShut(false))
+        .to(charBtn, { rotation: 0, y: 0, duration: 0.8, ease: 'back.out(1.5)' });
+    };
+    pills.forEach((p) => p.el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || fainted || speed < 1.5) return;
+      const t = performance.now();
+      hits = hits.filter((h) => t - h.t < 900 && h.el !== p.el);
+      hits.push({ el: p.el, t });
+      if (hits.length >= 3) faint(); // three clouds in under a second, at speed
+    }));
+  }
+
   // until someone asks, a thought puffs up now and then to say "I'm clickable"
   if (gsap && !reduce) {
     const nudge = () => {
@@ -260,7 +306,6 @@ function intro({ hero, charBtn, ring, orbit, reduce, gsap }) {
   const q = (s) => hero.querySelectorAll(s);
   const underline = drawable(hero.querySelector('.underline svg'));
   const circle = drawable(hero.querySelector('.circled__ring svg'));
-  const arrow = drawable(hero.querySelector('.note__arrow svg'));
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.fromTo('.hello', { opacity: 0, y: 12, rotation: -9 }, { opacity: 1, y: 0, rotation: -3, duration: 0.6 }, 0)
@@ -272,7 +317,6 @@ function intro({ hero, charBtn, ring, orbit, reduce, gsap }) {
     .set(ring, { opacity: 1 }, 1.4)
     .to(orbit, { spread: 1, duration: 1.6, ease: 'back.out(1.2)' }, 1.2) // thoughts pop out of my head
     .from(q('.stars svg path'), { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.08, ease: 'back.out(3)' }, 1.3)
-    .fromTo('.note', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.9)
-    .to(arrow, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 2.0);
+    .fromTo('.note', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.9);
   return tl;
 }

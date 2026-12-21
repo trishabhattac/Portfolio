@@ -158,7 +158,7 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 
 /* my speech bubble: above my head, so it never sits on the clouds */
 .answer {
-  position: absolute; z-index: 6; left: 50%; bottom: calc(82% - 16px); /* tail just above my hair */
+  position: absolute; z-index: 6; left: 50%; top: 14px; /* always the same gap under the tagline */
   width: max-content; max-width: min(400px, 62%);
   padding: 10px 16px 11px; text-align: center;
   background: var(--paper); border: 1.8px solid var(--ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink);
@@ -178,7 +178,6 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 .answer__go:hover, .answer__go:focus-visible { text-decoration: underline wavy var(--blush); }
 .answer__go[hidden] { display: none; }
 @media (max-width: 700px) { .answer { max-width: 86%; font-size: 14px; } }
-@media (max-width: 600px) { .answer { bottom: calc(72% - 12px); } }
 @media (prefers-reduced-motion: reduce) { .answer { transition: opacity .2s, visibility .2s; scale: 1; } }
 
 /* doodles */
@@ -843,5 +842,14 @@ main { position: relative; }
   .mc__stage .shipped { order: 2; }
 }
 @media (min-width: 701px) and (max-width: 1000px) { .mc__note { top: calc(min(58vh, 500px) * .52); } }
-/* "psst… click a thought": the arrow points up at the nearest cloud, not at me */
-.note .note__arrow { rotate: -105deg; translate: -34px -44px; }
+
+/* easter egg: too fast over the clouds and I faint, with stars round my head */
+.dizzy { position: absolute; left: 50%; top: 4%; width: 90px; height: 30px; translate: -50% 0; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.dizzy i { position: absolute; left: 50%; top: 50%; font-style: normal; font-size: 18px; color: var(--gold); animation: dizzy 1s linear infinite; }
+.dizzy i:nth-child(2) { animation-delay: -.33s; color: var(--maroon); }
+.dizzy i:nth-child(3) { animation-delay: -.66s; color: var(--blue); }
+.char.is-dizzy .dizzy { opacity: 1; }
+@keyframes dizzy {
+  0% { transform: translate(-50%, -50%) rotate(0deg) translateX(38px) rotate(0deg) scaleY(1); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) translateX(38px) rotate(-360deg); }
+}
