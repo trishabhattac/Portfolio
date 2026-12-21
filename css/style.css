@@ -18,8 +18,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* no CSS smooth scrolling: it makes ScrollTrigger mismeasure the pinned section.
+   In-page links scroll smoothly from js/main.js instead. */
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -457,6 +458,152 @@ h1 .amp { font-style: italic; font-weight: 400; color: var(--maroon); }
 
 @media (prefers-reduced-motion: reduce) {
   .card, .card__inner { transition: none; }
+}
+
+/* ==========================================================
+   4. PROJECTS · still tech mode, on cream
+   ========================================================== */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.projects {
+  position: relative; overflow: hidden;
+  padding: clamp(90px, 14vh, 140px) 20px clamp(90px, 12vh, 130px);
+}
+.sec-head { position: relative; z-index: 1; text-align: center; margin-bottom: clamp(36px, 6vh, 60px); }
+.sec-head__hand {
+  display: inline-block; margin: 0;
+  font-family: var(--f-hand); font-weight: 700; font-size: clamp(24px, 3vw, 32px);
+  color: var(--maroon); transform: rotate(-3deg);
+}
+.sec-head h2 {
+  margin: 0; font-weight: 600; font-size: clamp(36px, 5vw, 60px); line-height: 1; letter-spacing: -.02em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+}
+.sec-head__hint { margin: 10px 0 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; opacity: .6; }
+.sec-head__hint::before { content: "> "; color: var(--maroon); }
+
+.proj-grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 34px);
+  max-width: 1180px; margin: 0 auto;
+}
+.proj { grid-column: span 2; }
+.proj:nth-child(-n+2) { grid-column: span 3; }
+@media (max-width: 1000px) {
+  .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
+  .proj, .proj:nth-child(-n+2) { grid-column: span 1; }
+  .proj:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .proj-grid { grid-template-columns: 1fr; max-width: 420px; }
+}
+
+.proj {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 16px 20px 18px;
+  background: var(--paper); border: 1.8px solid var(--ink); border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: translate .2s, box-shadow .2s;
+}
+.proj:hover, .proj:focus-within { translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink); }
+.proj__path { margin: 0 0 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em; opacity: .55; }
+.proj__path::before { content: "● "; color: var(--maroon); }
+.proj__art { height: clamp(170px, 17vw, 220px); margin: 0 -6px; }
+.proj__art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.proj__big {
+  margin: 8px 0 0; line-height: .95;
+  font-weight: 600; font-size: clamp(44px, 5vw, 66px); letter-spacing: -.03em; color: var(--maroon);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  font-variant-numeric: tabular-nums;
+}
+.proj__pre { opacity: .45; }
+.proj__unit { font-size: .5em; margin-left: .22em; letter-spacing: 0; }
+.proj__label { margin: 4px 0 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: .03em; opacity: .7; }
+.proj__title { margin: 14px 0 0; font-weight: 600; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.15; font-variation-settings: "SOFT" 100, "opsz" 60; }
+.proj__line { margin: 6px 0 22px; font-style: italic; font-size: 16px; line-height: 1.35; opacity: .85; }
+.proj__open {
+  align-self: flex-start; margin-top: auto; translate: 0 10px;
+  padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  font-family: var(--f-mono); font-size: 12px; color: var(--ink);
+  background: transparent; border: 1.5px solid var(--ink);
+  transition: background .2s, color .2s;
+}
+.proj__open::after { /* the whole card opens the story */
+  content: ""; position: absolute; inset: 0; border-radius: 18px;
+}
+.proj:hover .proj__open, .proj__open:focus-visible { background: var(--maroon); color: var(--cream); border-color: var(--maroon); }
+.proj__open:focus-visible { outline: 2px dashed var(--maroon); outline-offset: 4px; }
+
+/* cameos: little me peeking over the card's edge */
+.proj__cameo {
+  position: absolute; z-index: 2; right: -18px; top: -92px;
+  width: clamp(104px, 10vw, 134px); aspect-ratio: 480 / 700;
+  pointer-events: none;
+  transition: translate .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.proj__cameo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.proj:hover .proj__cameo { translate: 0 -8px; }
+@media (max-width: 600px) {
+  .proj__cameo { width: 84px; top: -64px; right: -4px; }
+  .projects .sec-head { margin-bottom: 70px; }
+  .proj__sticker { width: 92px; right: -6px; font-size: 13px; }
+}
+
+/* the "consulting skills" laptop sticker on the L7 card */
+.proj__sticker {
+  position: absolute; z-index: 2; right: -12px; top: 22px;
+  display: grid; place-items: center; text-align: center;
+  width: 108px; aspect-ratio: 1; padding: 12px;
+  border-radius: 50%; background: var(--blush); border: 1.8px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--f-hand); font-size: 15px; line-height: 1; color: var(--ink);
+  rotate: 10deg; pointer-events: none;
+}
+.proj__sticker b { display: block; font-family: var(--f-mono); font-weight: 500; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--maroon); margin-bottom: 3px; }
+
+/* the details panel, dressed as a little app window */
+.win {
+  width: min(92vw, 620px); max-height: min(86svh, 720px);
+  padding: 0; border: 1.8px solid var(--ink); border-radius: 16px;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+}
+.win[open] { display: flex; flex-direction: column; animation: win-in .32s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes win-in { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+.win::backdrop { background: rgba(35, 28, 28, .45); backdrop-filter: blur(2px); }
+.win__bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 16px; border-bottom: 1.8px solid var(--ink);
+  background: var(--cream);
+  font-family: var(--f-mono); font-size: 12px;
+}
+.win__dots { display: flex; gap: 6px; }
+.win__dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.4px solid var(--ink); }
+.win__dots i:nth-child(1) { background: var(--maroon); }
+.win__dots i:nth-child(2) { background: var(--gold); }
+.win__dots i:nth-child(3) { background: var(--blue); }
+.win__path { opacity: .7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win__close {
+  margin-left: auto; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+  font-size: 20px; line-height: 1; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink);
+}
+.win__close:hover, .win__close:focus-visible { background: var(--maroon); color: var(--cream); }
+.win__body { padding: clamp(20px, 4vw, 30px); overflow-y: auto; }
+.win__title { margin: 0 0 12px; font-weight: 600; font-size: clamp(24px, 3vw, 30px); line-height: 1.1; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+.win__content p { margin: 0 0 12px; font-size: 17px; line-height: 1.5; }
+.win__content b { font-family: var(--f-mono); font-weight: 500; font-size: 13px; color: var(--maroon); }
+.proj__links a { color: var(--maroon); font-family: var(--f-mono); font-size: 13px; margin-right: 14px; }
+.proj__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.proj__tags li { font-family: var(--f-mono); font-size: 12px; padding: 4px 10px; border: 1.4px solid var(--ink); border-radius: 999px; background: var(--cream); }
+.proj__tags li::before { content: "#"; color: var(--maroon); opacity: .7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .win[open] { animation: none; }
+  .proj, .proj__cameo { transition: none; }
 }
 
 /* TEMP placeholder for the next section */

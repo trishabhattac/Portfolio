@@ -1,6 +1,7 @@
 import { initHero } from './hero.js';
 import { initMatchcut } from './matchcut.js';
 import { initEdu } from './edu.js';
+import { initProjects } from './projects.js';
 import { fillDoodles } from './inline-svg.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,6 +25,16 @@ addEventListener('pagehide', () => sessionStorage.setItem(SPOT, String(scrollY))
 const returnTo = Number(sessionStorage.getItem(SPOT)) || 0;
 sessionStorage.removeItem(SPOT);
 
+// in-page links (#top, #education…) glide instead of jumping
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  const target = a && document.querySelector(a.getAttribute('href'));
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  history.pushState(null, '', a.getAttribute('href'));
+});
+
 const reveal = () => document.documentElement.classList.add('intro-done');
 const report = (err) => console.error(err);
 
@@ -34,6 +45,7 @@ Promise.allSettled([
   initHero({ reduce, gsap }).catch(report).finally(reveal),
   initMatchcut({ reduce, gsap, ScrollTrigger }).catch(report),
   initEdu({ reduce, gsap, ScrollTrigger }).catch(report),
+  initProjects({ reduce, gsap, ScrollTrigger }).catch(report),
 ]).then(() => {
   // layout settles once art and fonts are in; re-measure the pinned sections
   const settle = () => {
