@@ -11,7 +11,7 @@ const CLOUDS = [
   // how I work, on my left
   { w: 'biology', x: 0.17, y: 0.12, a: 'MSc at Imperial, BTech in biotech. Science is where I started.', go: ROOTS, pose: 'microscope' },
   { w: 'clients', x: 0.07, y: 0.3, a: 'I sit with clients, work out what they actually need, then turn it into a plan the team can build.', go: WORK, pose: 'point' },
-  { w: 'curious', x: 0.22, y: 0.45, a: 'I like knowing how things work, from cells to code.', pose: 'microscope' },
+  { w: 'curious', x: 0.22, y: 0.45, a: 'I like knowing how things work, from cells to code.', pose: 'curious' },
   { w: 'implementation', x: 0.09, y: 0.6, a: 'Configure it, test it, go live, train the people using it. I see a system all the way through.', go: WORK, pose: 'laptop' },
   { w: 'creative', x: 0.21, y: 0.74, a: 'Off the screen, I write, paint and do theatre.', pose: 'paint' },
   // what I build, on my right
