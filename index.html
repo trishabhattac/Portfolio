@@ -61,8 +61,10 @@
 </svg>
 
 <header class="topbar">
-  <a class="brand" href="#top">Trisha Bhattacharyya</a>
-  <span class="topbar__where">London, England</span>
+  <div class="brand-wrap">
+    <a class="brand" href="#top">Trisha Bhattacharyya</a>
+    <span class="topbar__where">London, England</span>
+  </div>
   <a class="topbar__cv" href="assets/cv/Trisha-Bhattacharyya-CV.pdf" download>CV&nbsp;↓</a>
 </header>
 
@@ -88,7 +90,6 @@
       </h1>
       <span class="underline" data-doodle="doodle-underline" aria-hidden="true"></span>
       <p class="tagline" data-intro>fluent in <span class="circled">lab</span>, fluent in code</p>
-      <p class="where" data-intro><span class="where__pin" data-doodle="doodle-pin" aria-hidden="true"></span>London, England</p>
     </div>
 
     <div class="stage" id="stage">
@@ -110,10 +111,11 @@
       </p>
     </div>
 
-    <div class="walker" aria-hidden="true">
+    <button class="walker" type="button" aria-label="Follow me down to education" tabindex="-1">
       <img src="assets/character/trisha-walk-1.svg" alt="">
       <img src="assets/character/trisha-walk-2.svg" alt="">
-    </div>
+      <span class="walker__say" aria-hidden="true">follow me ↓</span>
+    </button>
   </section>
 
   <!-- ============ 2. EDUCATION · flip cards ============ -->
@@ -280,7 +282,6 @@
         </section>
       </div>
 
-      <p class="mc__back">…and back to the lab</p>
     </div>
   </section>
 

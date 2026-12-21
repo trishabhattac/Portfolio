@@ -217,21 +217,52 @@ export async function initHero({ reduce, gsap }) {
   return intro({ hero, charBtn, ring, orbit, reduce, gsap });
 }
 
+// little me strolls across now and then. She's a guide: hover or tap and she stops
+// to say "follow me", click and she takes you down to the education section.
 function startWalker(hero, isVisible, gsap) {
   const walker = hero.querySelector('.walker');
+  let tween = null;
+  let steps = null;
+  let bob = null;
+  const stepping = (on) => {
+    clearInterval(steps);
+    bob?.pause();
+    if (on) { steps = setInterval(() => walker.classList.toggle('step'), 200); bob?.resume(); }
+  };
   function walk() {
     if (!isVisible() || document.hidden) return later(4000);
     const w = hero.clientWidth, ww = walker.offsetWidth;
     const dir = Math.random() < 0.5 ? 1 : -1;
     const from = dir > 0 ? -ww - 20 : w + 20, to = dir > 0 ? w + 20 : -ww - 20;
-    const steps = setInterval(() => walker.classList.toggle('step'), 200);
-    const bob = gsap.fromTo(walker, { y: 0 }, { y: -3, duration: 0.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.fromTo(walker, { x: from, autoAlpha: 1 }, {
+    walker.style.scale = dir > 0 ? '1 1' : '-1 1'; // face the way she walks
+    walker.querySelector('.walker__say').style.scale = '';
+    walker.querySelector('.walker__say').style.transform = dir > 0 ? '' : 'scaleX(-1)'; // keep the words readable
+    bob = gsap.fromTo(walker, { y: 0 }, { y: -3, duration: 0.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    stepping(true);
+    walker.tabIndex = 0;
+    tween = gsap.fromTo(walker, { x: from, autoAlpha: 1 }, {
       x: to, duration: (w + ww) / 85, ease: 'none',
-      onComplete() { clearInterval(steps); bob.kill(); gsap.set(walker, { autoAlpha: 0 }); later(rand(14000, 28000)); },
+      onComplete() {
+        stepping(false); bob.kill(); tween = null;
+        walker.tabIndex = -1;
+        gsap.set(walker, { autoAlpha: 0 });
+        later(rand(14000, 28000));
+      },
     });
   }
   function later(ms) { setTimeout(walk, ms); }
+
+  const pause = () => { if (!tween) return; tween.pause(); stepping(false); walker.classList.add('is-talking'); };
+  const resume = () => { if (!tween) return; walker.classList.remove('is-talking'); tween.resume(); stepping(true); };
+  walker.addEventListener('pointerenter', pause);
+  walker.addEventListener('pointerleave', resume);
+  walker.addEventListener('focus', pause);
+  walker.addEventListener('blur', resume);
+  walker.addEventListener('click', () => {
+    walker.classList.add('is-talking');
+    document.querySelector('#education')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(resume, 900);
+  });
   later(3800);
 }
 
@@ -247,7 +278,6 @@ function intro({ hero, charBtn, ring, orbit, reduce, gsap }) {
     .fromTo('h1 .line', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 }, 0.1)
     .to(underline, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.55)
     .fromTo('.tagline', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 }, 0.7)
-    .fromTo('.where', { opacity: 0, y: 8 }, { opacity: 0.75, y: 0, duration: 0.5 }, 0.95)
     .to(circle, { strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut' }, 1.1)
     .fromTo(charBtn, { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1, ease: 'back.out(1.6)' }, 0.45)
     .fromTo('.brain', { opacity: 0, scale: 0.3, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'back.out(1.8)' }, 1.0)
