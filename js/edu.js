@@ -17,8 +17,10 @@ export async function initEdu({ reduce, gsap, ScrollTrigger }) {
     });
   });
 
-  await Promise.all([...sec.querySelectorAll('[data-emblem]')].map((el) =>
-    fillSVG(el, `assets/education/emblem-${el.dataset.emblem}.svg`)));
+  await Promise.all([
+    ...[...sec.querySelectorAll('[data-emblem]')].map((el) => fillSVG(el, `assets/education/emblem-${el.dataset.emblem}.svg`)),
+    ...[...sec.querySelectorAll('[data-cameo]')].map((el) => fillSVG(el, `assets/character/${el.dataset.cameo}.svg`)),
+  ]);
 
   if (!gsap || !ScrollTrigger || reduce) return;
 

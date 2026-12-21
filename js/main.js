@@ -1,10 +1,9 @@
 import { initHero } from './hero.js';
-import { initMatchcut } from './matchcut.js';
 import { initEdu } from './edu.js';
-import { initProjects } from './projects.js';
+import { initWork } from './work.js';
 import { initContact } from './contact.js';
 import { fillDoodles } from './inline-svg.js';
-import { initTrail } from './trail.js';
+import { initChapters } from './chapters.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gsap = window.gsap || null; // CDN; the site still works without it, just stiller
@@ -37,7 +36,7 @@ document.addEventListener('click', (e) => {
   travelTo(target);
 });
 
-// a slow, eased glide so you can watch the trail draw on the way down.
+// a slow, eased glide down the page.
 // Any wheel, touch or key from you takes over straight away.
 let glide = null;
 function travelTo(target) {
@@ -59,20 +58,17 @@ const report = (err) => console.error(err);
 // background ornaments outside the hero (the hero fills its own doodles)
 document.querySelectorAll('main > section:not(.hero) .orns').forEach((o) => fillDoodles(o).catch(report));
 
-let rebuildTrail;
-try { rebuildTrail = initTrail({ reduce }); } catch (err) { report(err); }
+try { initChapters(); } catch (err) { report(err); }
 
 Promise.allSettled([
   initHero({ reduce, gsap }).catch(report).finally(reveal),
-  initMatchcut({ reduce, gsap, ScrollTrigger }).catch(report),
   initEdu({ reduce, gsap, ScrollTrigger }).catch(report),
-  initProjects({ reduce, gsap, ScrollTrigger }).catch(report),
+  initWork({ reduce, gsap, ScrollTrigger }).catch(report),
   initContact({ reduce, gsap }).catch(report),
 ]).then(() => {
   // layout settles once art and fonts are in; re-measure the pinned sections
   const settle = () => {
     ScrollTrigger?.refresh();
-    rebuildTrail?.();
     if (returnTo && !location.hash) scrollTo(0, returnTo);
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(settle);

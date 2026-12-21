@@ -68,6 +68,13 @@
   <a class="topbar__cv" href="assets/cv/Trisha-Bhattacharyya-CV.pdf" download>CV&nbsp;↓</a>
 </header>
 
+<!-- the chapter index: three tabs that follow you down the page -->
+<nav class="chapters" aria-label="Chapters">
+  <a href="#education"><b>1</b><span>where I started</span></a>
+  <a href="#tech"><b>2</b><span>what I build</span></a>
+  <a href="#contact"><b>3</b><span>you made it</span></a>
+</nav>
+
 <main>
   <!-- ============ 1. HERO ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
@@ -131,9 +138,8 @@
       <span class="orn" data-doodle="doodle-sparkle" style="--x:84%;--y:90%;--w:20px;--r:0deg"></span>
     </div>
     <header class="edu__head">
-      <p class="edu__hand">where it all started</p>
+      <p class="stop"><b>1</b>where I started</p>
       <h2 id="edu-title">Education</h2>
-      <span class="stop stop--edu" aria-hidden="true"><b>1</b>where I started</span>
       <span class="edu__cameo" data-cameo="trisha-microscope" aria-hidden="true"></span>
       <p class="edu__hint" aria-hidden="true"><span class="hover-only">hover a card to flip it</span><span class="touch-only">tap a card to flip it</span></p>
     </header>
@@ -211,8 +217,8 @@
     <p class="handoff">then I swapped the pipette for a laptop <span aria-hidden="true">↓</span></p>
   </section>
 
-  <!-- ============ 3. TECH MODE · the doorway into projects ============ -->
-  <section class="mc" id="tech" aria-labelledby="mc-title">
+  <!-- ============ 3. WORK · me at my laptop; scroll and it opens up to fill the page ============ -->
+  <section class="mc" id="tech" aria-labelledby="work-title">
     <div class="orns" aria-hidden="true">
       <span class="orn orn--keep" data-doodle="doodle-dna" style="--x:11%;--y:28%;--w:46px;--r:12deg"></span>
       <span class="orn" data-doodle="doodle-sparkle" style="--x:24%;--y:18%;--w:28px;--r:0deg"></span>
@@ -223,53 +229,39 @@
       <span class="orn orn--keep" data-doodle="doodle-dots" style="--x:70%;--y:84%;--w:52px;--r:0deg"></span>
       <span class="orn" data-doodle="doodle-stars" style="--x:24%;--y:40%;--w:120px;--r:-8deg"></span>
     </div>
-    <h2 class="mc__cue" id="mc-title">
-      <span class="mc__cue-hand">ok, switching to</span>
-      <span class="mc__cue-mono">tech mode<span class="caret" aria-hidden="true">_</span></span>
-      <span class="stop stop--tech" aria-hidden="true"><b>2</b>what I build</span>
-    </h2>
+    <header class="work__head">
+      <p class="stop"><b>2</b>what I build</p>
+      <h2 id="work-title">3 years at Zifo</h2>
+    </header>
     <div class="mc__stage">
-      <div class="shipped">
-        <p class="shipped__hand">shipped at Zifo</p>
-        <ul class="shipped__notes">
-          <li style="--tilt:-5deg;--bg:var(--paper)"><b>2 weeks</b>design doc to working app</li>
-          <li style="--tilt:4deg;--bg:var(--blush)"><b>40%</b>more reporting needs covered</li>
-          <li style="--tilt:-2deg;--bg:#F3DFA6"><b>85%</b>more efficient lab workflows</li>
-          <li style="--tilt:6deg;--bg:#C9DBEA"><b>39 → 1</b>clicks per run</li>
-        </ul>
-      </div>
-      <a class="mc__char" href="#projects" aria-label="Open my laptop and see my work">
+      <a class="mc__char" href="#projects" aria-label="Skip to my experience and projects">
         <noscript><img src="assets/character/trisha-laptop.svg" alt=""></noscript>
       </a>
       <p class="mc__note" aria-hidden="true">
         <span class="note__arrow mc__arrow" data-doodle="doodle-arrow"></span>
-        <span><span class="hover-only">psst… click my laptop</span><span class="touch-only">tap my laptop</span><br><small>my work lives in there</small></span>
+        <span class="mc__note-text">my work’s on the screen below<br><small>scroll on down</small></span>
       </p>
     </div>
-  </section>
 
-  <!-- the dark screen between diving into the laptop and it switching on -->
-  <div class="portal" aria-hidden="true"></div>
-
-  <!-- ============ 4. PROJECTS · only reachable through the laptop in tech mode ============ -->
-  <dialog class="laptop-view" id="projects" aria-labelledby="proj-title" open>
-    <div class="laptop-view__black" aria-hidden="true"></div>
-    <button class="laptop-view__close" type="button" aria-label="Close laptop"><span aria-hidden="true">×</span></button>
+    <!-- the laptop screen. On big screens it grows out of my laptop as you scroll (js/work.js);
+         elsewhere it is just a dark screen in the page. -->
+    <div class="screen" id="projects" role="region" aria-labelledby="proj-title">
     <div class="laptop">
       <div class="laptop__screen">
         <span class="laptop__cam" aria-hidden="true"></span>
         <div class="desk">
         <div class="menubar">
           <span class="menubar__me" aria-hidden="true">trisha’s laptop</span>
-          <div class="menubar__tabs" role="tablist" aria-label="What's on my laptop">
-            <button class="menubar__tab" role="tab" id="tab-exp" aria-selected="true" aria-controls="panel-exp">experience</button>
-            <button class="menubar__tab" role="tab" id="tab-proj" aria-selected="false" aria-controls="panel-proj" tabindex="-1">projects</button>
-          </div>
+          <nav class="menubar__tabs" aria-label="On my laptop">
+            <a class="menubar__tab" href="#panel-exp" aria-current="true">experience</a>
+            <a class="menubar__tab" href="#panel-proj">projects</a>
+          </nav>
           <span class="menubar__right" aria-hidden="true"><span class="menubar__wifi"></span><span class="menubar__batt"><i></i></span><span class="menubar__clock">London</span></span>
         </div>
     <h2 class="visually-hidden" id="proj-title" tabindex="-1">My experience and projects</h2>
     <p class="desk__hint">click a window for the full story</p>
-    <div class="proj-grid" role="tabpanel" id="panel-exp" aria-labelledby="tab-exp">
+    <div class="panels">
+    <div class="proj-grid panel" id="panel-exp">
       <div class="folder folder--zifo">
         <h3 class="folder__name">
           <button class="folder__btn" type="button" aria-expanded="false" aria-controls="zifo-pop">
@@ -345,7 +337,7 @@
         </div>
       </article>
     </div>
-    <div class="proj-grid proj-grid--solo" role="tabpanel" id="panel-proj" aria-labelledby="tab-proj">
+    <div class="proj-grid proj-grid--solo panel" id="panel-proj">
       <div class="folder folder--imperial">
         <h3 class="folder__name"><span class="folder__btn"><span class="folder__icon" aria-hidden="true"></span>imperial<span class="folder__slash">/</span><span class="folder__meta">MSc thesis</span></span></h3>
       </div>
@@ -365,18 +357,8 @@
           <ul class="proj__tags" aria-label="Tools"><li>Python</li><li>genomics</li><li>ONT</li><li>AI-assisted analysis</li></ul>
         </div>
       </article>
-    </div>
-        <div class="dock" aria-hidden="true">
-          <span class="dock__app"><span class="dock__icon" data-dock-icon="teams"></span><span class="dock__tip">Teams</span></span>
-          <span class="dock__app"><span class="dock__icon" data-dock-icon="outlook"></span><span class="dock__tip">Outlook</span></span>
-          <span class="dock__app"><span class="dock__icon" data-dock-icon="notes"></span><span class="dock__tip">Notes</span></span>
-          <span class="dock__app"><span class="dock__icon" data-dock-icon="calculator"></span><span class="dock__tip">Calculator</span></span>
-          <span class="dock__app"><span class="dock__icon" data-dock-icon="chrome"></span><span class="dock__tip">Chrome</span></span>
-        </div>
-        </div>
-      </div>
-      <div class="laptop__deck" id="certifications" role="region" aria-labelledby="certs-title">
-        <h2 class="deck__label" id="certs-title">certifications</h2>
+      <div class="certs" id="certifications" role="group" aria-labelledby="certs-title">
+        <h3 class="folder__name" id="certs-title"><span class="folder__btn"><span class="folder__icon" aria-hidden="true"></span>certifications<span class="folder__slash">/</span></span></h3>
         <ul class="deck__stickers">
           <li class="badge" style="--tilt:-8deg">
             <span class="badge__art" data-badge aria-hidden="true"></span>
@@ -392,9 +374,21 @@
             <span class="badge__when">2025</span>
           </li>
         </ul>
-        <span class="deck__pad" aria-hidden="true"></span>
       </div>
     </div>
+    </div>
+        <div class="dock" aria-hidden="true">
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="teams"></span><span class="dock__tip">Teams</span></span>
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="outlook"></span><span class="dock__tip">Outlook</span></span>
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="notes"></span><span class="dock__tip">Notes</span></span>
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="calculator"></span><span class="dock__tip">Calculator</span></span>
+          <span class="dock__app"><span class="dock__icon" data-dock-icon="chrome"></span><span class="dock__tip">Chrome</span></span>
+        </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
 
     <dialog class="win" aria-labelledby="win-title">
       <div class="win__bar">
@@ -407,10 +401,8 @@
         <div class="win__content"></div>
       </div>
     </dialog>
-  </dialog>
 
-  <!-- TEMP: placeholder until section 6 is built -->
-  <!-- ============ 5. CONTACT · the end of the trail ============ -->
+  <!-- ============ 5. CONTACT · say hi ============ -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="orns" aria-hidden="true">
       <span class="orn orn--keep" data-doodle="doodle-sparkle" style="--x:9%;--y:14%;--w:26px;--r:0deg"></span>
@@ -420,8 +412,7 @@
       <span class="orn" data-doodle="doodle-sparkle" style="--x:80%;--y:80%;--w:20px;--r:0deg"></span>
     </div>
     <header class="contact__head">
-      <span class="stop stop--hi" aria-hidden="true"><b>3</b>say hi</span>
-      <p class="contact__hand">you made it to the end of the trail</p>
+      <p class="stop"><b>3</b>you made it</p>
       <h2 id="contact-title">Say hi</h2>
     </header>
     <div class="contact__stage">

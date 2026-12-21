@@ -1,4 +1,4 @@
-// Section 5 · Contact: the end of the trail.
+// Section 5 · Contact: the end of the page.
 // I'm painting when you arrive; the links on my sign paint in one by one,
 // then I put the brush down and wave goodbye. Click me and I wave again.
 
