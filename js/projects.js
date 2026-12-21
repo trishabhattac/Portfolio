@@ -17,6 +17,8 @@ export async function initProjects({ reduce, gsap, ScrollTrigger }) {
   await Promise.all([
     ...[...sec.querySelectorAll('[data-art]')].map((el) => fillSVG(el, `assets/projects/${el.dataset.art}.svg`)),
     ...[...sec.querySelectorAll('[data-cameo]')].map((el) => fillSVG(el, `assets/character/${el.dataset.cameo}.svg`)),
+    // the certification rosettes on the shelf just below
+    ...[...document.querySelectorAll('[data-badge]')].map((el) => fillSVG(el, 'assets/badges/cert-badge.svg')),
   ]);
 
   if (!gsap || !ScrollTrigger || reduce) return; // numbers already read their final values in the HTML
