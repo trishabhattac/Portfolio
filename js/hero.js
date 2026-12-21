@@ -15,7 +15,7 @@ const CLOUDS = [
   { w: 'implementation', x: 0.09, y: 0.6, a: 'Configure it, test it, go live, train the people using it. I see a system all the way through.', go: WORK, pose: 'laptop' },
   { w: 'creative', x: 0.21, y: 0.74, a: 'Off the screen, I write, paint and do theatre.', pose: 'paint' },
   // what I build, on my right
-  { w: 'systems', x: 0.83, y: 0.14, a: '3 years at Zifo as a System Analyst, fitting software to real teams.', go: WORK, pose: 'laptop' },
+  { w: 'systems', x: 0.83, y: 0.14, a: '3 years at Zifo, fitting software to real teams.', go: WORK, pose: 'laptop' },
   { w: 'code', x: 0.93, y: 0.34, a: 'Python, JavaScript, YAML, Docker. Enough to build it, not just spec it.', go: WORK, pose: 'laptop' },
   { w: 'data', x: 0.8, y: 0.52, a: 'Built Power BI dashboards from HPLC data that covered 40% more of the client’s reporting needs.', go: WORK, pose: 'point' },
   { w: 'workflows', x: 0.91, y: 0.71, a: 'Moved a whole lab’s workflows into Camunda: 85% more efficient.', go: WORK, pose: 'point' },
