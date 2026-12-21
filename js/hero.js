@@ -245,10 +245,12 @@ export async function initHero({ reduce, gsap }) {
         // knees give way, then over to the right with my legs folding up
         .to(charBtn, { rotation: 84, y: 6, duration: 0.7, ease: 'bounce.out', transformOrigin: '58% 99%' }, '>')
         .to(legs, { rotation: 70, svgOrigin: '240 545', duration: 0.5, ease: 'back.out(2)' }, '<0.15')
+        .to(orbit, { scatter: 1, duration: 0.3, ease: 'back.in(2)' }, '<-0.15') // poof, out of the way
         .to({}, { duration: 1.8 })
         .call(() => eyesShut(false))
         .to(legs, { rotation: 0, duration: 0.4, ease: 'power2.out' })
-        .to(charBtn, { rotation: 0, y: 0, duration: 0.8, ease: 'back.out(1.5)' }, '<');
+        .to(charBtn, { rotation: 0, y: 0, duration: 0.8, ease: 'back.out(1.5)' }, '<')
+        .to(orbit, { scatter: 0, duration: 1.2, ease: 'elastic.out(1, 0.5)' }, '<0.3'); // and pop back
     };
     pills.forEach((p) => p.el.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || fainted || speed < 1.5) return;
@@ -276,7 +278,8 @@ export async function initHero({ reduce, gsap }) {
   new ResizeObserver(() => { W = stage.clientWidth; H = stage.clientHeight; drawClouds(); }).observe(stage);
 
   // spread: 0 = all tucked above my head, 1 = floating in place (intro animates it)
-  const orbit = { spread: reduce || !gsap ? 1 : 0 };
+  // scatter: 0 = all clouds out, 1 = the ones where I land have popped (faint)
+  const orbit = { spread: reduce || !gsap ? 1 : 0, scatter: 0 };
   const BRAIN = { x: 0.5, y: 0.13 };
 
   function placePills(now) {
@@ -291,9 +294,12 @@ export async function initHero({ reduce, gsap }) {
       const drift = reduce ? 0 : 1;
       const x = bx + (sx - bx) * k + Math.sin(t * p.fx + p.phase) * 9 * drift;
       const y = by + (sy - by) * k + Math.cos(t * p.fy + p.phase) * 7 * drift;
+      // clouds where I'm about to land go poof, and pop back when I'm up
+      const inFall = sx > W / 2 && sx < W / 2 + 0.95 * H && sy > 0.55 * H;
+      const there = inFall ? 1 - orbit.scatter : 1;
       const r = Math.sin(t * p.fx * 0.8 + p.phase) * 2.5 * drift;
-      p.el.style.transform = `translate(-50%,-50%) translate(${(x - W / 2).toFixed(1)}px,${(y - H / 2).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${(0.4 + 0.6 * k).toFixed(3)})`;
-      p.el.style.opacity = Math.min(1, k * 2.5).toFixed(2);
+      p.el.style.transform = `translate(-50%,-50%) translate(${(x - W / 2).toFixed(1)}px,${(y - H / 2).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${((0.4 + 0.6 * k) * there).toFixed(3)})`;
+      p.el.style.opacity = (Math.min(1, k * 2.5) * Math.min(1, there * 1.5)).toFixed(2);
     }
   }
 
